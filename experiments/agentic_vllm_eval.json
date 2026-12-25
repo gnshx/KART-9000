@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "architecture": "direct_cot",
+      "mode": "mock",
+      "games": 10,
+      "win_rate": 0.3,
+      "avg_reward": -6.188,
+      "elims": 2,
+      "hits": 8,
+      "elapsed_s": 0.062
+    },
+    {
+      "architecture": "hierarchical_skill",
+      "mode": "mock",
+      "games": 10,
+      "win_rate": 0.3,
+      "avg_reward": -5.97,
+      "elims": 2,
+      "hits": 6,
+      "elapsed_s": 0.059
+    },
+    {
+      "architecture": "reflexion_memory",
+      "mode": "mock",
+      "games": 10,
+      "win_rate": 0.3,
+      "avg_reward": -6.446,
+      "elims": 2,
+      "hits": 6,
+      "elapsed_s": 0.058
+    }
+  ]
+}
