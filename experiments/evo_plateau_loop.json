@@ -1,0 +1,92 @@
+{
+  "best_genome": {
+    "fire_range": 0.6382,
+    "pickup_dist_thresh": 0.2479,
+    "ammo_thresh": 0.5466,
+    "hp_thresh": 0.5922
+  },
+  "best_fitness": 10.4467,
+  "best_descriptor": [
+    4,
+    4
+  ],
+  "archive_coverage": 0.36,
+  "archive_size": 9,
+  "total_cells": 25,
+  "generations_run": 3,
+  "stop_reason": "plateau (2 consecutive generations without improvement)",
+  "total_elapsed_s": 1.978,
+  "eval_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "generations": [
+    {
+      "generation": 0,
+      "candidates": 12,
+      "archive_updates": 7,
+      "archive_size": 6,
+      "coverage": 0.24,
+      "best_fitness": 10.4467,
+      "best_descriptor": [
+        4,
+        4
+      ],
+      "best_genome": {
+        "fire_range": 0.6382,
+        "pickup_dist_thresh": 0.2479,
+        "ammo_thresh": 0.5466,
+        "hp_thresh": 0.5922
+      },
+      "improved": true,
+      "plateau_count": 0,
+      "elapsed_s": 0.848
+    },
+    {
+      "generation": 1,
+      "candidates": 8,
+      "archive_updates": 4,
+      "archive_size": 8,
+      "coverage": 0.32,
+      "best_fitness": 10.4467,
+      "best_descriptor": [
+        4,
+        4
+      ],
+      "best_genome": {
+        "fire_range": 0.6382,
+        "pickup_dist_thresh": 0.2479,
+        "ammo_thresh": 0.5466,
+        "hp_thresh": 0.5922
+      },
+      "improved": false,
+      "plateau_count": 1,
+      "elapsed_s": 0.566
+    },
+    {
+      "generation": 2,
+      "candidates": 8,
+      "archive_updates": 3,
+      "archive_size": 9,
+      "coverage": 0.36,
+      "best_fitness": 10.4467,
+      "best_descriptor": [
+        4,
+        4
+      ],
+      "best_genome": {
+        "fire_range": 0.6382,
+        "pickup_dist_thresh": 0.2479,
+        "ammo_thresh": 0.5466,
+        "hp_thresh": 0.5922
+      },
+      "improved": false,
+      "plateau_count": 2,
+      "elapsed_s": 0.563
+    }
+  ]
+}

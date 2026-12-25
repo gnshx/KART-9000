@@ -1,0 +1,110 @@
+{
+  "baseline_weights": "models/kart_alpha_v3_bc.npz",
+  "best_weights": "models/kart_alpha_best.npz",
+  "max_rounds": 6,
+  "patience": 2,
+  "league_games_per_round": 80,
+  "eval_games_per_opponent": 20,
+  "best_round": 0,
+  "best_combined_win_rate": 0.525,
+  "stop_reason": "plateau_reached_after_2_rounds",
+  "rounds": [
+    {
+      "round": 0,
+      "stage": "baseline",
+      "elapsed_sec": 0.32,
+      "train": null,
+      "vs_random": {
+        "games": 20,
+        "wins": 10,
+        "draws": 0,
+        "losses": 10,
+        "win_rate": 0.5,
+        "avg_reward": -1.858,
+        "elims": 10,
+        "hits": 32
+      },
+      "vs_expert": {
+        "games": 20,
+        "wins": 11,
+        "draws": 0,
+        "losses": 9,
+        "win_rate": 0.55,
+        "avg_reward": -7.421,
+        "elims": 5,
+        "hits": 17
+      },
+      "combined_win_rate": 0.525,
+      "is_best": true,
+      "no_improve_count": 0
+    },
+    {
+      "round": 1,
+      "stage": "league_selfplay",
+      "elapsed_sec": 1.5,
+      "train": {
+        "games": 80,
+        "avg_policy_loss": 1.0939,
+        "avg_value_loss": 0.0096,
+        "avg_train_reward": -5.72
+      },
+      "vs_random": {
+        "games": 20,
+        "wins": 0,
+        "draws": 0,
+        "losses": 20,
+        "win_rate": 0.0,
+        "avg_reward": -9.193,
+        "elims": 0,
+        "hits": 0
+      },
+      "vs_expert": {
+        "games": 20,
+        "wins": 8,
+        "draws": 0,
+        "losses": 12,
+        "win_rate": 0.4,
+        "avg_reward": -10.169,
+        "elims": 0,
+        "hits": 0
+      },
+      "combined_win_rate": 0.2,
+      "is_best": false,
+      "no_improve_count": 1
+    },
+    {
+      "round": 2,
+      "stage": "league_selfplay",
+      "elapsed_sec": 1.48,
+      "train": {
+        "games": 80,
+        "avg_policy_loss": 1.0794,
+        "avg_value_loss": 0.0086,
+        "avg_train_reward": -7.506
+      },
+      "vs_random": {
+        "games": 20,
+        "wins": 0,
+        "draws": 0,
+        "losses": 20,
+        "win_rate": 0.0,
+        "avg_reward": -9.262,
+        "elims": 0,
+        "hits": 0
+      },
+      "vs_expert": {
+        "games": 20,
+        "wins": 8,
+        "draws": 0,
+        "losses": 12,
+        "win_rate": 0.4,
+        "avg_reward": -9.824,
+        "elims": 0,
+        "hits": 0
+      },
+      "combined_win_rate": 0.2,
+      "is_best": false,
+      "no_improve_count": 2
+    }
+  ]
+}

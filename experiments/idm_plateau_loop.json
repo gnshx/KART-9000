@@ -1,0 +1,90 @@
+{
+  "experiment": "kart_watch_idm_plateau_loop",
+  "seed": 42,
+  "episodes_collected": 10,
+  "total_transitions": 3000,
+  "train_size": 2400,
+  "val_size": 600,
+  "obs_dim": 16,
+  "action_dim": 18,
+  "lr": 0.01,
+  "max_epochs": 15,
+  "patience": 2,
+  "epochs_run": 7,
+  "best_epoch": 5,
+  "best_val_accuracy": 0.708333,
+  "stop_reason": "early_stop_val_acc_plateau_2_epochs",
+  "elapsed_seconds": 0.529,
+  "history": [
+    {
+      "epoch": 1,
+      "train_step_loss_mean": 0.982301,
+      "train_loss": 0.848977,
+      "train_accuracy": 0.67,
+      "val_loss": 0.844348,
+      "val_accuracy": 0.661667,
+      "improved": true,
+      "stale_epochs": 0
+    },
+    {
+      "epoch": 2,
+      "train_step_loss_mean": 0.825666,
+      "train_loss": 0.793429,
+      "train_accuracy": 0.675833,
+      "val_loss": 0.779499,
+      "val_accuracy": 0.668333,
+      "improved": true,
+      "stale_epochs": 0
+    },
+    {
+      "epoch": 3,
+      "train_step_loss_mean": 0.79375,
+      "train_loss": 0.775496,
+      "train_accuracy": 0.691667,
+      "val_loss": 0.758495,
+      "val_accuracy": 0.691667,
+      "improved": true,
+      "stale_epochs": 0
+    },
+    {
+      "epoch": 4,
+      "train_step_loss_mean": 0.777826,
+      "train_loss": 0.763157,
+      "train_accuracy": 0.685833,
+      "val_loss": 0.742783,
+      "val_accuracy": 0.686667,
+      "improved": false,
+      "stale_epochs": 1
+    },
+    {
+      "epoch": 5,
+      "train_step_loss_mean": 0.762413,
+      "train_loss": 0.774259,
+      "train_accuracy": 0.698333,
+      "val_loss": 0.746815,
+      "val_accuracy": 0.708333,
+      "improved": true,
+      "stale_epochs": 0
+    },
+    {
+      "epoch": 6,
+      "train_step_loss_mean": 0.758838,
+      "train_loss": 0.754579,
+      "train_accuracy": 0.707083,
+      "val_loss": 0.733746,
+      "val_accuracy": 0.708333,
+      "improved": false,
+      "stale_epochs": 1
+    },
+    {
+      "epoch": 7,
+      "train_step_loss_mean": 0.749801,
+      "train_loss": 0.737557,
+      "train_accuracy": 0.695417,
+      "val_loss": 0.709498,
+      "val_accuracy": 0.696667,
+      "improved": false,
+      "stale_epochs": 2
+    }
+  ]
+}
