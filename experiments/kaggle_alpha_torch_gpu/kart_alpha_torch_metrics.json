@@ -1,0 +1,198 @@
+{
+  "device": "cuda",
+  "amp_enabled": true,
+  "num_games": 500,
+  "hidden": 256,
+  "elapsed_sec": 63.15,
+  "checkpoints": [
+    {
+      "game": 1,
+      "mode": 1,
+      "policy_loss": 2.4141,
+      "value_loss": 0.0697,
+      "reward_p0": 1.0,
+      "win_rate_25": 1.0,
+      "elapsed_sec": 1.29
+    },
+    {
+      "game": 25,
+      "mode": 1,
+      "policy_loss": 0.778,
+      "value_loss": 0.0102,
+      "reward_p0": 0.0,
+      "win_rate_25": 0.6,
+      "elapsed_sec": 4.41
+    },
+    {
+      "game": 50,
+      "mode": 2,
+      "policy_loss": 0.8625,
+      "value_loss": 0.1842,
+      "reward_p0": -5.0,
+      "win_rate_25": 0.6,
+      "elapsed_sec": 7.46
+    },
+    {
+      "game": 75,
+      "mode": 3,
+      "policy_loss": 1.7208,
+      "value_loss": 0.0922,
+      "reward_p0": -4.08,
+      "win_rate_25": 0.16,
+      "elapsed_sec": 10.6
+    },
+    {
+      "game": 100,
+      "mode": 0,
+      "policy_loss": 0.8634,
+      "value_loss": 0.0043,
+      "reward_p0": -5.72,
+      "win_rate_25": 0.36,
+      "elapsed_sec": 13.85
+    },
+    {
+      "game": 125,
+      "mode": 1,
+      "policy_loss": 0.948,
+      "value_loss": 0.0983,
+      "reward_p0": -2.5,
+      "win_rate_25": 0.32,
+      "elapsed_sec": 16.99
+    },
+    {
+      "game": 150,
+      "mode": 2,
+      "policy_loss": 0.9884,
+      "value_loss": 0.0056,
+      "reward_p0": -8.58,
+      "win_rate_25": 0.4,
+      "elapsed_sec": 20.16
+    },
+    {
+      "game": 175,
+      "mode": 3,
+      "policy_loss": 0.9915,
+      "value_loss": 0.0825,
+      "reward_p0": -2.98,
+      "win_rate_25": 0.12,
+      "elapsed_sec": 23.28
+    },
+    {
+      "game": 200,
+      "mode": 0,
+      "policy_loss": 0.7963,
+      "value_loss": 0.0097,
+      "reward_p0": -8.92,
+      "win_rate_25": 0.12,
+      "elapsed_sec": 26.45
+    },
+    {
+      "game": 225,
+      "mode": 1,
+      "policy_loss": 2.638,
+      "value_loss": 0.0532,
+      "reward_p0": -10.7,
+      "win_rate_25": 0.28,
+      "elapsed_sec": 29.57
+    },
+    {
+      "game": 250,
+      "mode": 2,
+      "policy_loss": 0.8526,
+      "value_loss": 0.0984,
+      "reward_p0": -2.06,
+      "win_rate_25": 0.36,
+      "elapsed_sec": 32.65
+    },
+    {
+      "game": 275,
+      "mode": 3,
+      "policy_loss": 1.4621,
+      "value_loss": 0.0033,
+      "reward_p0": -11.28,
+      "win_rate_25": 0.32,
+      "elapsed_sec": 35.73
+    },
+    {
+      "game": 300,
+      "mode": 0,
+      "policy_loss": 1.3098,
+      "value_loss": 0.0044,
+      "reward_p0": -11.4,
+      "win_rate_25": 0.24,
+      "elapsed_sec": 38.9
+    },
+    {
+      "game": 325,
+      "mode": 1,
+      "policy_loss": 0.6118,
+      "value_loss": 0.0426,
+      "reward_p0": -2.12,
+      "win_rate_25": 0.28,
+      "elapsed_sec": 41.95
+    },
+    {
+      "game": 350,
+      "mode": 2,
+      "policy_loss": 1.2346,
+      "value_loss": 0.0056,
+      "reward_p0": -14.24,
+      "win_rate_25": 0.28,
+      "elapsed_sec": 44.98
+    },
+    {
+      "game": 375,
+      "mode": 3,
+      "policy_loss": 0.8302,
+      "value_loss": 0.0053,
+      "reward_p0": -9.58,
+      "win_rate_25": 0.36,
+      "elapsed_sec": 48.03
+    },
+    {
+      "game": 400,
+      "mode": 0,
+      "policy_loss": 0.6603,
+      "value_loss": 0.0625,
+      "reward_p0": -3.02,
+      "win_rate_25": 0.36,
+      "elapsed_sec": 51.11
+    },
+    {
+      "game": 425,
+      "mode": 1,
+      "policy_loss": 1.1621,
+      "value_loss": 0.0285,
+      "reward_p0": -11.78,
+      "win_rate_25": 0.36,
+      "elapsed_sec": 54.08
+    },
+    {
+      "game": 450,
+      "mode": 2,
+      "policy_loss": 0.9911,
+      "value_loss": 0.0249,
+      "reward_p0": -4.8,
+      "win_rate_25": 0.28,
+      "elapsed_sec": 57.01
+    },
+    {
+      "game": 475,
+      "mode": 3,
+      "policy_loss": 1.8737,
+      "value_loss": 0.0928,
+      "reward_p0": -2.58,
+      "win_rate_25": 0.2,
+      "elapsed_sec": 60.04
+    },
+    {
+      "game": 500,
+      "mode": 0,
+      "policy_loss": 0.62,
+      "value_loss": 0.0159,
+      "reward_p0": -6.42,
+      "win_rate_25": 0.44,
+      "elapsed_sec": 63.13
+    }
+  ]
+}
