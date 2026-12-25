@@ -1,0 +1,1407 @@
+{
+  "device": "cuda (Tesla T4)",
+  "games": 200,
+  "elapsed_s": 7.46,
+  "results": [
+    {
+      "game": 1,
+      "policy_loss": 2.7603,
+      "value_loss": 0.005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 2,
+      "policy_loss": 2.7526,
+      "value_loss": 0.0028,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 3,
+      "policy_loss": 2.7622,
+      "value_loss": 0.0016,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 4,
+      "policy_loss": 2.7958,
+      "value_loss": 0.0013,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 5,
+      "policy_loss": 2.8362,
+      "value_loss": 0.0017,
+      "r0": 2.0,
+      "r1": 0.0
+    },
+    {
+      "game": 6,
+      "policy_loss": 2.7734,
+      "value_loss": 0.0013,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 7,
+      "policy_loss": 2.7823,
+      "value_loss": 0.0019,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 8,
+      "policy_loss": 2.7611,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 9,
+      "policy_loss": 2.8271,
+      "value_loss": 0.0023,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 10,
+      "policy_loss": 2.7714,
+      "value_loss": 0.001,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 11,
+      "policy_loss": 2.7324,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 12,
+      "policy_loss": 2.7306,
+      "value_loss": 0.0009,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 13,
+      "policy_loss": 2.6998,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 14,
+      "policy_loss": 2.7057,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 15,
+      "policy_loss": 2.7039,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 16,
+      "policy_loss": 2.7078,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 17,
+      "policy_loss": 2.7033,
+      "value_loss": 0.001,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 18,
+      "policy_loss": 2.7053,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 19,
+      "policy_loss": 2.6735,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 20,
+      "policy_loss": 2.645,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 21,
+      "policy_loss": 2.6062,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 22,
+      "policy_loss": 2.5277,
+      "value_loss": 0.0008,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 23,
+      "policy_loss": 2.6241,
+      "value_loss": 0.0007,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 24,
+      "policy_loss": 2.6089,
+      "value_loss": 0.0017,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 25,
+      "policy_loss": 2.5964,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 26,
+      "policy_loss": 2.5649,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 27,
+      "policy_loss": 2.5116,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 28,
+      "policy_loss": 2.5443,
+      "value_loss": 0.0009,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 29,
+      "policy_loss": 2.4885,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 30,
+      "policy_loss": 2.5109,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 31,
+      "policy_loss": 2.4299,
+      "value_loss": 0.0002,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 32,
+      "policy_loss": 2.4514,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 33,
+      "policy_loss": 2.5058,
+      "value_loss": 0.0007,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 34,
+      "policy_loss": 2.6541,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 35,
+      "policy_loss": 2.4926,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 36,
+      "policy_loss": 2.6013,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 37,
+      "policy_loss": 2.5642,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 38,
+      "policy_loss": 2.5487,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 39,
+      "policy_loss": 2.5546,
+      "value_loss": 0.0004,
+      "r0": 2.0,
+      "r1": 1.0
+    },
+    {
+      "game": 40,
+      "policy_loss": 2.6061,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 41,
+      "policy_loss": 2.479,
+      "value_loss": 0.0008,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 42,
+      "policy_loss": 2.3982,
+      "value_loss": 0.0018,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 43,
+      "policy_loss": 2.3051,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 44,
+      "policy_loss": 2.3021,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 45,
+      "policy_loss": 2.101,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 46,
+      "policy_loss": 2.2239,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 47,
+      "policy_loss": 2.1311,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 48,
+      "policy_loss": 2.0076,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 49,
+      "policy_loss": 1.8923,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 50,
+      "policy_loss": 2.0399,
+      "value_loss": 0.0009,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 51,
+      "policy_loss": 2.1425,
+      "value_loss": 0.001,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 52,
+      "policy_loss": 2.101,
+      "value_loss": 0.001,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 53,
+      "policy_loss": 2.0885,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 54,
+      "policy_loss": 2.0668,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 55,
+      "policy_loss": 1.9798,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 56,
+      "policy_loss": 2.0025,
+      "value_loss": 0.0008,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 57,
+      "policy_loss": 1.9482,
+      "value_loss": 0.0009,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 58,
+      "policy_loss": 2.1296,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 59,
+      "policy_loss": 2.1258,
+      "value_loss": 0.0008,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 60,
+      "policy_loss": 2.1079,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 61,
+      "policy_loss": 2.1578,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 62,
+      "policy_loss": 2.0339,
+      "value_loss": 0.0007,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 63,
+      "policy_loss": 2.2085,
+      "value_loss": 0.0014,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 64,
+      "policy_loss": 2.3133,
+      "value_loss": 0.0012,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 65,
+      "policy_loss": 2.2295,
+      "value_loss": 0.0007,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 66,
+      "policy_loss": 2.3292,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 67,
+      "policy_loss": 2.352,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 68,
+      "policy_loss": 2.3203,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 69,
+      "policy_loss": 2.2592,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 70,
+      "policy_loss": 2.2488,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 71,
+      "policy_loss": 2.1837,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 72,
+      "policy_loss": 2.1796,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 73,
+      "policy_loss": 2.3353,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 74,
+      "policy_loss": 2.2858,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 75,
+      "policy_loss": 2.2933,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 2.0
+    },
+    {
+      "game": 76,
+      "policy_loss": 2.3564,
+      "value_loss": 0.0005,
+      "r0": 0.0,
+      "r1": 2.0
+    },
+    {
+      "game": 77,
+      "policy_loss": 2.4646,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 78,
+      "policy_loss": 2.3469,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 79,
+      "policy_loss": 2.505,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 80,
+      "policy_loss": 2.4817,
+      "value_loss": 0.0012,
+      "r0": 0.0,
+      "r1": 2.0
+    },
+    {
+      "game": 81,
+      "policy_loss": 2.4897,
+      "value_loss": 0.0005,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 82,
+      "policy_loss": 2.4168,
+      "value_loss": 0.0005,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 83,
+      "policy_loss": 2.4485,
+      "value_loss": 0.0009,
+      "r0": 2.0,
+      "r1": 0.0
+    },
+    {
+      "game": 84,
+      "policy_loss": 2.3045,
+      "value_loss": 0.0012,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 85,
+      "policy_loss": 2.3637,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 86,
+      "policy_loss": 2.3378,
+      "value_loss": 0.0014,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 87,
+      "policy_loss": 2.1979,
+      "value_loss": 0.0009,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 88,
+      "policy_loss": 2.2003,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 89,
+      "policy_loss": 2.0807,
+      "value_loss": 0.0008,
+      "r0": 1.0,
+      "r1": 2.0
+    },
+    {
+      "game": 90,
+      "policy_loss": 2.1737,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 91,
+      "policy_loss": 2.0525,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 92,
+      "policy_loss": 2.1151,
+      "value_loss": 0.0007,
+      "r0": 2.0,
+      "r1": 1.0
+    },
+    {
+      "game": 93,
+      "policy_loss": 2.1282,
+      "value_loss": 0.0011,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 94,
+      "policy_loss": 2.0561,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 95,
+      "policy_loss": 2.2152,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 96,
+      "policy_loss": 2.2261,
+      "value_loss": 0.0014,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 97,
+      "policy_loss": 2.2261,
+      "value_loss": 0.0006,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 98,
+      "policy_loss": 2.3373,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 99,
+      "policy_loss": 2.3729,
+      "value_loss": 0.0008,
+      "r0": 1.0,
+      "r1": 1.0
+    },
+    {
+      "game": 100,
+      "policy_loss": 2.3452,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 101,
+      "policy_loss": 2.2014,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 102,
+      "policy_loss": 2.1963,
+      "value_loss": 0.0004,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 103,
+      "policy_loss": 2.2383,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 104,
+      "policy_loss": 2.1036,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 105,
+      "policy_loss": 2.1088,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 106,
+      "policy_loss": 2.1971,
+      "value_loss": 0.0006,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 107,
+      "policy_loss": 2.0372,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 108,
+      "policy_loss": 1.9376,
+      "value_loss": 0.0003,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 109,
+      "policy_loss": 1.9046,
+      "value_loss": 0.0005,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 110,
+      "policy_loss": 2.0177,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 111,
+      "policy_loss": 1.84,
+      "value_loss": 0.0001,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 112,
+      "policy_loss": 1.7888,
+      "value_loss": 0.0004,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 113,
+      "policy_loss": 1.8073,
+      "value_loss": 0.0005,
+      "r0": 0.0,
+      "r1": 1.0
+    },
+    {
+      "game": 114,
+      "policy_loss": 1.7087,
+      "value_loss": 0.0004,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 115,
+      "policy_loss": 1.7826,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 116,
+      "policy_loss": 1.605,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 117,
+      "policy_loss": 1.6622,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 118,
+      "policy_loss": 1.5663,
+      "value_loss": 0.0002,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 119,
+      "policy_loss": 1.4556,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 120,
+      "policy_loss": 1.5286,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 121,
+      "policy_loss": 1.6198,
+      "value_loss": 0.0004,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 122,
+      "policy_loss": 1.5101,
+      "value_loss": 0.0003,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 123,
+      "policy_loss": 1.4111,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 124,
+      "policy_loss": 1.4093,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 125,
+      "policy_loss": 1.3888,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 126,
+      "policy_loss": 1.2933,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 127,
+      "policy_loss": 1.378,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 128,
+      "policy_loss": 1.3794,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 129,
+      "policy_loss": 1.3567,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 130,
+      "policy_loss": 1.3062,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 131,
+      "policy_loss": 1.2958,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 132,
+      "policy_loss": 1.1598,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 133,
+      "policy_loss": 1.2915,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 134,
+      "policy_loss": 1.1085,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 135,
+      "policy_loss": 1.1216,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 136,
+      "policy_loss": 1.1078,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 137,
+      "policy_loss": 1.0736,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 138,
+      "policy_loss": 0.9288,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 139,
+      "policy_loss": 0.8832,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 140,
+      "policy_loss": 0.8016,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 141,
+      "policy_loss": 0.7388,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 142,
+      "policy_loss": 0.7654,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 143,
+      "policy_loss": 0.8629,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 144,
+      "policy_loss": 0.8039,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 145,
+      "policy_loss": 0.8816,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 146,
+      "policy_loss": 0.9128,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 147,
+      "policy_loss": 0.7676,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 148,
+      "policy_loss": 0.8221,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 149,
+      "policy_loss": 0.896,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 150,
+      "policy_loss": 0.9446,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 151,
+      "policy_loss": 0.9406,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 152,
+      "policy_loss": 0.9327,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 153,
+      "policy_loss": 1.1668,
+      "value_loss": 0.0005,
+      "r0": 1.0,
+      "r1": 0.0
+    },
+    {
+      "game": 154,
+      "policy_loss": 0.9921,
+      "value_loss": 0.0002,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 155,
+      "policy_loss": 0.8481,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 156,
+      "policy_loss": 0.9239,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 157,
+      "policy_loss": 0.8853,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 158,
+      "policy_loss": 0.8518,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 159,
+      "policy_loss": 0.7867,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 160,
+      "policy_loss": 0.869,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 161,
+      "policy_loss": 0.8477,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 162,
+      "policy_loss": 0.8535,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 163,
+      "policy_loss": 0.7795,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 164,
+      "policy_loss": 0.8256,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 165,
+      "policy_loss": 0.7639,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 166,
+      "policy_loss": 0.8479,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 167,
+      "policy_loss": 0.7993,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 168,
+      "policy_loss": 0.6888,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 169,
+      "policy_loss": 0.7476,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 170,
+      "policy_loss": 0.7058,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 171,
+      "policy_loss": 0.7363,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 172,
+      "policy_loss": 0.8193,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 173,
+      "policy_loss": 0.8773,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 174,
+      "policy_loss": 0.8728,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 175,
+      "policy_loss": 0.7527,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 176,
+      "policy_loss": 0.7787,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 177,
+      "policy_loss": 0.791,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 178,
+      "policy_loss": 0.806,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 179,
+      "policy_loss": 0.6908,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 180,
+      "policy_loss": 0.8011,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 181,
+      "policy_loss": 0.7306,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 182,
+      "policy_loss": 0.7582,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 183,
+      "policy_loss": 0.6692,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 184,
+      "policy_loss": 0.6824,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 185,
+      "policy_loss": 0.6532,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 186,
+      "policy_loss": 0.6903,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 187,
+      "policy_loss": 0.6399,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 188,
+      "policy_loss": 0.5814,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 189,
+      "policy_loss": 0.7726,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 190,
+      "policy_loss": 0.7974,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 191,
+      "policy_loss": 0.746,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 192,
+      "policy_loss": 0.7093,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 193,
+      "policy_loss": 0.674,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 194,
+      "policy_loss": 0.6838,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 195,
+      "policy_loss": 0.7614,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 196,
+      "policy_loss": 0.7621,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 197,
+      "policy_loss": 0.7102,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 198,
+      "policy_loss": 0.7209,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 199,
+      "policy_loss": 0.7365,
+      "value_loss": 0.0001,
+      "r0": 0.0,
+      "r1": 0.0
+    },
+    {
+      "game": 200,
+      "policy_loss": 0.6727,
+      "value_loss": 0.0,
+      "r0": 0.0,
+      "r1": 0.0
+    }
+  ]
+}
