@@ -1,0 +1,25 @@
+{
+  "games": 120,
+  "elapsed_s": 11.28,
+  "league_mix": true,
+  "dirichlet_noise": 0.25,
+  "model_path": "models/kart_alpha_v2.npz",
+  "evaluations": [
+    {
+      "opponent": "RandomBot",
+      "games": 10,
+      "win_rate": 0.4,
+      "avg_reward": 0.06,
+      "elims": 0,
+      "hits": 0
+    },
+    {
+      "opponent": "ExpertBot",
+      "games": 10,
+      "win_rate": 0.6,
+      "avg_reward": -1.98,
+      "elims": 0,
+      "hits": 0
+    }
+  ]
+}
