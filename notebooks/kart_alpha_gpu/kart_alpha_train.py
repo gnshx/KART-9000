@@ -182,7 +182,7 @@ def main():
         b1 -= lr * d_z
         return float(-np.sum(pi * np.log(p + 1e-8))), float((v - tv) ** 2)
 
-    games = 200
+    games = 1000
     t0 = time.perf_counter()
     results = []
     for g in range(games):
