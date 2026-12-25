@@ -1,0 +1,42 @@
+{
+  "elapsed_s": 5.75,
+  "bc_first_loss": 3.0366,
+  "bc_last_loss": 0.0293,
+  "bc_eval": [
+    {
+      "opponent": "RandomBot",
+      "games": 10,
+      "win_rate": 0.0,
+      "avg_reward": -7.41,
+      "elims": 0,
+      "hits": 4
+    },
+    {
+      "opponent": "ExpertBot",
+      "games": 10,
+      "win_rate": 0.5,
+      "avg_reward": -8.83,
+      "elims": 0,
+      "hits": 5
+    }
+  ],
+  "v3_eval": [
+    {
+      "opponent": "RandomBot",
+      "games": 10,
+      "win_rate": 0.7,
+      "avg_reward": 1.29,
+      "elims": 7,
+      "hits": 21
+    },
+    {
+      "opponent": "ExpertBot",
+      "games": 10,
+      "win_rate": 0.5,
+      "avg_reward": -0.716,
+      "elims": 7,
+      "hits": 21
+    }
+  ],
+  "model_path": "models/kart_alpha_v3_bc.npz"
+}
