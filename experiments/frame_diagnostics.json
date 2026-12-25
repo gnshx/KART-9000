@@ -1,0 +1,22 @@
+[
+  {
+    "agent": "ExpertBot",
+    "steps": 200,
+    "stuck_frames": 79,
+    "wasted_long_shots": 3,
+    "collision_frames": 98,
+    "elims": 0,
+    "hits": 0,
+    "pickups": 2
+  },
+  {
+    "agent": "KartAlphaV3",
+    "steps": 200,
+    "stuck_frames": 162,
+    "wasted_long_shots": 1,
+    "collision_frames": 179,
+    "elims": 0,
+    "hits": 0,
+    "pickups": 0
+  }
+]
