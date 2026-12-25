@@ -1,0 +1,26 @@
+# KART-9000 PPO / Reinforcement Learning Agent Configuration (Days 10-12)
+# Target compute: Kaggle GPU (CUDA) with XLA/TPU and CPU fallback.
+
+agent:
+  name: ppo_actor_critic
+  type: ppo
+
+hyperparameters:
+  lr: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  hidden_size: 256
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 4
+  batch_size: 64
+  rollout_steps: 2048
+
+training:
+  device: auto  # auto | cpu | cuda | tpu
+  seed: 42
+  total_steps: 100000
+  log_interval: 10
+  checkpoint_dir: checkpoints/ppo

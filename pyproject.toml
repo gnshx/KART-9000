@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kart-9000"
+version = "0.1.0"
+description = "KART-9000: Multi-agent kart-combat AI research platform with AlphaZero-style self-play"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+rl = ["torch>=2.1", "gymnasium>=0.29"]
+tpu = ["jax>=0.4", "jaxlib>=0.4"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["environments*", "agents*", "controllers*", "evaluation*", "training*"]

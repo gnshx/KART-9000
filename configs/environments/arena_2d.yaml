@@ -1,0 +1,10 @@
+# Default 2D Kart Arena configuration
+arena_width: 100.0
+arena_height: 100.0
+physics_hz: 60
+decision_hz: 15
+max_steps: 900 # 60 seconds at 15 Hz
+num_agents: 4
+num_pickups: 6
+num_obstacles: 6
+seed: 42

@@ -1,0 +1,9 @@
+# Compute profile: GPU (nahiwin / CUDA host or Kaggle GPU)
+device: cuda
+precision: fp16
+num_workers: 8
+batch_size: 256
+mcts_simulations: 64
+selfplay_games_per_iter: 64
+cuda_allow_tf32: true
+notes: "Target profile for nahiwin GPU / Kaggle T4 or P100 GPU. Uses mixed precision (AMP)."

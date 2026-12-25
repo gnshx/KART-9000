@@ -1,0 +1,8 @@
+# Compute profile: Local CPU (development & headless simulation)
+device: cpu
+precision: fp32
+num_workers: 4
+batch_size: 64
+mcts_simulations: 16
+selfplay_games_per_iter: 8
+notes: "Use for deterministic simulator tests, baseline benchmarks, and CPU smoke tests."

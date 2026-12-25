@@ -1,0 +1,9 @@
+# Compute profile: TPU (Kaggle TPU v3-8 / Colab TPU / XLA)
+device: tpu
+precision: bf16
+num_workers: 8
+batch_size: 512
+mcts_simulations: 64
+selfplay_games_per_iter: 128
+xla_backend: pjrt
+notes: "Target profile for TPU via PyTorch/XLA or JAX. Uses bfloat16."
