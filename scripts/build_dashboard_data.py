@@ -19,6 +19,14 @@ def main() -> None:
         "tournament": load_json("experiments/baseline_tournament.json"),
         "full_eval": load_json("experiments/full_eval_report.json"),
         "kaggle_gpu_v2": load_json("experiments/kaggle_gpu_alpha_v2/kart_alpha_metrics.json"),
+        "kaggle_gpu_v3": load_json("experiments/kaggle_gpu_alpha_v3/kart_alpha_metrics.json"),
+        "kaggle_tpu_nahiwin": load_json("experiments/kaggle_tpu_nahiwin/kart_alpha_metrics.json"),
+        "recovery_tournament": load_json("experiments/recovery_tournament.json"),
+        "continual_loop": load_json("experiments/continual_loop_report.json"),
+        "agentic_vllm": load_json("experiments/agentic_vllm_eval.json"),
+        "plateau_alpha": load_json("experiments/alpha_plateau_loop.json"),
+        "plateau_idm": load_json("experiments/idm_plateau_loop.json"),
+        "plateau_evo": load_json("experiments/evo_plateau_loop.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
