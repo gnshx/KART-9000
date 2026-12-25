@@ -26,6 +26,15 @@ python3 scripts/run_alpha_selfplay.py --games 2 --mcts-sims 16 --device auto
 - `environments/wrappers/` — Gymnasium-compatible single-agent wrapper
 - `agents/baseline/` — `RandomBot`, `WanderBot`, `CollectorBot`, `AggressiveBot`, `ExpertBot`
 - `agents/selfplay/` — `KART-ALPHA`: AlphaZero-inspired MCTS + Policy/Value network + self-play loop
+- `agents/agentic_vllm/` — `AgenticVLLMAgent`: zero-ML multi-architecture runner (`direct_cot`, `hierarchical_skill`, `reflexion_memory`)
+- `controllers/recovery/` — `StuckRecoveryWrapper` (-50% to -79% stuck/collision frames)
+- `agents/world_model/` — `AnalyticalMPCPlanner` (V1) & `LearnedDynamicsModel` (V2)
 - `configs/` — Environment, agent, reward, and compute configurations
-- `scripts/` — CLI runners for smoke tests and self-play
+- `scripts/` — CLI runners for smoke tests, self-play, tournaments, diagnostics, and continual loops
 - `tests/` — Pytest unit tests
+
+## Extended Roadmap Tracks
+
+- **`KART-ALPHA` (Self-Play)** — PUCT MCTS + Policy/Value network with Dirichlet noise, league opponent mixing, and BC warm-start (`95%` vs `ExpertBot` with `StuckRecoveryWrapper`).
+- **`KART-AGENTIC` (Multi-Architecture vLLM)** — `direct_cot`, `hierarchical_skill`, and `reflexion_memory` architectures over any OpenAI-compatible vLLM endpoint plus `scripts/probe_vllm_understanding.py`.
+- **Direct-Reasoning vLLM-in-the-Loop** — live gameplay trace analysis and JSON strategic decisions driving rule-gated controllers (`GuidedTacticBot`, `80%` vs unrecovered `KartAlphaV3`).
