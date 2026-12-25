@@ -1,0 +1,59 @@
+{
+  "matchups": [
+    {
+      "matchup": "ExpertBot+Rec vs ExpertBot",
+      "games": 20,
+      "win_rate_a": 0.75,
+      "wins_a": 15,
+      "wins_b": 5,
+      "draws": 0,
+      "avg_rew_a": 0.008,
+      "elims_a": 1,
+      "hits_a": 34
+    },
+    {
+      "matchup": "GuidedTactic+Rec vs GuidedTacticBot",
+      "games": 20,
+      "win_rate_a": 0.85,
+      "wins_a": 17,
+      "wins_b": 3,
+      "draws": 0,
+      "avg_rew_a": 1.23,
+      "elims_a": 3,
+      "hits_a": 22
+    },
+    {
+      "matchup": "KartAlphaV3+Rec vs KartAlphaV3",
+      "games": 20,
+      "win_rate_a": 1.0,
+      "wins_a": 20,
+      "wins_b": 0,
+      "draws": 0,
+      "avg_rew_a": 3.838,
+      "elims_a": 10,
+      "hits_a": 30
+    },
+    {
+      "matchup": "KartAlphaV3+Rec vs RandomBot",
+      "games": 20,
+      "win_rate_a": 0.6,
+      "wins_a": 12,
+      "wins_b": 8,
+      "draws": 0,
+      "avg_rew_a": 3.698,
+      "elims_a": 10,
+      "hits_a": 30
+    },
+    {
+      "matchup": "KartAlphaV3+Rec vs ExpertBot",
+      "games": 20,
+      "win_rate_a": 0.95,
+      "wins_a": 19,
+      "wins_b": 1,
+      "draws": 0,
+      "avg_rew_a": 3.589,
+      "elims_a": 10,
+      "hits_a": 31
+    }
+  ]
+}
