@@ -1,0 +1,27 @@
+{
+  "games": 100,
+  "elapsed_s": 12.42,
+  "first_p_loss": 1.791,
+  "last_p_loss": 0.001,
+  "first_v_loss": 0.0559,
+  "last_v_loss": 0.0006,
+  "model_path": "models/kart_alpha_local.npz",
+  "evaluations": [
+    {
+      "opponent": "RandomBot",
+      "games": 10,
+      "win_rate": 0.2,
+      "avg_reward": -8.64,
+      "elims": 2,
+      "hits": 7
+    },
+    {
+      "opponent": "ExpertBot",
+      "games": 10,
+      "win_rate": 0.2,
+      "avg_reward": -9.096,
+      "elims": 2,
+      "hits": 8
+    }
+  ]
+}
