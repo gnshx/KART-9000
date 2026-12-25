@@ -1,0 +1,47 @@
+{
+  "mode": "mock",
+  "passed": 4,
+  "total": 4,
+  "traces": [
+    {
+      "id": "low_hp_pickup",
+      "expected": [
+        "EVADE",
+        "COLLECT"
+      ],
+      "got": "EVADE",
+      "passed": true,
+      "raw": "{\"skill\": \"EVADE\", \"reason\": \"mock_check\"}"
+    },
+    {
+      "id": "empty_ammo",
+      "expected": [
+        "COLLECT"
+      ],
+      "got": "COLLECT",
+      "passed": true,
+      "raw": "{\"skill\": \"COLLECT\", \"reason\": \"mock_check\"}"
+    },
+    {
+      "id": "clear_shot",
+      "expected": [
+        "ATTACK",
+        "CHASE"
+      ],
+      "got": "ATTACK",
+      "passed": true,
+      "raw": "{\"skill\": \"ATTACK\", \"reason\": \"mock_check\"}"
+    },
+    {
+      "id": "distant_opponent",
+      "expected": [
+        "CHASE",
+        "EXPLORE",
+        "COLLECT"
+      ],
+      "got": "CHASE",
+      "passed": true,
+      "raw": "{\"skill\": \"CHASE\", \"reason\": \"mock_check\"}"
+    }
+  ]
+}
