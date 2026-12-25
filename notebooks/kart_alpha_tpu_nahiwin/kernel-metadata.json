@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-alpha-self-play-tpu",
+  "title": "KART-9000 ALPHA Self-Play TPU",
+  "code_file": "kart_alpha_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
