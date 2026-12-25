@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KART-9000 Research Dashboard</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; }
+    h1 { font-size: 1.5rem; letter-spacing: 0.04em; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    .kpi-val.green { color: var(--green); }
+    h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .section { margin-bottom: 22px; }
+    canvas { width: 100%; height: 220px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KART-9000 Research Dashboard</h1>
+    <span class="sub">Real measured experiment results</span>
+  </header>
+
+  <div class="grid" id="kpis"></div>
+
+  <div class="card section">
+    <h2>KART-ALPHA Self-Play Policy Loss (Kaggle Tesla T4 v2)</h2>
+    <canvas id="lossChart" width="980" height="220"></canvas>
+  </div>
+
+  <div class="card section">
+    <h2>Full Cross-Agent Benchmark vs RandomBot</h2>
+    <table id="evalTable"><thead><tr><th>Agent</th><th class="num">Avg Reward</th><th class="num">Elims</th><th class="num">Hits</th><th class="num">Time (s)</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card section">
+    <h2>Baseline Round-Robin Elo Tournament</h2>
+    <table id="eloTable"><thead><tr><th>Rank</th><th>Agent</th><th class="num">Elo</th><th class="num">W-D-L</th><th class="num">Win Rate</th><th class="num">Elims</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <script>
+    fetch('data.json').then(r => r.json()).then(data => {
+      const kpis = document.getElementById('kpis');
+      const gpu = data.kaggle_gpu_v2;
+      const evals = data.full_eval ? data.full_eval.results : [];
+      const bestEval = evals.length ? evals.reduce((a, b) => a.avg_reward > b.avg_reward ? a : b) : null;
+      const lastGpu = gpu && gpu.results.length ? gpu.results[gpu.results.length - 1] : null;
+      const cards = [
+        ['GPU Device', gpu ? gpu.device : '—', false],
+        ['Self-Play Games', gpu ? gpu.games : '—', false],
+        ['Final Policy Loss', lastGpu ? lastGpu.policy_loss.toFixed(4) : '—', true],
+        ['Top Benchmark Agent', bestEval ? bestEval.agent : '—', true],
+      ];
+      kpis.innerHTML = cards.map(([l, v, g]) => `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val ${g?'green':''}">${v}</div></div>`).join('');
+
+      // Eval table
+      const eb = document.querySelector('#evalTable tbody');
+      eb.innerHTML = evals.map(r => `<tr><td>${r.agent}</td><td class="num">${r.avg_reward.toFixed(3)}</td><td class="num">${r.elims}</td><td class="num">${r.hits}</td><td class="num">${r.elapsed_s.toFixed(3)}</td></tr>`).join('');
+
+      // Elo table
+      const tb = document.querySelector('#eloTable tbody');
+      const rows = (data.tournament && data.tournament.leaderboard) || [];
+      tb.innerHTML = rows.map((r, i) => `<tr><td>${i+1}</td><td>${r.agent}</td><td class="num">${r.elo.toFixed(2)}</td><td class="num">${r.wins}-${r.draws}-${r.losses}</td><td class="num">${(r.win_rate*100).toFixed(1)}%</td><td class="num">${r.elims}</td></tr>`).join('');
+
+      // Loss chart
+      if (gpu && gpu.results.length) {
+        const c = document.getElementById('lossChart');
+        const ctx = c.getContext('2d');
+        const pts = gpu.results.map(x => x.policy_loss);
+        const maxY = Math.max(...pts) * 1.05;
+        const minY = Math.min(...pts) * 0.9;
+        const pad = 36;
+        ctx.strokeStyle = '#30363d';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad, 10); ctx.lineTo(pad, c.height - pad); ctx.lineTo(c.width - 10, c.height - pad); ctx.stroke();
+        ctx.strokeStyle = '#58a6ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((y, i) => {
+          const px = pad + (i / (pts.length - 1)) * (c.width - pad - 15);
+          const py = (c.height - pad) - ((y - minY) / (maxY - minY || 1)) * (c.height - pad - 15);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.fillStyle = '#8b949e';
+        ctx.font = '12px system-ui';
+        ctx.fillText(maxY.toFixed(2), 4, 20);
+        ctx.fillText(minY.toFixed(2), 4, c.height - pad);
+        ctx.fillText('Game 1', pad, c.height - 12);
+        ctx.fillText(`Game ${pts.length}`, c.width - 70, c.height - 12);
+      }
+    });
+  </script>
+</body>
+</html>
