@@ -1,0 +1,48 @@
+{
+  "matchups": [
+    {
+      "matchup": "GuidedTacticBot vs RandomBot",
+      "games": 20,
+      "win_rate_a": 0.45,
+      "wins_a": 9,
+      "wins_b": 11,
+      "draws": 0,
+      "avg_rew_a": -0.273,
+      "elims_a": 6,
+      "hits_a": 31
+    },
+    {
+      "matchup": "GuidedTacticBot vs ExpertBot",
+      "games": 20,
+      "win_rate_a": 0.5,
+      "wins_a": 10,
+      "wins_b": 10,
+      "draws": 0,
+      "avg_rew_a": -3.84,
+      "elims_a": 4,
+      "hits_a": 25
+    },
+    {
+      "matchup": "GuidedTacticBot vs KartAlphaV3",
+      "games": 20,
+      "win_rate_a": 0.8,
+      "wins_a": 16,
+      "wins_b": 4,
+      "draws": 0,
+      "avg_rew_a": 2.161,
+      "elims_a": 10,
+      "hits_a": 39
+    },
+    {
+      "matchup": "KartAlphaV3 vs ExpertBot",
+      "games": 20,
+      "win_rate_a": 0.65,
+      "wins_a": 13,
+      "wins_b": 7,
+      "draws": 0,
+      "avg_rew_a": -2.514,
+      "elims_a": 10,
+      "hits_a": 31
+    }
+  ]
+}
