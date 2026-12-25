@@ -1,0 +1,16 @@
+{
+  "out_dir": "/home/ganesh/Desktop/KART-9000/datasets/synthetic_vision",
+  "num_frames": 500,
+  "episodes": 5,
+  "total_boxes": 7778,
+  "class_counts": {
+    "kart": 2000,
+    "obstacle": 3000,
+    "pickup": 2193,
+    "projectile": 585
+  },
+  "metadata_file": "/home/ganesh/Desktop/KART-9000/datasets/synthetic_vision/metadata.jsonl",
+  "dataset_yaml": "/home/ganesh/Desktop/KART-9000/datasets/synthetic_vision/dataset.yaml",
+  "images_rendered": false,
+  "note": "labels + metadata only (lightweight starter dataset)"
+}

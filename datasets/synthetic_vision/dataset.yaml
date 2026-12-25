@@ -1,0 +1,8 @@
+path: /home/ganesh/Desktop/KART-9000/datasets/synthetic_vision
+train: labels
+val: labels
+names:
+  0: kart
+  1: obstacle
+  2: pickup
+  3: projectile
