@@ -1,0 +1,163 @@
+[
+  {
+    "agent": "ExpertBot",
+    "raw": {
+      "agent": "ExpertBot",
+      "steps": 200,
+      "stuck_frames": 79,
+      "wasted_long_shots": 3,
+      "collision_frames": 98,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 2
+    },
+    "fixed": {
+      "agent": "ExpertBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 35,
+      "wasted_long_shots": 2,
+      "collision_frames": 39,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "AggressiveBot",
+    "raw": {
+      "agent": "AggressiveBot",
+      "steps": 200,
+      "stuck_frames": 162,
+      "wasted_long_shots": 1,
+      "collision_frames": 179,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    },
+    "fixed": {
+      "agent": "AggressiveBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 36,
+      "wasted_long_shots": 3,
+      "collision_frames": 37,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "CollectorBot",
+    "raw": {
+      "agent": "CollectorBot",
+      "steps": 200,
+      "stuck_frames": 115,
+      "wasted_long_shots": 0,
+      "collision_frames": 119,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 2
+    },
+    "fixed": {
+      "agent": "CollectorBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 26,
+      "wasted_long_shots": 0,
+      "collision_frames": 28,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 1
+    }
+  },
+  {
+    "agent": "WanderBot",
+    "raw": {
+      "agent": "WanderBot",
+      "steps": 200,
+      "stuck_frames": 72,
+      "wasted_long_shots": 0,
+      "collision_frames": 78,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 1
+    },
+    "fixed": {
+      "agent": "WanderBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 36,
+      "wasted_long_shots": 0,
+      "collision_frames": 36,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "KartTactic",
+    "raw": {
+      "agent": "KartTactic",
+      "steps": 200,
+      "stuck_frames": 79,
+      "wasted_long_shots": 3,
+      "collision_frames": 98,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 2
+    },
+    "fixed": {
+      "agent": "KartTactic+Recovery",
+      "steps": 200,
+      "stuck_frames": 35,
+      "wasted_long_shots": 2,
+      "collision_frames": 39,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "KartAlphaV3",
+    "raw": {
+      "agent": "KartAlphaV3",
+      "steps": 200,
+      "stuck_frames": 162,
+      "wasted_long_shots": 1,
+      "collision_frames": 179,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    },
+    "fixed": {
+      "agent": "KartAlphaV3+Recovery",
+      "steps": 200,
+      "stuck_frames": 36,
+      "wasted_long_shots": 1,
+      "collision_frames": 37,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "KartFusion",
+    "raw": {
+      "agent": "KartFusion",
+      "steps": 200,
+      "stuck_frames": 162,
+      "wasted_long_shots": 1,
+      "collision_frames": 179,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    },
+    "fixed": {
+      "agent": "KartFusion+Recovery",
+      "steps": 200,
+      "stuck_frames": 36,
+      "wasted_long_shots": 1,
+      "collision_frames": 37,
+      "elims": 0,
+      "hits": 0,
+      "pickups": 0
+    }
+  }
+]
