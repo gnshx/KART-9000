@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KART-9000 Offline Arena (Original Sandbox)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    header { width: 800px; display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; }
+    canvas { background: #1c2431; border: 2px solid #30363d; border-radius: 8px; }
+    .hint { color: #8b949e; font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>KART-9000 Offline Arena</strong></div>
+    <div id="hud">Score: 0 | Bot: 0 | HP: 100 | Ammo: 3 | Time: 60s</div>
+  </header>
+  <canvas id="arena" width="800" height="600"></canvas>
+  <div class="hint">Controls: <strong>WASD / Arrows</strong> to drive · <strong>Space</strong> to fire · <strong>R</strong> to reset</div>
+  <script>
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
+    const hud = document.getElementById('hud');
+    const W = 800, H = 600, MAX_TIME = 60;
+    const keys = new Set();
+    window.addEventListener('keydown', e => { keys.add(e.code); if (e.code === 'KeyR') reset(); });
+    window.addEventListener('keyup', e => keys.delete(e.code));
+
+    let karts, pickups, projectiles, obstacles, timer, lastTime;
+
+    function reset() {
+      obstacles = [
+        { x: 240, y: 180, r: 34 }, { x: 560, y: 180, r: 34 },
+        { x: 240, y: 420, r: 34 }, { x: 560, y: 420, r: 34 },
+        { x: 400, y: 300, r: 28 },
+      ];
+      pickups = [
+        { x: 400, y: 100, active: true, t: 0 },
+        { x: 400, y: 500, active: true, t: 0 },
+        { x: 100, y: 300, active: true, t: 0 },
+        { x: 700, y: 300, active: true, t: 0 },
+      ];
+      karts = [
+        { id: 0, x: 120, y: 300, vx: 0, vy: 0, a: 0, hp: 100, ammo: 3, score: 0, cd: 0, resp: 0, alive: true, color: '#58a6ff' },
+        { id: 1, x: 680, y: 300, vx: 0, vy: 0, a: Math.PI, hp: 100, ammo: 3, score: 0, cd: 0, resp: 0, alive: true, color: '#f85149' },
+      ];
+      projectiles = [];
+      timer = MAX_TIME;
+      lastTime = performance.now();
+    }
+
+    function botInput(bot, target) {
+      const dx = target.x - bot.x, dy = target.y - bot.y;
+      const dist = Math.hypot(dx, dy);
+      const want = Math.atan2(dy, dx);
+      let diff = ((want - bot.a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return {
+        left: diff < -0.15,
+        right: diff > 0.15,
+        up: dist > 90,
+        down: false,
+        fire: Math.abs(diff) < 0.25 && dist < 340 && bot.ammo > 0,
+      };
+    }
+
+    function updateKart(k, inp, dt) {
+      if (!k.alive) {
+        k.resp -= dt;
+        if (k.resp <= 0) {
+          k.alive = true; k.hp = 100; k.ammo = 3;
+          k.x = k.id === 0 ? 120 : 680; k.y = 300; k.vx = 0; k.vy = 0;
+        }
+        return;
+      }
+      if (k.cd > 0) k.cd -= dt;
+      if (inp.left) k.a -= 3.2 * dt;
+      if (inp.right) k.a += 3.2 * dt;
+      if (inp.up) { k.vx += Math.cos(k.a) * 420 * dt; k.vy += Math.sin(k.a) * 420 * dt; }
+      if (inp.down) { k.vx -= Math.cos(k.a) * 240 * dt; k.vy -= Math.sin(k.a) * 240 * dt; }
+      k.vx *= Math.pow(0.92, dt * 60);
+      k.vy *= Math.pow(0.92, dt * 60);
+      k.x = Math.min(Math.max(k.x + k.vx * dt, 18), W - 18);
+      k.y = Math.min(Math.max(k.y + k.vy * dt, 18), H - 18);
+      for (const o of obstacles) {
+        const dx = k.x - o.x, dy = k.y - o.y, d = Math.hypot(dx, dy);
+        if (d < o.r + 18 && d > 0.001) {
+          k.x = o.x + (dx / d) * (o.r + 18);
+          k.y = o.y + (dy / d) * (o.r + 18);
+          k.vx *= 0.3; k.vy *= 0.3;
+        }
+      }
+      if (inp.fire && k.ammo > 0 && k.cd <= 0) {
+        k.ammo--; k.cd = 0.4;
+        projectiles.push({ owner: k.id, x: k.x + Math.cos(k.a) * 24, y: k.y + Math.sin(k.a) * 24, vx: Math.cos(k.a) * 520, vy: Math.sin(k.a) * 520, ttl: 1.6 });
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (timer > 0) {
+        timer = Math.max(0, timer - dt);
+        const pInp = {
+          left: keys.has('KeyA') || keys.has('ArrowLeft'),
+          right: keys.has('KeyD') || keys.has('ArrowRight'),
+          up: keys.has('KeyW') || keys.has('ArrowUp'),
+          down: keys.has('KeyS') || keys.has('ArrowDown'),
+          fire: keys.has('Space'),
+        };
+        updateKart(karts[0], pInp, dt);
+        updateKart(karts[1], botInput(karts[1], karts[0]), dt);
+
+        for (const p of pickups) {
+          if (!p.active) { p.t -= dt; if (p.t <= 0) p.active = true; continue; }
+          for (const k of karts) {
+            if (k.alive && Math.hypot(k.x - p.x, k.y - p.y) < 30) {
+              p.active = false; p.t = 6; k.ammo = Math.min(6, k.ammo + 2); k.hp = Math.min(100, k.hp + 20);
+            }
+          }
+        }
+        projectiles = projectiles.filter(pr => {
+          pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.ttl -= dt;
+          if (pr.ttl <= 0 || pr.x < 0 || pr.x > W || pr.y < 0 || pr.y > H) return false;
+          for (const o of obstacles) if (Math.hypot(pr.x - o.x, pr.y - o.y) < o.r + 5) return false;
+          for (const k of karts) {
+            if (k.alive && k.id !== pr.owner && Math.hypot(pr.x - k.x, pr.y - k.y) < 22) {
+              k.hp -= 35;
+              if (k.hp <= 0) { k.alive = false; k.resp = 2; karts[pr.owner].score++; }
+              return false;
+            }
+          }
+          return true;
+        });
+      }
+
+      // Render
+      ctx.clearRect(0, 0, W, H);
+      for (const o of obstacles) {
+        ctx.fillStyle = '#30363d'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const p of pickups) if (p.active) {
+        ctx.fillStyle = '#d29922'; ctx.fillRect(p.x - 10, p.y - 10, 20, 20);
+      }
+      for (const pr of projectiles) {
+        ctx.fillStyle = '#f0f6fc'; ctx.beginPath(); ctx.arc(pr.x, pr.y, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const k of karts) if (k.alive) {
+        ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(k.a);
+        ctx.fillStyle = k.color; ctx.fillRect(-16, -12, 32, 24);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(8, -4, 10, 8);
+        ctx.restore();
+      }
+
+      hud.textContent = `Score: ${karts[0].score} | Bot: ${karts[1].score} | HP: ${karts[0].hp} | Ammo: ${karts[0].ammo} | Time: ${Math.ceil(timer)}s`;
+      window.KART_STATE = { timer, karts, pickups, projectiles };
+      requestAnimationFrame(tick);
+    }
+
+    reset();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
