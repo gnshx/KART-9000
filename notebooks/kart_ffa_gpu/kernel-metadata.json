@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-ffa-multiseed-gpu",
+  "title": "KART-9000 FFA Multi-Seed GPU",
+  "code_file": "kart_alpha_torch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
