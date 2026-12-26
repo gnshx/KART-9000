@@ -1,0 +1,32 @@
+{
+  "splits": {
+    "train": {
+      "images": 316,
+      "labels": 316,
+      "boxes": {
+        "0": 192,
+        "1": 124
+      }
+    },
+    "valid": {
+      "images": 77,
+      "labels": 77,
+      "boxes": {
+        "0": 50,
+        "1": 27
+      }
+    },
+    "test": {
+      "images": 39,
+      "labels": 39,
+      "boxes": {
+        "0": 20,
+        "1": 19
+      }
+    }
+  },
+  "classes": {
+    "0": "box",
+    "1": "karts"
+  }
+}
