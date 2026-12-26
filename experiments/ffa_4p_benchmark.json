@@ -1,0 +1,46 @@
+{
+  "games": 30,
+  "max_steps": 300,
+  "leaderboard": [
+    {
+      "agent": "ExpertBot+Rec",
+      "wins": 14,
+      "win_rate": 0.467,
+      "avg_reward": 5.581,
+      "elims": 15,
+      "hits": 76,
+      "deaths": 2,
+      "pickups": 66
+    },
+    {
+      "agent": "GuidedTactic+Rec",
+      "wins": 8,
+      "win_rate": 0.267,
+      "avg_reward": 4.546,
+      "elims": 15,
+      "hits": 56,
+      "deaths": 2,
+      "pickups": 68
+    },
+    {
+      "agent": "RandomBot",
+      "wins": 8,
+      "win_rate": 0.267,
+      "avg_reward": -1.384,
+      "elims": 0,
+      "hits": 11,
+      "deaths": 9,
+      "pickups": 15
+    },
+    {
+      "agent": "KartAlphaV3+Rec",
+      "wins": 0,
+      "win_rate": 0.0,
+      "avg_reward": -8.582,
+      "elims": 1,
+      "hits": 6,
+      "deaths": 18,
+      "pickups": 17
+    }
+  ]
+}
