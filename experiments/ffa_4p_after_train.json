@@ -1,0 +1,47 @@
+{
+  "train_episodes": 80,
+  "train_elapsed_s": 3.93,
+  "eval_games": 30,
+  "leaderboard": [
+    {
+      "agent": "GuidedTactic+Rec",
+      "wins": 17,
+      "win_rate": 0.567,
+      "avg_reward": 6.259,
+      "elims": 16,
+      "hits": 73,
+      "deaths": 0,
+      "pickups": 83
+    },
+    {
+      "agent": "RandomBot",
+      "wins": 10,
+      "win_rate": 0.333,
+      "avg_reward": -2.176,
+      "elims": 0,
+      "hits": 11,
+      "deaths": 14,
+      "pickups": 9
+    },
+    {
+      "agent": "ExpertBot+Rec",
+      "wins": 3,
+      "win_rate": 0.1,
+      "avg_reward": 1.225,
+      "elims": 8,
+      "hits": 38,
+      "deaths": 3,
+      "pickups": 55
+    },
+    {
+      "agent": "KartAlphaFFA+Rec",
+      "wins": 0,
+      "win_rate": 0.0,
+      "avg_reward": -5.799,
+      "elims": 0,
+      "hits": 0,
+      "deaths": 7,
+      "pickups": 17
+    }
+  ]
+}
