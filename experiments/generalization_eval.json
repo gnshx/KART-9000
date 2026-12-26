@@ -1,0 +1,60 @@
+{
+  "opponent": "ExpertBot",
+  "domain_randomized": true,
+  "results": [
+    {
+      "agent": "ExpertBot",
+      "games": 20,
+      "win_rate": 0.4,
+      "w_d_l": "8-0-12",
+      "avg_reward": -4.311,
+      "elims": 4,
+      "hits": 32
+    },
+    {
+      "agent": "ExpertBot+Rec",
+      "games": 20,
+      "win_rate": 0.65,
+      "w_d_l": "13-0-7",
+      "avg_reward": 0.005,
+      "elims": 2,
+      "hits": 22
+    },
+    {
+      "agent": "GuidedTacticBot",
+      "games": 20,
+      "win_rate": 0.45,
+      "w_d_l": "9-0-11",
+      "avg_reward": -5.706,
+      "elims": 4,
+      "hits": 18
+    },
+    {
+      "agent": "GuidedTactic+Rec",
+      "games": 20,
+      "win_rate": 0.5,
+      "w_d_l": "10-0-10",
+      "avg_reward": -0.972,
+      "elims": 1,
+      "hits": 10
+    },
+    {
+      "agent": "KartAlphaV3",
+      "games": 20,
+      "win_rate": 0.45,
+      "w_d_l": "9-0-11",
+      "avg_reward": -6.94,
+      "elims": 6,
+      "hits": 23
+    },
+    {
+      "agent": "KartAlphaV3+Rec",
+      "games": 20,
+      "win_rate": 0.6,
+      "w_d_l": "12-0-8",
+      "avg_reward": -1.114,
+      "elims": 3,
+      "hits": 16
+    }
+  ]
+}
