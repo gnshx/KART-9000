@@ -29,6 +29,9 @@ def main() -> None:
         "plateau_evo": load_json("experiments/evo_plateau_loop.json"),
         "kaggle_ppo_gpu": load_json("experiments/kaggle_ppo_gpu/kart_ppo_metrics.json"),
         "kaggle_alpha_torch_gpu": load_json("experiments/kaggle_alpha_torch_gpu/kart_alpha_torch_metrics.json"),
+        "generalization_eval": load_json("experiments/generalization_eval.json"),
+        "ffa_4p_before": load_json("experiments/ffa_4p_benchmark.json"),
+        "ffa_4p_after": load_json("experiments/ffa_4p_after_train.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
