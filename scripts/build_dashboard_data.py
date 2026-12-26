@@ -32,6 +32,7 @@ def main() -> None:
         "generalization_eval": load_json("experiments/generalization_eval.json"),
         "ffa_4p_before": load_json("experiments/ffa_4p_benchmark.json"),
         "ffa_4p_after": load_json("experiments/ffa_4p_after_train.json"),
+        "kaggle_ffa_gpu_v2": load_json("experiments/kaggle_ffa_gpu_v2/kart_alpha_torch_metrics.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
