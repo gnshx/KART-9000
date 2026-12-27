@@ -180,7 +180,7 @@ Publish the matchup matrix, per-map results, uncertainty, failure cases, latency
 
 ## Compute and reproducibility
 
-Use Gojo for project development and orchestration. Subject to availability, assign RTX 3060 12 GB to recurrent PPO, BC and compact dynamics, Kaggle T4 to perception and video, compatible JAX experiments to TPU, CPU workers to simulation and the gameplay desktop to recording and authorized testing. Benchmark memory before colocating vLLM and visual training.
+Use the CSE desktop for development, orchestration, CPU simulation, evaluation, gameplay recording and authorized testing. Reach the RTX 3060 12 GB workstation through CSE for PPO, BC, perception, video learning, compact dynamics and inference benchmarks. Check active jobs and memory before scheduling training or vLLM. Keep SSH addresses and credentials outside the repository.
 
 Suggested effort split is 30% RL and league, 20% imitation and video, 20% perception, 15% simulation, 10% world models and 5% LLM/VLM experiments.
 
