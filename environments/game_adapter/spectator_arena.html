@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KART-9000 Live Spectator Arena</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    .bar { width: 820px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    select, button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; cursor: pointer; }
+    button:hover { border-color: #58a6ff; }
+    canvas { background: #1c2431; border: 2px solid #30363d; border-radius: 8px; }
+    .hud { width: 820px; margin-top: 8px; font-size: 0.88rem; color: #c9d1d9; display: flex; justify-content: space-between; }
+    .log { width: 820px; margin-top: 6px; font-size: 0.8rem; color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <strong>KART-9000 Spectator Arena</strong>
+    <div>
+      <label>Blue: <select id="blueSel"></select></label>
+      <label>Red: <select id="redSel"></select></label>
+      <button id="nextBtn">Next Match</button>
+      <label><input type="checkbox" id="autoCycle" checked /> Auto-cycle</label>
+    </div>
+  </div>
+  <canvas id="arena" width="820" height="540"></canvas>
+  <div class="hud"><span id="scoreTxt">Blue 0 - 0 Red</span><span id="timeTxt">Time: 25s</span></div>
+  <div class="log" id="logTxt">Starting match...</div>
+  <script>
+    const AGENTS = [
+      'GuidedTactic+Rec',
+      'ExpertBot+Rec',
+      'AggressiveBot+Rec',
+      'CollectorBot+Rec',
+      'vLLM:direct_cot',
+      'vLLM:hierarchical_skill',
+      'vLLM:reflexion_memory',
+      'RandomBot',
+    ];
+    const blueSel = document.getElementById('blueSel');
+    const redSel = document.getElementById('redSel');
+    const autoCycle = document.getElementById('autoCycle');
+    const scoreTxt = document.getElementById('scoreTxt');
+    const timeTxt = document.getElementById('timeTxt');
+    const logTxt = document.getElementById('logTxt');
+    AGENTS.forEach((a, i) => {
+      blueSel.add(new Option(a, a, false, i === 0));
+      redSel.add(new Option(a, a, false, i === 1));
+    });
+
+    const c = document.getElementById('arena'), ctx = c.getContext('2d');
+    const W = 820, H = 540, MATCH_S = 25;
+    let obstacles, pickups, karts, projectiles, timer, frame, lastT, matchIdx = 0, mem = [[], []], skill = ['ATTACK', 'ATTACK'];
+
+    function resetMatch(advance = false) {
+      if (advance && autoCycle.checked) {
+        matchIdx = (matchIdx + 1) % AGENTS.length;
+        blueSel.value = AGENTS[matchIdx];
+        redSel.value = AGENTS[(matchIdx + 1) % AGENTS.length];
+      }
+      obstacles = [
+        { x: 240, y: 170, r: 30 }, { x: 580, y: 170, r: 30 },
+        { x: 240, y: 370, r: 30 }, { x: 580, y: 370, r: 30 },
+        { x: 410, y: 270, r: 26 },
+      ];
+      pickups = [
+        { x: 410, y: 90, active: true, t: 0 }, { x: 410, y: 450, active: true, t: 0 },
+        { x: 100, y: 270, active: true, t: 0 }, { x: 720, y: 270, active: true, t: 0 },
+      ];
+      karts = [
+        { id: 0, x: 120, y: 270, vx: 0, vy: 0, a: 0, hp: 100, ammo: 3, score: 0, cd: 0, resp: 0, alive: true, stuck: 0, rec: 0, color: '#58a6ff' },
+        { id: 1, x: 700, y: 270, vx: 0, vy: 0, a: Math.PI, hp: 100, ammo: 3, score: 0, cd: 0, resp: 0, alive: true, stuck: 0, rec: 0, color: '#f85149' },
+      ];
+      projectiles = []; timer = MATCH_S; frame = 0; mem = [[], []]; lastT = performance.now();
+      logTxt.textContent = `Match: ${blueSel.value} (Blue) vs ${redSel.value} (Red)`;
+    }
+    document.getElementById('nextBtn').onclick = () => resetMatch(true);
+    blueSel.onchange = () => resetMatch(false);
+    redSel.onchange = () => resetMatch(false);
+
+    function steerTo(k, tx, ty) {
+      let d = ((Math.atan2(ty - k.y, tx - k.x) - k.a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (d < -Math.PI) d += Math.PI * 2;
+      return { left: d < -0.15, right: d > 0.15, diff: Math.abs(d) };
+    }
+    function nearestPickup(k) {
+      let best = null, bd = 1e9;
+      for (const p of pickups) if (p.active) { const d = Math.hypot(p.x - k.x, p.y - k.y); if (d < bd) { bd = d; best = p; } }
+      return { p: best, d: bd };
+    }
+    function chooseInput(name, k, opp) {
+      if (name !== 'RandomBot') {
+        if (k.rec > 0) { k.rec--; const s = steerTo(k, W / 2, H / 2); return { left: s.left, right: s.right, up: k.rec < 5, down: k.rec >= 5, fire: false }; }
+        if (Math.hypot(k.vx, k.vy) < 20) k.stuck++; else k.stuck = 0;
+        if (k.stuck > 10) { k.stuck = 0; k.rec = 12; return { left: false, right: true, up: false, down: true, fire: false }; }
+      }
+      const pk = nearestPickup(k), od = Math.hypot(opp.x - k.x, opp.y - k.y);
+      if (name === 'RandomBot') return { left: Math.random() < 0.2, right: Math.random() < 0.2, up: Math.random() < 0.7, down: false, fire: Math.random() < 0.08 };
+      if (name === 'CollectorBot+Rec') { const t = pk.p || { x: W / 2, y: H / 2 }; const s = steerTo(k, t.x, t.y); return { left: s.left, right: s.right, up: true, down: false, fire: false }; }
+      if (name === 'AggressiveBot+Rec') { const s = steerTo(k, opp.x, opp.y); return { left: s.left, right: s.right, up: true, down: false, fire: s.diff < 0.22 && k.ammo > 0 && od < 380 }; }
+      if (name.startsWith('vLLM:')) {
+        const arch = name.split(':')[1];
+        if (arch === 'direct_cot' || frame % 12 === 0) {
+          if (k.hp < 40 || (arch === 'reflexion_memory' && mem[k.id].includes('low_hp'))) skill[k.id] = 'COLLECT';
+          else if (k.ammo === 0 && pk.p) skill[k.id] = 'COLLECT';
+          else if (od < 340 && k.ammo > 0) skill[k.id] = 'ATTACK';
+          else skill[k.id] = 'CHASE';
+        }
+        const t = (skill[k.id] === 'COLLECT' && pk.p) ? pk.p : opp;
+        const s = steerTo(k, t.x, t.y);
+        return { left: s.left, right: s.right, up: true, down: false, fire: skill[k.id] === 'ATTACK' && s.diff < 0.2 && k.ammo > 0 && od < 340 };
+      }
+      // GuidedTactic+Rec / ExpertBot+Rec
+      const wantPk = pk.p && ((name === 'GuidedTactic+Rec' && k.ammo < 5 && pk.d < 200) || k.hp < 45 || k.ammo === 0);
+      const t = wantPk ? pk.p : opp;
+      const s = steerTo(k, t.x, t.y);
+      const range = name === 'GuidedTactic+Rec' ? 320 : 420;
+      return { left: s.left, right: s.right, up: wantPk || od > 90, down: false, fire: !wantPk && s.diff < 0.2 && k.ammo > 0 && od < range };
+    }
+    function stepKart(k, inp, dt) {
+      if (!k.alive) { k.resp -= dt; if (k.resp <= 0) { k.alive = true; k.hp = 100; k.ammo = 3; k.x = k.id === 0 ? 120 : 700; k.y = 270; k.vx = 0; k.vy = 0; } return; }
+      if (k.cd > 0) k.cd -= dt;
+      if (inp.left) k.a -= 3.2 * dt; if (inp.right) k.a += 3.2 * dt;
+      if (inp.up) { k.vx += Math.cos(k.a) * 420 * dt; k.vy += Math.sin(k.a) * 420 * dt; }
+      if (inp.down) { k.vx -= Math.cos(k.a) * 240 * dt; k.vy -= Math.sin(k.a) * 240 * dt; }
+      k.vx *= Math.pow(0.92, dt * 60); k.vy *= Math.pow(0.92, dt * 60);
+      k.x = Math.min(Math.max(k.x + k.vx * dt, 18), W - 18); k.y = Math.min(Math.max(k.y + k.vy * dt, 18), H - 18);
+      for (const o of obstacles) { const dx = k.x - o.x, dy = k.y - o.y, d = Math.hypot(dx, dy); if (d < o.r + 18 && d > 0.001) { k.x = o.x + (dx / d) * (o.r + 18); k.y = o.y + (dy / d) * (o.r + 18); k.vx *= 0.3; k.vy *= 0.3; } }
+      if (inp.fire && k.ammo > 0 && k.cd <= 0) { k.ammo--; k.cd = 0.4; projectiles.push({ owner: k.id, x: k.x + Math.cos(k.a) * 24, y: k.y + Math.sin(k.a) * 24, vx: Math.cos(k.a) * 520, vy: Math.sin(k.a) * 520, ttl: 1.5 }); }
+    }
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; frame++;
+      if (timer > 0) {
+        timer = Math.max(0, timer - dt);
+        stepKart(karts[0], chooseInput(blueSel.value, karts[0], karts[1]), dt);
+        stepKart(karts[1], chooseInput(redSel.value, karts[1], karts[0]), dt);
+        for (const p of pickups) {
+          if (!p.active) { p.t -= dt; if (p.t <= 0) p.active = true; continue; }
+          for (const k of karts) if (k.alive && Math.hypot(k.x - p.x, k.y - p.y) < 30) { p.active = false; p.t = 6; k.ammo = Math.min(6, k.ammo + 2); k.hp = Math.min(100, k.hp + 20); }
+        }
+        projectiles = projectiles.filter(pr => {
+          pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.ttl -= dt;
+          if (pr.ttl <= 0 || pr.x < 0 || pr.x > W || pr.y < 0 || pr.y > H) return false;
+          for (const o of obstacles) if (Math.hypot(pr.x - o.x, pr.y - o.y) < o.r + 5) return false;
+          for (const k of karts) if (k.alive && k.id !== pr.owner && Math.hypot(pr.x - k.x, pr.y - k.y) < 22) {
+            k.hp -= 35; if (k.hp < 40) mem[k.id].push('low_hp');
+            if (k.hp <= 0) { k.alive = false; k.resp = 2; karts[pr.owner].score++; mem[k.id] = []; }
+            return false;
+          }
+          return true;
+        });
+      } else if (autoCycle.checked) { resetMatch(true); }
+      ctx.clearRect(0, 0, W, H);
+      for (const o of obstacles) { ctx.fillStyle = '#30363d'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); }
+      for (const p of pickups) if (p.active) { ctx.fillStyle = '#d29922'; ctx.fillRect(p.x - 10, p.y - 10, 20, 20); }
+      for (const pr of projectiles) { ctx.fillStyle = '#f0f6fc'; ctx.beginPath(); ctx.arc(pr.x, pr.y, 5, 0, Math.PI * 2); ctx.fill(); }
+      for (const k of karts) if (k.alive) {
+        ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(k.a);
+        ctx.fillStyle = k.color; ctx.fillRect(-16, -12, 32, 24);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(8, -4, 10, 8);
+        ctx.restore();
+        ctx.fillStyle = '#8b949e'; ctx.font = '11px system-ui'; ctx.fillText(`HP:${k.hp} A:${k.ammo}`, k.x - 24, k.y - 18);
+      }
+      scoreTxt.textContent = `${blueSel.value} ${karts[0].score} - ${karts[1].score} ${redSel.value}`;
+      timeTxt.textContent = `Time: ${Math.ceil(timer)}s`;
+      requestAnimationFrame(tick);
+    }
+    resetMatch(false);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
