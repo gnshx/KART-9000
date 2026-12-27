@@ -1,5 +1,7 @@
 # KART-9000
 
+[OMEGA research roadmap](docs/OMEGA_ROADMAP.md) — 12-week plan for comparing imitation, video learning, reinforcement learning, self-play and hybrid agents.
+
 **Learning to Drive, Fight, Adapt and Win.**
 
 Multi-agent reinforcement learning, imitation learning, world models, and competitive self-play (`KART-ALPHA`) for autonomous kart combat.
