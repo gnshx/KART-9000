@@ -1,0 +1,51 @@
+{
+  "games": 100,
+  "participants": [
+    "Guided+ARv2",
+    "Expert+ARv2",
+    "Guided+RecV1",
+    "AlphaV3+ARv2"
+  ],
+  "results": {
+    "Guided+ARv2": {
+      "wins": 44,
+      "wr": 0.44,
+      "avg_rew": 6.252,
+      "elims": 71,
+      "hits": 342,
+      "deaths": 46,
+      "avg_colls": 131.2,
+      "stuck_pct": 4.92
+    },
+    "Expert+ARv2": {
+      "wins": 29,
+      "wr": 0.29,
+      "avg_rew": 4.403,
+      "elims": 56,
+      "hits": 363,
+      "deaths": 59,
+      "avg_colls": 120.7,
+      "stuck_pct": 5.72
+    },
+    "Guided+RecV1": {
+      "wins": 25,
+      "wr": 0.25,
+      "avg_rew": 6.581,
+      "elims": 78,
+      "hits": 355,
+      "deaths": 46,
+      "avg_colls": 160.1,
+      "stuck_pct": 19.55
+    },
+    "AlphaV3+ARv2": {
+      "wins": 2,
+      "wr": 0.02,
+      "avg_rew": -2.991,
+      "elims": 8,
+      "hits": 50,
+      "deaths": 62,
+      "avg_colls": 68.6,
+      "stuck_pct": 2.64
+    }
+  }
+}

@@ -41,6 +41,9 @@ def main() -> None:
         "action_labels_shortdt": load_json("experiments/action_labels_shortdt_summary.json"),
         "pixel_bc_gpu": load_json("experiments/pixel_bc_gpu/pixel_bc_metrics.json"),
         "rtx3060_ppo_10m": load_json("experiments/rtx3060_ppo_10m/kart_ppo_metrics.json"),
+        "omega_b1_b4_baseline": load_json("experiments/omega_b1_b4_baseline.json"),
+        "recovery_avoid_v2_eval": load_json("experiments/recovery_avoid_v2_eval.json"),
+        "ffa_4p_v2_vs_v1": load_json("experiments/ffa_4p_v2_vs_v1.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

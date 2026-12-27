@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-live-qwen-eval-gpu",
+  "title": "KART 9000 Live Qwen Eval GPU",
+  "code_file": "eval_live_qwen_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

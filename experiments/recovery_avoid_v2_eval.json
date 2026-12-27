@@ -1,0 +1,145 @@
+{
+  "elapsed_s": 11.27,
+  "matchups": [
+    {
+      "matchup": "Guided+RecV2 vs Guided+RecV1",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.57,
+        "ci95_low": 0.49,
+        "ci95_high": 0.64
+      },
+      "combat_score_a": {
+        "mean": 0.595,
+        "ci95_low": 0.525,
+        "ci95_high": 0.66
+      },
+      "elims": "44-42",
+      "hits": "228-222",
+      "deaths_a": 42,
+      "avg_colls_a": 202.6,
+      "avg_colls_b": 188.3,
+      "stuck_frac_a": 0.1479
+    },
+    {
+      "matchup": "Guided+ARv2 vs Guided+ARv1",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.7,
+        "ci95_low": 0.6198,
+        "ci95_high": 0.78
+      },
+      "combat_score_a": {
+        "mean": 0.63,
+        "ci95_low": 0.53,
+        "ci95_high": 0.725
+      },
+      "elims": "28-36",
+      "hits": "177-187",
+      "deaths_a": 36,
+      "avg_colls_a": 234.7,
+      "avg_colls_b": 223.1,
+      "stuck_frac_a": 0.0791
+    },
+    {
+      "matchup": "Guided+ARv2 vs RandomBot",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.92,
+        "ci95_low": 0.86,
+        "ci95_high": 0.97
+      },
+      "combat_score_a": {
+        "mean": 0.99,
+        "ci95_low": 0.97,
+        "ci95_high": 1.0
+      },
+      "elims": "93-1",
+      "hits": "339-29",
+      "deaths_a": 1,
+      "avg_colls_a": 182.5,
+      "avg_colls_b": 51.7,
+      "stuck_frac_a": 0.0615
+    },
+    {
+      "matchup": "ExpertBot+RecV2 vs ExpertBot+RecV1",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.57,
+        "ci95_low": 0.48,
+        "ci95_high": 0.65
+      },
+      "combat_score_a": {
+        "mean": 0.6,
+        "ci95_low": 0.52,
+        "ci95_high": 0.6801
+      },
+      "elims": "44-40",
+      "hits": "273-234",
+      "deaths_a": 40,
+      "avg_colls_a": 202.2,
+      "avg_colls_b": 188.9,
+      "stuck_frac_a": 0.1483
+    },
+    {
+      "matchup": "Expert+ARv2 vs Guided+ARv2",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.57,
+        "ci95_low": 0.465,
+        "ci95_high": 0.67
+      },
+      "combat_score_a": {
+        "mean": 0.59,
+        "ci95_low": 0.475,
+        "ci95_high": 0.7
+      },
+      "elims": "47-38",
+      "hits": "286-223",
+      "deaths_a": 38,
+      "avg_colls_a": 181.4,
+      "avg_colls_b": 235.8,
+      "stuck_frac_a": 0.0651
+    },
+    {
+      "matchup": "AlphaV3+RecV2 vs AlphaV3+RecV1",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.6,
+        "ci95_low": 0.52,
+        "ci95_high": 0.68
+      },
+      "combat_score_a": {
+        "mean": 0.535,
+        "ci95_low": 0.495,
+        "ci95_high": 0.57
+      },
+      "elims": "17-17",
+      "hits": "55-59",
+      "deaths_a": 17,
+      "avg_colls_a": 473.1,
+      "avg_colls_b": 640.0,
+      "stuck_frac_a": 0.1109
+    },
+    {
+      "matchup": "AlphaV3+ARv2 vs AlphaV3+RecV1",
+      "games": 100,
+      "reward_score_a": {
+        "mean": 0.9,
+        "ci95_low": 0.84,
+        "ci95_high": 0.95
+      },
+      "combat_score_a": {
+        "mean": 0.58,
+        "ci95_low": 0.515,
+        "ci95_high": 0.645
+      },
+      "elims": "11-14",
+      "hits": "44-51",
+      "deaths_a": 14,
+      "avg_colls_a": 171.3,
+      "avg_colls_b": 655.6,
+      "stuck_frac_a": 0.0593
+    }
+  ]
+}

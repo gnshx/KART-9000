@@ -1,0 +1,524 @@
+{
+  "schema": {
+    "canonical_schema": "kart-v1",
+    "legacy_ppo_schema": "legacy-ppo-v0",
+    "action_space_size": 18,
+    "canonical_action_order": "steer(3) x throttle(3) x fire(2)",
+    "legacy_ppo_action_order": "throttle(3) x steer(3) x fire(2)",
+    "obs_fields_v1": [
+      "x_norm",
+      "y_norm",
+      "vx_norm",
+      "vy_norm",
+      "cos_heading",
+      "sin_heading",
+      "hp_norm",
+      "ammo_norm",
+      "alive",
+      "opp_dx_norm",
+      "opp_dy_norm",
+      "opp_dist_norm",
+      "pickup_dx_norm",
+      "pickup_dy_norm",
+      "pickup_dist_norm",
+      "time_elapsed_frac"
+    ],
+    "lidar_fields_v1": [
+      "lidar_0deg",
+      "lidar_45deg",
+      "lidar_90deg",
+      "lidar_135deg",
+      "lidar_180deg",
+      "lidar_225deg",
+      "lidar_270deg",
+      "lidar_315deg"
+    ],
+    "obs_fields_legacy_ppo": [
+      "x_norm",
+      "y_norm",
+      "cos_heading",
+      "sin_heading",
+      "vx_over_10",
+      "vy_over_10",
+      "hp_norm",
+      "ammo_norm",
+      "opp_dx_norm",
+      "opp_dy_norm",
+      "opp_dist_norm",
+      "opp_hp_norm",
+      "pickup_dx_norm",
+      "pickup_dy_norm",
+      "pickup_dist_norm",
+      "time_remaining_frac"
+    ],
+    "env_obs_to_legacy_caveat": "opp_hp_norm defaults to 1.0 because KartEnvironment.observe() omits opponent HP"
+  },
+  "elapsed_s": 17.3,
+  "config": {
+    "pairs_per_duel": 50,
+    "ffa_seeds": 25,
+    "max_steps": 450
+  },
+  "privilege_tiers": {
+    "RandomBot": "obs_16",
+    "ExpertBot": "obs_16",
+    "ExpertBot+Rec": "obs_16",
+    "GuidedTactic": "obs_16",
+    "GuidedTactic+Rec": "obs_16",
+    "GuidedTactic+AR": "privileged_obstacles",
+    "AlphaV3": "obs_16",
+    "AlphaV3+Rec": "obs_16",
+    "AlphaV5_FFA+Rec": "obs_16"
+  },
+  "duels_b3": [
+    {
+      "matchup": "AlphaV3+Rec vs AlphaV3",
+      "policy_a": "AlphaV3+Rec",
+      "policy_b": "AlphaV3",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 90,
+      "draws": 0,
+      "wins_b": 10,
+      "score_rate_a": {
+        "mean": 0.9,
+        "ci95_low": 0.84,
+        "ci95_high": 0.95
+      },
+      "strict_win_rate_a": 0.9,
+      "reward_diff_a_minus_b": {
+        "mean": 19.4742,
+        "ci95_low": 16.2977,
+        "ci95_high": 22.7568
+      },
+      "elims_a": 10,
+      "hits_a": 38,
+      "deaths_a": 10,
+      "pickups_a": 60,
+      "collisions_a": 55538,
+      "stuck_frac_a": 0.2349,
+      "latency_a_ms": {
+        "p50": 0.012,
+        "p95": 0.014,
+        "p99": 0.017
+      }
+    },
+    {
+      "matchup": "AlphaV3+Rec vs ExpertBot+Rec",
+      "policy_a": "AlphaV3+Rec",
+      "policy_b": "ExpertBot+Rec",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 20,
+      "draws": 0,
+      "wins_b": 80,
+      "score_rate_a": {
+        "mean": 0.2,
+        "ci95_low": 0.13,
+        "ci95_high": 0.28
+      },
+      "strict_win_rate_a": 0.2,
+      "reward_diff_a_minus_b": {
+        "mean": -9.6986,
+        "ci95_low": -13.1635,
+        "ci95_high": -6.4484
+      },
+      "elims_a": 10,
+      "hits_a": 37,
+      "deaths_a": 29,
+      "pickups_a": 61,
+      "collisions_a": 49695,
+      "stuck_frac_a": 0.2279,
+      "latency_a_ms": {
+        "p50": 0.0112,
+        "p95": 0.0139,
+        "p99": 0.0179
+      }
+    },
+    {
+      "matchup": "AlphaV3+Rec vs ExpertBot",
+      "policy_a": "AlphaV3+Rec",
+      "policy_b": "ExpertBot",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 58,
+      "draws": 0,
+      "wins_b": 42,
+      "score_rate_a": {
+        "mean": 0.58,
+        "ci95_low": 0.47,
+        "ci95_high": 0.69
+      },
+      "strict_win_rate_a": 0.58,
+      "reward_diff_a_minus_b": {
+        "mean": 2.0242,
+        "ci95_low": -3.0346,
+        "ci95_high": 7.1637
+      },
+      "elims_a": 10,
+      "hits_a": 39,
+      "deaths_a": 48,
+      "pickups_a": 64,
+      "collisions_a": 46662,
+      "stuck_frac_a": 0.2241,
+      "latency_a_ms": {
+        "p50": 0.0113,
+        "p95": 0.0145,
+        "p99": 0.0208
+      }
+    },
+    {
+      "matchup": "AlphaV3+Rec vs GuidedTactic+Rec",
+      "policy_a": "AlphaV3+Rec",
+      "policy_b": "GuidedTactic+Rec",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 18,
+      "draws": 0,
+      "wins_b": 82,
+      "score_rate_a": {
+        "mean": 0.18,
+        "ci95_low": 0.11,
+        "ci95_high": 0.25
+      },
+      "strict_win_rate_a": 0.18,
+      "reward_diff_a_minus_b": {
+        "mean": -10.8122,
+        "ci95_low": -13.9992,
+        "ci95_high": -7.9042
+      },
+      "elims_a": 5,
+      "hits_a": 25,
+      "deaths_a": 28,
+      "pickups_a": 54,
+      "collisions_a": 51759,
+      "stuck_frac_a": 0.2266,
+      "latency_a_ms": {
+        "p50": 0.0122,
+        "p95": 0.0153,
+        "p99": 0.02
+      }
+    },
+    {
+      "matchup": "AlphaV3+Rec vs GuidedTactic+AR",
+      "policy_a": "AlphaV3+Rec",
+      "policy_b": "GuidedTactic+AR",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 20,
+      "draws": 0,
+      "wins_b": 80,
+      "score_rate_a": {
+        "mean": 0.2,
+        "ci95_low": 0.12,
+        "ci95_high": 0.29
+      },
+      "strict_win_rate_a": 0.2,
+      "reward_diff_a_minus_b": {
+        "mean": -9.4496,
+        "ci95_low": -12.233,
+        "ci95_high": -6.6835
+      },
+      "elims_a": 3,
+      "hits_a": 16,
+      "deaths_a": 19,
+      "pickups_a": 61,
+      "collisions_a": 54091,
+      "stuck_frac_a": 0.2251,
+      "latency_a_ms": {
+        "p50": 0.0115,
+        "p95": 0.0143,
+        "p99": 0.019
+      }
+    },
+    {
+      "matchup": "GuidedTactic+AR vs ExpertBot+Rec",
+      "policy_a": "GuidedTactic+AR",
+      "policy_b": "ExpertBot+Rec",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 45,
+      "draws": 0,
+      "wins_b": 55,
+      "score_rate_a": {
+        "mean": 0.45,
+        "ci95_low": 0.36,
+        "ci95_high": 0.54
+      },
+      "strict_win_rate_a": 0.45,
+      "reward_diff_a_minus_b": {
+        "mean": -1.1406,
+        "ci95_low": -3.2908,
+        "ci95_high": 1.0826
+      },
+      "elims_a": 18,
+      "hits_a": 101,
+      "deaths_a": 21,
+      "pickups_a": 248,
+      "collisions_a": 23849,
+      "stuck_frac_a": 0.2531,
+      "latency_a_ms": {
+        "p50": 0.0011,
+        "p95": 0.0048,
+        "p99": 0.0056
+      }
+    },
+    {
+      "matchup": "GuidedTactic+AR vs GuidedTactic+Rec",
+      "policy_a": "GuidedTactic+AR",
+      "policy_b": "GuidedTactic+Rec",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 49,
+      "draws": 0,
+      "wins_b": 51,
+      "score_rate_a": {
+        "mean": 0.49,
+        "ci95_low": 0.4,
+        "ci95_high": 0.58
+      },
+      "strict_win_rate_a": 0.49,
+      "reward_diff_a_minus_b": {
+        "mean": 0.2784,
+        "ci95_low": -1.5496,
+        "ci95_high": 2.3502
+      },
+      "elims_a": 25,
+      "hits_a": 126,
+      "deaths_a": 22,
+      "pickups_a": 245,
+      "collisions_a": 22844,
+      "stuck_frac_a": 0.2446,
+      "latency_a_ms": {
+        "p50": 0.0012,
+        "p95": 0.0048,
+        "p99": 0.0056
+      }
+    },
+    {
+      "matchup": "GuidedTactic+Rec vs GuidedTactic",
+      "policy_a": "GuidedTactic+Rec",
+      "policy_b": "GuidedTactic",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 74,
+      "draws": 0,
+      "wins_b": 26,
+      "score_rate_a": {
+        "mean": 0.74,
+        "ci95_low": 0.64,
+        "ci95_high": 0.83
+      },
+      "strict_win_rate_a": 0.74,
+      "reward_diff_a_minus_b": {
+        "mean": 12.0202,
+        "ci95_low": 7.678,
+        "ci95_high": 16.3435
+      },
+      "elims_a": 30,
+      "hits_a": 159,
+      "deaths_a": 49,
+      "pickups_a": 287,
+      "collisions_a": 21171,
+      "stuck_frac_a": 0.2477,
+      "latency_a_ms": {
+        "p50": 0.0012,
+        "p95": 0.0017,
+        "p99": 0.0023
+      }
+    },
+    {
+      "matchup": "ExpertBot+Rec vs ExpertBot",
+      "policy_a": "ExpertBot+Rec",
+      "policy_b": "ExpertBot",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 75,
+      "draws": 0,
+      "wins_b": 25,
+      "score_rate_a": {
+        "mean": 0.75,
+        "ci95_low": 0.66,
+        "ci95_high": 0.83
+      },
+      "strict_win_rate_a": 0.75,
+      "reward_diff_a_minus_b": {
+        "mean": 10.9086,
+        "ci95_low": 6.747,
+        "ci95_high": 14.9169
+      },
+      "elims_a": 26,
+      "hits_a": 176,
+      "deaths_a": 47,
+      "pickups_a": 232,
+      "collisions_a": 20939,
+      "stuck_frac_a": 0.2486,
+      "latency_a_ms": {
+        "p50": 0.0012,
+        "p95": 0.0017,
+        "p99": 0.0025
+      }
+    },
+    {
+      "matchup": "GuidedTactic+AR vs RandomBot",
+      "policy_a": "GuidedTactic+AR",
+      "policy_b": "RandomBot",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 29,
+      "draws": 0,
+      "wins_b": 71,
+      "score_rate_a": {
+        "mean": 0.29,
+        "ci95_low": 0.2,
+        "ci95_high": 0.39
+      },
+      "strict_win_rate_a": 0.29,
+      "reward_diff_a_minus_b": {
+        "mean": 1.8226,
+        "ci95_low": -1.2531,
+        "ci95_high": 5.3914
+      },
+      "elims_a": 27,
+      "hits_a": 112,
+      "deaths_a": 0,
+      "pickups_a": 233,
+      "collisions_a": 24208,
+      "stuck_frac_a": 0.2545,
+      "latency_a_ms": {
+        "p50": 0.0014,
+        "p95": 0.0054,
+        "p99": 0.0066
+      }
+    },
+    {
+      "matchup": "AlphaV5_FFA+Rec vs GuidedTactic+AR",
+      "policy_a": "AlphaV5_FFA+Rec",
+      "policy_b": "GuidedTactic+AR",
+      "games": 100,
+      "num_pairs": 50,
+      "wins_a": 18,
+      "draws": 0,
+      "wins_b": 82,
+      "score_rate_a": {
+        "mean": 0.18,
+        "ci95_low": 0.11,
+        "ci95_high": 0.26
+      },
+      "strict_win_rate_a": 0.18,
+      "reward_diff_a_minus_b": {
+        "mean": -8.6806,
+        "ci95_low": -10.7171,
+        "ci95_high": -6.8374
+      },
+      "elims_a": 0,
+      "hits_a": 0,
+      "deaths_a": 21,
+      "pickups_a": 46,
+      "collisions_a": 45216,
+      "stuck_frac_a": 0.1046,
+      "latency_a_ms": {
+        "p50": 0.0128,
+        "p95": 0.016,
+        "p99": 0.0256
+      }
+    }
+  ],
+  "ffa_4p_b4": {
+    "games": 100,
+    "num_seeds": 25,
+    "rotations_per_seed": 4,
+    "participants": [
+      "GuidedTactic+AR",
+      "GuidedTactic+Rec",
+      "ExpertBot+Rec",
+      "AlphaV3+Rec"
+    ],
+    "results": {
+      "GuidedTactic+AR": {
+        "games": 100,
+        "wins": 22,
+        "draws": 0,
+        "win_rate": {
+          "mean": 0.22,
+          "ci95_low": 0.15,
+          "ci95_high": 0.29
+        },
+        "avg_reward": {
+          "mean": -0.4368,
+          "ci95_low": -2.5246,
+          "ci95_high": 1.8704
+        },
+        "mean_placement": 2.24,
+        "elims": 32,
+        "hits": 182,
+        "deaths": 28,
+        "pickups": 249,
+        "stuck_frac": 0.2455
+      },
+      "GuidedTactic+Rec": {
+        "games": 100,
+        "wins": 35,
+        "draws": 0,
+        "win_rate": {
+          "mean": 0.35,
+          "ci95_low": 0.28,
+          "ci95_high": 0.42
+        },
+        "avg_reward": {
+          "mean": 4.0606,
+          "ci95_low": 1.6284,
+          "ci95_high": 6.7077
+        },
+        "mean_placement": 2.06,
+        "elims": 59,
+        "hits": 283,
+        "deaths": 35,
+        "pickups": 335,
+        "stuck_frac": 0.2159
+      },
+      "ExpertBot+Rec": {
+        "games": 100,
+        "wins": 43,
+        "draws": 0,
+        "win_rate": {
+          "mean": 0.43,
+          "ci95_low": 0.36,
+          "ci95_high": 0.5
+        },
+        "avg_reward": {
+          "mean": 3.7138,
+          "ci95_low": 2.1502,
+          "ci95_high": 5.205
+        },
+        "mean_placement": 1.9,
+        "elims": 50,
+        "hits": 277,
+        "deaths": 31,
+        "pickups": 300,
+        "stuck_frac": 0.1975
+      },
+      "AlphaV3+Rec": {
+        "games": 100,
+        "wins": 0,
+        "draws": 0,
+        "win_rate": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "avg_reward": {
+          "mean": -13.9042,
+          "ci95_low": -15.3569,
+          "ci95_high": -12.5017
+        },
+        "mean_placement": 3.8,
+        "elims": 2,
+        "hits": 18,
+        "deaths": 49,
+        "pickups": 55,
+        "stuck_frac": 0.1797
+      }
+    }
+  }
+}

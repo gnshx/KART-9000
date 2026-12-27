@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-pixel-bc-v2-gpu",
+  "title": "KART 9000 Pixel BC v2 GPU",
+  "code_file": "train_pixel_bc_v2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-pixel-action-shortdt"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

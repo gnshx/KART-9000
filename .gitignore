@@ -4,3 +4,12 @@ __pycache__/
 .venv/
 *.egg-info/
 *.log
+artifacts/
+datasets/human_gameplay/
+datasets/hf_smash_karts_trajectory/
+datasets/roboflow_smashkart/train/
+datasets/roboflow_smashkart/valid/
+datasets/roboflow_smashkart/test/
+experiments/kaggle_yolo_gpu/
+experiments/kaggle_yolo_gpu_v2/smashkart/
+experiments/kaggle_yolo_gpu_v2/yolov8n.pt
