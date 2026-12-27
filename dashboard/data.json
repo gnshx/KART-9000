@@ -135807,5 +135807,256 @@
         "stuck_pct": 8.37
       }
     }
+  },
+  "kaggle_live_qwen_fewshot": {
+    "gpu_name": "Tesla T4",
+    "results": [
+      {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "quant_mode": "torch.bfloat16",
+        "probe_passed": 1,
+        "probe_total": 4,
+        "probe_json_valid": 4,
+        "probe_avg_ms": 1685.0,
+        "probe_traces": [
+          {
+            "id": "low_hp_pickup",
+            "got": "RECOVER",
+            "expected": [
+              "EVADE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": false,
+            "ms": 3296.1,
+            "raw": "{\"skill\": \"RECOVER\", \"reason\": \"hp low\"}"
+          },
+          {
+            "id": "empty_ammo",
+            "got": "COLLECT",
+            "expected": [
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 1130.1,
+            "raw": "{\"skill\": \"COLLECT\", \"reason\": \"ammo low\"}"
+          },
+          {
+            "id": "clear_shot",
+            "got": "RECOVER",
+            "expected": [
+              "ATTACK",
+              "CHASE"
+            ],
+            "json_ok": true,
+            "ok": false,
+            "ms": 1152.4,
+            "raw": "{\"skill\": \"RECOVER\", \"reason\": \"high health\"}"
+          },
+          {
+            "id": "distant_opponent",
+            "got": "RECOVER",
+            "expected": [
+              "CHASE",
+              "EXPLORE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": false,
+            "ms": 1161.3,
+            "raw": "{\"skill\": \"RECOVER\", \"reason\": \"hp max\"}"
+          }
+        ],
+        "architectures": {
+          "hierarchical_skill": {
+            "games": 4,
+            "win_rate": 0.25,
+            "avg_reward": -4.065,
+            "elims": 0,
+            "hits": 2,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 1156.7,
+            "p95_latency_ms": 1185.3
+          },
+          "reflexion_memory": {
+            "games": 4,
+            "win_rate": 0.0,
+            "avg_reward": -3.68,
+            "elims": 0,
+            "hits": 2,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 1177.2,
+            "p95_latency_ms": 1269.1
+          }
+        }
+      },
+      {
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "quant_mode": "torch.bfloat16",
+        "probe_passed": 3,
+        "probe_total": 4,
+        "probe_json_valid": 4,
+        "probe_avg_ms": 1886.2,
+        "probe_traces": [
+          {
+            "id": "low_hp_pickup",
+            "got": "COLLECT",
+            "expected": [
+              "EVADE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 2037.7,
+            "raw": "{\"skill\": \"COLLECT\", \"reason\": \"low hp\"}"
+          },
+          {
+            "id": "empty_ammo",
+            "got": "COLLECT",
+            "expected": [
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 1863.9,
+            "raw": "{\"skill\": \"COLLECT\", \"reason\": \"no ammo\"}"
+          },
+          {
+            "id": "clear_shot",
+            "got": "COLLECT",
+            "expected": [
+              "ATTACK",
+              "CHASE"
+            ],
+            "json_ok": true,
+            "ok": false,
+            "ms": 1849.7,
+            "raw": "{\"skill\": \"COLLECT\", \"reason\": \"pickup_available\"}"
+          },
+          {
+            "id": "distant_opponent",
+            "got": "CHASE",
+            "expected": [
+              "CHASE",
+              "EXPLORE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 1793.6,
+            "raw": "{\"skill\": \"CHASE\", \"reason\": \"far opponent\"}"
+          }
+        ],
+        "architectures": {
+          "hierarchical_skill": {
+            "games": 4,
+            "win_rate": 0.75,
+            "avg_reward": 3.395,
+            "elims": 2,
+            "hits": 6,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 1858.6,
+            "p95_latency_ms": 1922.8
+          },
+          "reflexion_memory": {
+            "games": 4,
+            "win_rate": 0.75,
+            "avg_reward": 3.395,
+            "elims": 2,
+            "hits": 6,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 1898.1,
+            "p95_latency_ms": 1975.3
+          }
+        }
+      },
+      {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "quant_mode": "nf4_4bit",
+        "probe_passed": 4,
+        "probe_total": 4,
+        "probe_json_valid": 4,
+        "probe_avg_ms": 3688.6,
+        "probe_traces": [
+          {
+            "id": "low_hp_pickup",
+            "got": "EVADE",
+            "expected": [
+              "EVADE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 3836.2,
+            "raw": "{\"skill\": \"EVADE\", \"reason\": \"low hp\"}"
+          },
+          {
+            "id": "empty_ammo",
+            "got": "COLLECT",
+            "expected": [
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 3617.1,
+            "raw": "{\"skill\": \"COLLECT\", \"reason\": \"no ammo\"}"
+          },
+          {
+            "id": "clear_shot",
+            "got": "CHASE",
+            "expected": [
+              "ATTACK",
+              "CHASE"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 3637.0,
+            "raw": "{\"skill\": \"CHASE\", \"reason\": \"close opponent\"}"
+          },
+          {
+            "id": "distant_opponent",
+            "got": "CHASE",
+            "expected": [
+              "CHASE",
+              "EXPLORE",
+              "COLLECT"
+            ],
+            "json_ok": true,
+            "ok": true,
+            "ms": 3664.0,
+            "raw": "{\"skill\": \"CHASE\", \"reason\": \"close opponent\"}"
+          }
+        ],
+        "architectures": {
+          "hierarchical_skill": {
+            "games": 4,
+            "win_rate": 0.25,
+            "avg_reward": -3.52,
+            "elims": 0,
+            "hits": 3,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 3848.3,
+            "p95_latency_ms": 3960.1
+          },
+          "reflexion_memory": {
+            "games": 4,
+            "win_rate": 0.0,
+            "avg_reward": -4.485,
+            "elims": 0,
+            "hits": 0,
+            "llm_calls": 32,
+            "json_valid_rate": 1.0,
+            "avg_latency_ms": 4085.6,
+            "p95_latency_ms": 4253.0
+          }
+        }
+      }
+    ]
   }
 }
