@@ -89,11 +89,30 @@
       for (const p of pickups) if (p.active) { const d = Math.hypot(p.x - k.x, p.y - k.y); if (d < bd) { bd = d; best = p; } }
       return { p: best, d: bd };
     }
+    function avoidObstacle(k) {
+      let best = null, bd = 1e9;
+      for (const o of obstacles) {
+        const dx = o.x - k.x, dy = o.y - k.y;
+        const d = Math.hypot(dx, dy) - o.r;
+        if (d < 55 && d < bd) {
+          let diff = ((Math.atan2(dy, dx) - k.a + Math.PI) % (Math.PI * 2)) - Math.PI;
+          if (diff < -Math.PI) diff += Math.PI * 2;
+          if (Math.abs(diff) < 1.1) { bd = d; best = diff; }
+        }
+      }
+      if (best === null) return null;
+      return { left: best >= 0, right: best < 0, up: true, down: false, fire: false };
+    }
     function chooseInput(name, k, opp) {
       if (name !== 'RandomBot') {
-        if (k.rec > 0) { k.rec--; const s = steerTo(k, W / 2, H / 2); return { left: s.left, right: s.right, up: k.rec < 5, down: k.rec >= 5, fire: false }; }
-        if (Math.hypot(k.vx, k.vy) < 20) k.stuck++; else k.stuck = 0;
-        if (k.stuck > 10) { k.stuck = 0; k.rec = 12; return { left: false, right: true, up: false, down: true, fire: false }; }
+        if (k.rec > 0) {
+          k.rec--;
+          return { left: k.id === 0, right: k.id !== 0, up: k.rec < 5, down: k.rec >= 5, fire: false };
+        }
+        if (Math.hypot(k.vx, k.vy) < 25) k.stuck++; else k.stuck = 0;
+        if (k.stuck > 12) { k.stuck = 0; k.rec = 16; return { left: k.id === 0, right: k.id !== 0, up: false, down: true, fire: false }; }
+        const av = avoidObstacle(k);
+        if (av) return av;
       }
       const pk = nearestPickup(k), od = Math.hypot(opp.x - k.x, opp.y - k.y);
       if (name === 'RandomBot') return { left: Math.random() < 0.2, right: Math.random() < 0.2, up: Math.random() < 0.7, down: false, fire: Math.random() < 0.08 };
