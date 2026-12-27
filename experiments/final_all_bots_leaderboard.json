@@ -1,0 +1,78 @@
+{
+  "matches": 56,
+  "elapsed_s": 1.99,
+  "leaderboard": [
+    {
+      "agent": "RandomBot",
+      "elo": 1100.6,
+      "w_d_l": "12-0-2",
+      "win_rate": 0.857,
+      "avg_reward": -0.967,
+      "elims": 0,
+      "hits": 5
+    },
+    {
+      "agent": "GuidedTactic+AR",
+      "elo": 1072.85,
+      "w_d_l": "11-0-3",
+      "win_rate": 0.786,
+      "avg_reward": 3.413,
+      "elims": 7,
+      "hits": 27
+    },
+    {
+      "agent": "Aggressive+AR",
+      "elo": 1013.53,
+      "w_d_l": "8-0-6",
+      "win_rate": 0.571,
+      "avg_reward": -3.883,
+      "elims": 3,
+      "hits": 14
+    },
+    {
+      "agent": "KartAlphaV3+AR",
+      "elo": 1002.02,
+      "w_d_l": "7-0-7",
+      "win_rate": 0.5,
+      "avg_reward": -4.777,
+      "elims": 0,
+      "hits": 3
+    },
+    {
+      "agent": "ExpertBot+AR",
+      "elo": 998.79,
+      "w_d_l": "7-0-7",
+      "win_rate": 0.5,
+      "avg_reward": -5.994,
+      "elims": 2,
+      "hits": 16
+    },
+    {
+      "agent": "KartAlphaFFA+AR",
+      "elo": 947.63,
+      "w_d_l": "4-0-10",
+      "win_rate": 0.286,
+      "avg_reward": -7.449,
+      "elims": 0,
+      "hits": 0
+    },
+    {
+      "agent": "KartAlphaV5+AR",
+      "elo": 942.76,
+      "w_d_l": "4-0-10",
+      "win_rate": 0.286,
+      "avg_reward": -7.027,
+      "elims": 0,
+      "hits": 0
+    },
+    {
+      "agent": "Collector+AR",
+      "elo": 921.82,
+      "w_d_l": "3-0-11",
+      "win_rate": 0.214,
+      "avg_reward": -5.599,
+      "elims": 0,
+      "hits": 0
+    }
+  ]
+}
