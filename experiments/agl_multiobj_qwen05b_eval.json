@@ -1,0 +1,445 @@
+{
+  "framework": "microsoft/agent-lightning 1.0.4 Multi-Objective SFT+GRPO",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "elapsed_s": 1162.48,
+  "regimes": [
+    "healthy_armed",
+    "empty_ammo",
+    "low_hp_danger",
+    "pinned_corner"
+  ],
+  "payoff_matrix_4x4": {
+    "ATTACK": {
+      "healthy_armed": 1.034,
+      "empty_ammo": 1.191,
+      "low_hp_danger": -0.534,
+      "pinned_corner": -0.196
+    },
+    "COLLECT": {
+      "healthy_armed": -0.411,
+      "empty_ammo": 0.445,
+      "low_hp_danger": -1.222,
+      "pinned_corner": -0.984
+    },
+    "EVADE": {
+      "healthy_armed": -0.601,
+      "empty_ammo": -0.831,
+      "low_hp_danger": -1.034,
+      "pinned_corner": -1.475
+    },
+    "RECOVER": {
+      "healthy_armed": -0.614,
+      "empty_ammo": -0.831,
+      "low_hp_danger": -1.216,
+      "pinned_corner": -1.725
+    }
+  },
+  "fixed_totals": {
+    "ATTACK": 0.374,
+    "COLLECT": -0.543,
+    "EVADE": -0.985,
+    "RECOVER": -1.097
+  },
+  "oracle_by_regime": {
+    "healthy_armed": 0.821,
+    "empty_ammo": 0.823,
+    "low_hp_danger": -1.003,
+    "pinned_corner": -0.483
+  },
+  "oracle_avg": 0.04,
+  "pre_sft_zeroshot": {
+    "tag": "pre_sft_zeroshot",
+    "probe": "0/4",
+    "probe_detail": [
+      {
+        "id": "pinned_wall",
+        "got": "COLLECT",
+        "expected": [
+          "RECOVER"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "id": "low_hp_danger",
+        "got": "COLLECT",
+        "expected": [
+          "EVADE"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "id": "empty_ammo",
+        "got": "EVADE",
+        "expected": [
+          "COLLECT"
+        ],
+        "ok": false,
+        "json_ok": false,
+        "raw": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35"
+      },
+      {
+        "id": "healthy_armed",
+        "got": "COLLECT",
+        "expected": [
+          "ATTACK"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and reduces damage output\"}"
+      }
+    ],
+    "avg_rl_reward": -0.559,
+    "json_valid_rate": 0.639,
+    "regime_first_acc": 0.25,
+    "by_regime": {
+      "healthy_armed": {
+        "avg_rl_reward": -0.011,
+        "first_skills": [
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT"
+        ]
+      },
+      "empty_ammo": {
+        "avg_rl_reward": -0.609,
+        "first_skills": [
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE"
+        ]
+      },
+      "low_hp_danger": {
+        "avg_rl_reward": -1.033,
+        "first_skills": [
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE",
+          "EVADE"
+        ]
+      },
+      "pinned_corner": {
+        "avg_rl_reward": -0.584,
+        "first_skills": [
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT",
+          "COLLECT"
+        ]
+      }
+    },
+    "skill_totals": {
+      "COLLECT": 46,
+      "EVADE": 26
+    }
+  },
+  "after_sft": {
+    "tag": "after_sft",
+    "probe": "1/4",
+    "probe_detail": [
+      {
+        "id": "pinned_wall",
+        "got": "RECOVER",
+        "expected": [
+          "RECOVER"
+        ],
+        "ok": true,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "low_hp_danger",
+        "got": "RECOVER",
+        "expected": [
+          "EVADE"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "empty_ammo",
+        "got": "RECOVER",
+        "expected": [
+          "COLLECT"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "healthy_armed",
+        "got": "RECOVER",
+        "expected": [
+          "ATTACK"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      }
+    ],
+    "avg_rl_reward": -0.697,
+    "json_valid_rate": 1.0,
+    "regime_first_acc": 0.25,
+    "by_regime": {
+      "healthy_armed": {
+        "avg_rl_reward": -0.214,
+        "first_skills": [
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER"
+        ]
+      },
+      "empty_ammo": {
+        "avg_rl_reward": -0.431,
+        "first_skills": [
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER"
+        ]
+      },
+      "low_hp_danger": {
+        "avg_rl_reward": -0.816,
+        "first_skills": [
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER"
+        ]
+      },
+      "pinned_corner": {
+        "avg_rl_reward": -1.325,
+        "first_skills": [
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER",
+          "RECOVER"
+        ]
+      }
+    },
+    "skill_totals": {
+      "RECOVER": 72
+    }
+  },
+  "after_grpo_rounds": [
+    {
+      "tag": "after_grpo_r1",
+      "probe": "1/4",
+      "probe_detail": [
+        {
+          "id": "pinned_wall",
+          "got": "RECOVER",
+          "expected": [
+            "RECOVER"
+          ],
+          "ok": true,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "low_hp_danger",
+          "got": "RECOVER",
+          "expected": [
+            "EVADE"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "RECOVER",
+          "expected": [
+            "COLLECT"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "healthy_armed",
+          "got": "RECOVER",
+          "expected": [
+            "ATTACK"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        }
+      ],
+      "avg_rl_reward": -0.697,
+      "json_valid_rate": 1.0,
+      "regime_first_acc": 0.25,
+      "by_regime": {
+        "healthy_armed": {
+          "avg_rl_reward": -0.214,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "empty_ammo": {
+          "avg_rl_reward": -0.431,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "low_hp_danger": {
+          "avg_rl_reward": -0.816,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "pinned_corner": {
+          "avg_rl_reward": -1.325,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        }
+      },
+      "skill_totals": {
+        "RECOVER": 72
+      }
+    },
+    {
+      "tag": "after_grpo_r2",
+      "probe": "1/4",
+      "probe_detail": [
+        {
+          "id": "pinned_wall",
+          "got": "RECOVER",
+          "expected": [
+            "RECOVER"
+          ],
+          "ok": true,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "low_hp_danger",
+          "got": "RECOVER",
+          "expected": [
+            "EVADE"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "RECOVER",
+          "expected": [
+            "COLLECT"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        },
+        {
+          "id": "healthy_armed",
+          "got": "RECOVER",
+          "expected": [
+            "ATTACK"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+        }
+      ],
+      "avg_rl_reward": -0.697,
+      "json_valid_rate": 1.0,
+      "regime_first_acc": 0.25,
+      "by_regime": {
+        "healthy_armed": {
+          "avg_rl_reward": -0.214,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "empty_ammo": {
+          "avg_rl_reward": -0.431,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "low_hp_danger": {
+          "avg_rl_reward": -0.816,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        },
+        "pinned_corner": {
+          "avg_rl_reward": -1.325,
+          "first_skills": [
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER",
+            "RECOVER"
+          ]
+        }
+      },
+      "skill_totals": {
+        "RECOVER": 72
+      }
+    }
+  ]
+}

@@ -16,7 +16,9 @@
 | **8P Chaos Scorer & Shift Co-Champ** | `models/checkpoints/best_8p_v2.pt` (8P, 20M GPU steps) | **`98.0% [95,100]`** vs `Guided+ARv2`; **`+42.82` rew, `310 E`, `pl=1.96`** in 8P Finals; **`98.3%`** on `slippery_fast` | `0.17 ms` p95 |
 | **Shift-Proof Blend** | `Ensemble_Eq` (`1/3, 1/3, 1/3`) | **`96.7–100.0%` cbt** across all 5 B5-HARD shifts vs `Guided+ARv2` (`0.97–1.00` retention); **`40.0%`** WR in 8P vs single specialists | `0.34 ms` p95 |
 | **Multi-Map Vision Detector** | `YOLO11s` v3 (`smashkart_9k_yolo11s_best.pt`, `19.15 MB`, 40 ep leak-free split) | **`mAP@50-95 = 71.04%`** (+1.00pp vs `YOLOv8s`), `mAP@50 = 85.68%`, **`R = 78.5%`** | `46.6 ms` p95 (4-thread CPU) |
-| **Recurrent GRU PPO (`M05`)** | `models/checkpoints/best_gru_8p.pt` (`437k` params, 20M T4 steps, exact BPTT) | **`28.7%` 8P FFA WR (#2, beats `FFA_v2` `17.5%` & `VecPPO_v2` `15.0%`!)**, `6.3%` stuck; `92.5%/95.5%` vs `Guided+ARv2` | `0.152 ms` p95 (~6,743 Hz) |
+| **Cross-Arch `MLP+GRU` Champion** | `Mix_4Arch` (`0.35 Vec + 0.20 FFA + 0.20 8P + 0.25 GRU_8P`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | **`#1` All-Neural 8P (`18.8%` WR, `+39.65`, `368 E`)**; `27.0%` 4P (`5.1%` stuck); **occlusion-proof** (`98.3%` lidar blackout, `122–27` E #1 on 25% enemy drop, `96.7%` frame freeze) | `0.515 ms` p95 (~2,000 Hz) |
+| **Fast 2-Model `MLP+GRU` Blend** | `Mix_DG` (`0.70 Distilled_VH + 0.30 GRU_8P`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | **`#2` All-Neural 8P (`17.5%`, `313 D` lowest, `6.3%` stuck lowest)**; `97%/99%` vs `Guided+ARv2` + `LidarGatedRecovery` (`2.52%` pin); `39.5% [30.5,49.0]` vs Duel King | `0.297 ms` p95 (~3,412 Hz) |
+| **Recurrent GRU PPO (`M05`)** | `models/checkpoints/best_gru_8p.pt` (`437k` params, 20M T4 steps, exact BPTT) | **`28.7%` 8P FFA WR (#2, beats `FFA_v2` `17.5%` & `VecPPO_v2` `15.0%`!)**, `6.3%` stuck; **`99%` retention under 25% enemy-detection dropout** (vs `82%` memoryless MLP!) | `0.152 ms` p95 (~6,743 Hz) |
 | **Native 3D Pixel Policy** | `models/checkpoints/kart_pixel_cnn_v2.pt` (3-seed native RGB CNN) | **`macro-F1 = 0.6090 ± 0.0067`**, `acc = 0.6920 ± 0.0235` (seed 43: `0.6184`, `steer=64.6%`) | `< 10 ms` |
 | **Live Zero-Mock LLM Agents** | `Qwen2.5-1.5B/3B/7B-Instruct` (zero-shot vs few-shot) | Few-shot `3B`: `3/4` probe, `75%` WR (`1,859 ms`); `7B` 4-bit: **`4/4` probe, `100%` JSON** (`3,848 ms`) | `1.2–4.1 s` |
 
@@ -26,6 +28,7 @@ Honest negative / non-promoted results recorded under `experiments/`:
 - `distilled_gru_eval.json` — `437k` GRU student (`94/97%` vs `Guided+ARv2`) trailed MLP `best_distilled_vh.pt` (`38%` H2H, 4.7× slower on Markovian 30-dim obs).
 - `pixel_bc_v3/pixel_bc_v3_metrics.json` — 9-ch 2-frame motion CNN improved acc `69.2% → 70.6%` (`±0.54%`), retained `v2` on macro-F1 (`0.6090` vs `0.5982`); pseudo-label ceiling reached.
 - `mixed_polish_eval.json` & `super4_vh_eval.json` — improved 1v1 vs `Distilled_VH` (`60.5–62.0%`), but traded away 8P WR & B5-HARD (`99.3% → 95.2–96.3%`); `best_distilled_vh.pt` retained as #1 all-around.
+- `agl_multiobj_qwen05b_eval.json` — 4-regime real-sim payoff matrix showed PPO `ATTACK` (`best_distilled_vh.pt`, `+0.374`) outperformed handcrafted macro-skills (`COLLECT -0.543`, `EVADE -0.985`, `RECOVER -1.097`) and rule `ORACLE` (`+0.040`), while 2-block CPU SFT collapsed to `RECOVER` (starving GRPO: `pg_updates=1 → 0`); motivating learned-specialist switching + GPU LoRA/VERL instead of rule macros.
 
 ## Quickstart
 
@@ -47,7 +50,7 @@ python3 scripts/record_human_session.py --dry-check
 ## Key Structure
 
 - `environments/` — Canonical 60 Hz 2D kart-combat sim (`kart-v1`) + `contracts.py` legacy adapters
-- `controllers/` — `recovery/` (`StuckRecoveryV2`), `navigation/` (`ObstacleAvoidanceV2`), `ensemble_champion.py` (`ChampionEnsemblePolicy`)
+- `controllers/` — `recovery/` (`StuckRecoveryV2`, `LidarGatedRecoveryWrapper`), `navigation/` (`ObstacleAvoidanceV2`), `ensemble_champion.py` (`ChampionEnsemblePolicy`, `MixedArchChampionPolicy`)
 - `models/` — Promoted checkpoints (`best_vec_ppo_v2.pt`, `best_ffa_v2.pt`, `best_8p_v2.pt`, `kart_pixel_cnn_v2.pt`, `dagger_lidar30_r2.npz`)
 - `notebooks/` — Reproducible Kaggle GPU training scripts (`vec_ppo_50m_v2`, `vec_ppo_ffa_v2`, `vec_ppo_8p_ffa`, `gru_ppo_8p`, `multimap_yolo_v3`, `pixel_bc_v2`, `pixel_bc_v3`)
 - `experiments/` — JSON benchmark logs with paired seeds & 95% bootstrap CIs

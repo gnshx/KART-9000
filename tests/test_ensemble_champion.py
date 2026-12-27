@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import numpy as np
 
-from controllers.ensemble_champion import WEIGHT_PRESETS, blend_action_probs
+from controllers.ensemble_champion import MIXED_ARCH_PRESETS, WEIGHT_PRESETS, blend_action_probs
 
 
 def test_weight_presets_sum_to_one() -> None:
     for name, w in WEIGHT_PRESETS.items():
         assert len(w) == 3, name
         assert abs(sum(w) - 1.0) < 1e-9, name
+    for name, spec in MIXED_ARCH_PRESETS.items():
+        assert any(k == "gru" for k, _, _ in spec), name
+        assert abs(sum(w for _, _, w in spec) - 1.0) < 1e-9, name
 
 
 def test_blend_action_probs_favors_higher_weight() -> None:

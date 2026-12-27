@@ -90,6 +90,8 @@ def main() -> None:
         "yolo_v8s_vs_11s_unseen40": load_json("experiments/yolo_v8s_vs_11s_unseen40.json"),
         "kaggle_gru_ppo_8p": load_json("experiments/kaggle_gru_ppo_8p/gru_ppo_8p/gru_ppo_8p_metrics.json"),
         "gru_ppo_8p_canonical": load_json("experiments/gru_ppo_8p_canonical_eval.json"),
+        "gru_mlp_ensemble_and_occlusion": load_json("experiments/gru_mlp_ensemble_and_occlusion.json"),
+        "agl_multiobj": load_json("experiments/agl_multiobj_qwen05b_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

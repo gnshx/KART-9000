@@ -88,3 +88,78 @@ class ChampionEnsemblePolicy:
 
     def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
         return self.act_features(featurize_ego(obs16, compute_lidar_8(env, agent_id)))
+
+
+MIXED_ARCH_PRESETS: dict[str, tuple[tuple[str, str, float], ...]] = {
+    # #1 All-Neural 8P Showdown (18.8% WR, +39.65 rew, 368 E), #1 lidar blackout (98.3% cbt), 0.515ms p95
+    "mix_4arch": (
+        ("mlp", "models/checkpoints/best_vec_ppo_v2.pt", 0.35),
+        ("mlp", "models/checkpoints/best_ffa_v2.pt", 0.20),
+        ("mlp", "models/checkpoints/best_8p_v2.pt", 0.20),
+        ("gru", "models/checkpoints/best_gru_8p.pt", 0.25),
+    ),
+    # 2-model fast blend (0.297ms p95 / ~3,412 Hz): #2 8P (17.5%, 313 D lowest, 6.3% stuck lowest), 97%/99% vs Guided
+    "mix_dg": (
+        ("mlp", "models/checkpoints/best_distilled_vh.pt", 0.70),
+        ("gru", "models/checkpoints/best_gru_8p.pt", 0.30),
+    ),
+}
+
+
+class MixedArchChampionPolicy:
+    """Stateful unprivileged probability ensemble combining MLP and Recurrent GRU champions."""
+
+    def __init__(self, preset: str = "mix_4arch", fire_thresh: float = 0.45, device: str = "cpu") -> None:
+        import torch
+        from scripts.eval_gru_ppo_canonical import FactoredGRUActorCritic
+        from scripts.eval_vec_ppo_v2_canonical import FactoredActorCritic
+
+        self._torch = torch
+        self.device = device
+        self.fire_thresh = fire_thresh
+        spec = MIXED_ARCH_PRESETS[preset]
+        self.kinds: list[str] = []
+        self.weights: list[float] = []
+        self.models: list = []
+        self.h: dict[int, object] = {}
+        for idx, (kind, ckpt_path, w) in enumerate(spec):
+            ck = torch.load(Path(ckpt_path), map_location=device, weights_only=False)
+            if kind == "gru":
+                m = FactoredGRUActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 256))).to(device)
+            else:
+                m = FactoredActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 512))).to(device)
+            m.load_state_dict(ck["state_dict"])
+            m.eval()
+            self.kinds.append(kind)
+            self.weights.append(float(w))
+            self.models.append(m)
+        self.reset()
+
+    def reset(self) -> None:
+        torch = self._torch
+        for idx, (kind, m) in enumerate(zip(self.kinds, self.models)):
+            if kind == "gru":
+                self.h[idx] = torch.zeros(1, m.hidden, device=self.device)
+
+    def act_features(self, x30: np.ndarray) -> int:
+        torch = self._torch
+        with torch.no_grad():
+            t = torch.from_numpy(np.asarray(x30, dtype=np.float32)).unsqueeze(0).to(self.device)
+            probs = []
+            for idx, (kind, m) in enumerate(zip(self.kinds, self.models)):
+                if kind == "gru":
+                    hn = m.gru(m.enc(t), self.h[idx])
+                    self.h[idx] = hn
+                    p = m.post(hn)
+                    ls, lt, lf = m.steer(p), m.throttle(p), m.fire(p)
+                else:
+                    ls, lt, lf, _ = m(t)
+                probs.append((
+                    torch.softmax(ls, dim=-1)[0].cpu().numpy(),
+                    torch.softmax(lt, dim=-1)[0].cpu().numpy(),
+                    torch.softmax(lf, dim=-1)[0].cpu().numpy(),
+                ))
+        return blend_action_probs(probs, self.weights, fire_thresh=self.fire_thresh)
+
+    def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
+        return self.act_features(featurize_ego(obs16, compute_lidar_8(env, agent_id)))

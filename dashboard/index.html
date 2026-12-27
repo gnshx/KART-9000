@@ -184,6 +184,62 @@
     </div>
   </div>
 
+  <div class="card section" id="gruYoloSection" style="display:none">
+    <h2>Latest GPU Promotions: Recurrent GRU PPO 8P (`M05`, 20M T4) &amp; Multi-Map `YOLO11s` v3</h2>
+    <div class="two-col" style="margin-bottom:10px">
+      <div>
+        <h2>`best_gru_8p.pt` (437k, 0.152ms p95) — B3 Duels (100g/pair)</h2>
+        <table id="gruDuelTable">
+          <thead>
+            <tr>
+              <th>Matchup</th>
+              <th class="num">Rew WR [CI95]</th>
+              <th class="num">Combat WR</th>
+              <th class="num">Elims</th>
+              <th class="num">Stuck %</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>`best_gru_8p.pt` — 8P FFA (80g) &amp; `YOLO11s` v3 vs `YOLOv8s` v2</h2>
+        <table id="gru8Table">
+          <thead>
+            <tr>
+              <th>Bot</th>
+              <th class="num">WR</th>
+              <th class="num">Place</th>
+              <th class="num">Avg Rew</th>
+              <th class="num">E/D</th>
+              <th class="num">Stuck</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="yoloV3Box" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div id="gruMixBox"></div>
+    <div id="occWrap" style="margin-top:12px;display:none">
+      <h2>Vision-Occlusion Robustness vs Guided+ARv2 (60 Paired Games/Cell — Combat WR / Retention)</h2>
+      <table id="occTable">
+        <thead>
+          <tr>
+            <th>Bot</th>
+            <th class="num">Nominal</th>
+            <th class="num">Lidar Blackout 3s</th>
+            <th class="num">Enemy Drop 25%</th>
+            <th class="num">Frame Freeze 30%</th>
+            <th class="num">Avg Cbt</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="lgBox" style="margin-top:8px"></div>
+    </div>
+  </div>
+
   <div class="card section" id="champ1080Section" style="display:none">
     <h2>OMEGA 1,080-Game Locked-Test Championship &amp; Order-Invariant Elo (36 Pairs × 30 Duels)</h2>
     <table id="champ1080Table">
@@ -539,9 +595,15 @@
       const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
       const v28 = data.vec_ppo_v2_8p_and_latency && data.vec_ppo_v2_8p_and_latency.ffa_8p ? data.vec_ppo_v2_8p_and_latency.ffa_8p['VecPPO_v2_raw'] : null;
       const v2lat = data.vec_ppo_v2_8p_and_latency ? data.vec_ppo_v2_8p_and_latency.latency : null;
+      const y3 = data.kaggle_multimap_yolo_v3 || null;
+      const y3l = data.yolo_v8s_vs_11s_unseen40 || null;
+      const gru = data.gru_ppo_8p_canonical || null;
+      const gru8 = gru && gru.ffa_8p_b4 ? gru.ffa_8p_b4['GRU_8P_raw'] : null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
         ['Distilled_VH (1-Model)', disG ? (disG.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dis ? `99.3% avg B5 cbt · p95 ${dis.latency.p95_ms.toFixed(3)}ms` : ''],
+        ['GRU_8P (M05, 8P WR)', gru8 ? (gru8.win_rate * 100).toFixed(1) + '%' : '—', 'green', gru ? `pl=${gru8.mean_placement.toFixed(2)} · ${gru8.stuck_pct.toFixed(1)}% stuck · ${gru.latency.p95_ms.toFixed(3)}ms` : ''],
+        ['YOLO11s v3 mAP@50-95', y3 ? (y3.best_mAP50_95 * 100).toFixed(2) + '%' : '—', 'green', y3l ? `mAP@50 ${(y3.best_mAP50 * 100).toFixed(1)}% · p95 ${y3l.yolo11s_9k_v3.p95_ms.toFixed(1)}ms CPU` : ''],
         ['Distilled 4P / 8P WR', dis4 && dis8 ? `${(dis4.win_rate*100).toFixed(0)}% / ${(dis8.win_rate*100).toFixed(0)}%` : '—', 'green', dis8 ? `8P +${dis8.avg_reward.toFixed(1)} · ${dis8.stuck_pct.toFixed(1)}% stuck` : ''],
         ['Ensemble_VH vs Guided', evhg ? (evhg.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', evhg ? `Rew ${(evhg.reward_wr.mean*100).toFixed(1)}% · ${evhg.elims} E · ${evhg.stuck_pct}% stuck` : ''],
         ['Ensemble_VH 8P Rew', evh8 ? '+' + evh8.avg_reward.toFixed(2) : '—', 'green', evh8 ? `${(evh8.win_rate*100).toFixed(1)}% WR · ${evh8.elims} E · ${evh8.stuck_pct.toFixed(1)}% stuck` : ''],
@@ -570,6 +632,40 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      if (gru && gru.duels_b3) {
+        document.getElementById('gruYoloSection').style.display = 'block';
+        document.querySelector('#gruDuelTable tbody').innerHTML = gru.duels_b3.map(r =>
+          `<tr><td>${r.matchup}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}% [${(r.reward_wr.ci95_low * 100).toFixed(0)},${(r.reward_wr.ci95_high * 100).toFixed(0)}]</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+        ).join('');
+        if (gru.ffa_8p_b4) {
+          document.querySelector('#gru8Table tbody').innerHTML = Object.entries(gru.ffa_8p_b4).slice(0, 5).map(([k, v]) =>
+            `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          ).join('');
+        }
+        if (y3 && y3l) {
+          document.getElementById('yoloV3Box').innerHTML = `<div class="kpi-note"><strong>YOLO11s v3 (19.15 MB, default):</strong> mAP@50=${(y3.best_mAP50*100).toFixed(2)}%, mAP@50-95=${(y3.best_mAP50_95*100).toFixed(2)}% (+1.00pp vs v8s), R=${(y3.best_recall*100).toFixed(1)}% · Unseen-40 4-thread CPU: <strong>p50 ${y3l.yolo11s_9k_v3.p50_ms}ms / p95 ${y3l.yolo11s_9k_v3.p95_ms}ms</strong> (vs v8s ${y3l.yolov8s_9k_v2.p50_ms}/${y3l.yolov8s_9k_v2.p95_ms}ms).</div>`;
+        }
+        const gmx = data.gru_mlp_ensemble_and_occlusion || null;
+        if (gmx && gmx.ffa_8p_cross_arch) {
+          const top8 = Object.entries(gmx.ffa_8p_cross_arch).sort((a, b) => b[1].win_rate - a[1].win_rate).slice(0, 4).map(([k, v]) => `${k}: ${(v.win_rate*100).toFixed(1)}% (pl=${v.mean_placement.toFixed(2)}, +${v.avg_reward.toFixed(1)}, ${v.stuck_pct.toFixed(1)}% stuck)`).join(' · ');
+          document.getElementById('gruMixBox').innerHTML = `<div class="kpi-note"><strong>Cross-Arch MLP+GRU 8P Top-4:</strong> ${top8}</div>`;
+        }
+        if (gmx && gmx.occlusion_vs_guided) {
+          document.getElementById('occWrap').style.display = 'block';
+          const ms = ['nominal', 'lidar_blackout_3step', 'enemy_dropout_25pct', 'frame_freeze_30pct'];
+          document.querySelector('#occTable tbody').innerHTML = Object.entries(gmx.occlusion_vs_guided).map(([bot, cells]) => {
+            const avg = ms.reduce((s, m) => s + cells[m].combat_wr.mean, 0) / ms.length;
+            const tds = ms.map(m => `<td class="num">${(cells[m].combat_wr.mean*100).toFixed(1)}% (${cells[m].combat_retention.toFixed(2)})</td>`).join('');
+            return `<tr><td>${bot}</td>${tds}<td class="num"><strong>${(avg*100).toFixed(1)}%</strong></td></tr>`;
+          }).join('');
+          const lg = data.lidar_gated_recovery_eval || null;
+          if (lg) {
+            const parts = Object.entries(lg).map(([k, v]) => `${k}: WR ${(v.reward_wr*100).toFixed(1)}%, pin ${v.true_pin_pct.toFixed(2)}%`).join(' · ');
+            document.getElementById('lgBox').innerHTML = `<div class="kpi-note"><strong>LidarGatedRecovery (Distilled_VH, 100g):</strong> ${parts}</div>`;
+          }
+        }
       }
 
       const ch = data.omega_championship_1080g || null;
@@ -635,6 +731,14 @@
           [agl.pre_sft_zeroshot, agl.after_sft_coldstart, ...(agl.after_grpo_rounds || [])].forEach(ev => {
             if (!ev) return;
             aRows.push(`<tr><td>${ev.tag}</td><td class="num">${ev.probe}</td><td class="num">${(ev.win_rate*100).toFixed(1)}%</td><td class="num">${ev.avg_rl_reward.toFixed(3)}</td><td class="num">${(ev.json_valid_rate*100).toFixed(0)}%</td><td>${JSON.stringify(ev.skill_totals)}</td></tr>`);
+          });
+        }
+        const aglm = data.agl_multiobj || null;
+        if (aglm && aglm.fixed_totals) {
+          aRows.push(`<tr><td>Multi-Obj 4-Regime: Fixed ATTACK</td><td class="num">—</td><td class="num">—</td><td class="num">${aglm.fixed_totals.ATTACK.toFixed(3)}</td><td class="num">—</td><td>oracle=${aglm.oracle_avg.toFixed(3)} (PPO beats macros)</td></tr>`);
+          [aglm.pre_sft_zeroshot, aglm.after_sft, ...(aglm.after_grpo_rounds || [])].forEach(ev => {
+            if (!ev) return;
+            aRows.push(`<tr><td>Multi-Obj ${ev.tag}</td><td class="num">${ev.probe}</td><td class="num">${(ev.regime_first_acc*100).toFixed(0)}% reg</td><td class="num">${ev.avg_rl_reward.toFixed(3)}</td><td class="num">${(ev.json_valid_rate*100).toFixed(0)}%</td><td>${JSON.stringify(ev.skill_totals)}</td></tr>`);
           });
         }
         document.getElementById('aglSection').style.display = 'block';
