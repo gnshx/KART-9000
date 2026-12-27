@@ -53,6 +53,8 @@ def main() -> None:
         "dagger_lidar30": load_json("experiments/dagger_lidar30_eval.json"),
         "live_qwen_agents": load_json("experiments/live_qwen_agents_eval.json"),
         "dagger_r2_b5_and_8p": load_json("experiments/dagger_r2_b5_and_8p.json"),
+        "kaggle_vec_ppo_50m_v1": load_json("experiments/kaggle_vec_ppo_50m_v1/vec_ppo_metrics.json"),
+        "vec_ppo_50m_v1_sim2sim": load_json("experiments/vec_ppo_50m_v1_sim2sim_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

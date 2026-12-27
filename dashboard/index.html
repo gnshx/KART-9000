@@ -193,9 +193,10 @@
         ).join('');
       }
 
-      if (data.vec_ppo_sim2sim && data.vec_ppo_sim2sim.duels) {
+      const sim50 = data.vec_ppo_50m_v1_sim2sim || data.vec_ppo_sim2sim;
+      if (sim50 && sim50.duels) {
         document.getElementById('vecSection').style.display = 'block';
-        document.querySelector('#vecTable tbody').innerHTML = data.vec_ppo_sim2sim.duels.map(r =>
+        document.querySelector('#vecTable tbody').innerHTML = sim50.duels.map(r =>
           `<tr><td>${r.matchup}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.hits}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
       }
