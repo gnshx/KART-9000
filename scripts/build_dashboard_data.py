@@ -72,6 +72,8 @@ def main() -> None:
         "mpc_plus_ppo_pilot": load_json("experiments/mpc_plus_ppo_pilot.json"),
         "moc_and_ensemble_eval": load_json("experiments/moc_and_ensemble_eval.json"),
         "ensemble_v2_eval": load_json("experiments/ensemble_v2_eval.json"),
+        "distilled_vh_eval": load_json("experiments/distilled_vh_eval.json"),
+        "distilled_vh_full": load_json("experiments/distilled_vh_b5_and_endurance.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

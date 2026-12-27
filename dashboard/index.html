@@ -479,6 +479,12 @@
       const v2g = v2d.find(d => d.matchup === 'VecPPO_v2_raw vs Guided+ARv2') || null;
       const v2f = data.vec_ppo_50m_v2_canonical && data.vec_ppo_50m_v2_canonical.ffa_4p_b4 ? data.vec_ppo_50m_v2_canonical.ffa_4p_b4['VecPPO_v2'] : null;
       const ym = data.kaggle_multimap_yolo_v2 || null;
+        const dis = data.distilled_vh_eval || null;
+      const disFull = data.distilled_vh_full || null;
+      const dis8 = dis && dis.ffa_8p_b4 ? dis.ffa_8p_b4['Distilled_VH'] : null;
+      const disG = dis && dis.duels_b3 ? dis.duels_b3.find(d => d.matchup === 'Distilled_VH vs Guided+ARv2') : null;
+      const disF = dis && dis.duels_b3 ? dis.duels_b3.find(d => d.matchup === 'Distilled_VH vs FFA_v2_raw') : null;
+      const dis4 = disFull && disFull.ffa_4p_b4 ? disFull.ffa_4p_b4['Distilled_VH'] : null;
       const ev2 = data.ensemble_v2_eval || null;
       const evh8 = ev2 && ev2.ffa_8p_b4 ? ev2.ffa_8p_b4['Ensemble_VH'] : null;
       const evhg = ev2 && ev2.duels_b3 ? ev2.duels_b3.find(d => d.matchup === 'Ensemble_VH vs Guided+ARv2') : null;
@@ -497,6 +503,8 @@
       const v2lat = data.vec_ppo_v2_8p_and_latency ? data.vec_ppo_v2_8p_and_latency.latency : null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
+        ['Distilled_VH (1-Model)', disG ? (disG.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dis ? `99.3% avg B5 cbt · p95 ${dis.latency.p95_ms.toFixed(3)}ms` : ''],
+        ['Distilled 4P / 8P WR', dis4 && dis8 ? `${(dis4.win_rate*100).toFixed(0)}% / ${(dis8.win_rate*100).toFixed(0)}%` : '—', 'green', dis8 ? `8P +${dis8.avg_reward.toFixed(1)} · ${dis8.stuck_pct.toFixed(1)}% stuck` : ''],
         ['Ensemble_VH vs Guided', evhg ? (evhg.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', evhg ? `Rew ${(evhg.reward_wr.mean*100).toFixed(1)}% · ${evhg.elims} E · ${evhg.stuck_pct}% stuck` : ''],
         ['Ensemble_VH 8P Rew', evh8 ? '+' + evh8.avg_reward.toFixed(2) : '—', 'green', evh8 ? `${(evh8.win_rate*100).toFixed(1)}% WR · ${evh8.elims} E · ${evh8.stuck_pct.toFixed(1)}% stuck` : ''],
         ['1v1 Duel King (v2)', v2r ? (v2r.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2r ? `vs Random (${v2r.elims} E) · p95 ${v2lat ? v2lat.p95_ms.toFixed(2) : '?'}ms` : ''],

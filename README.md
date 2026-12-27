@@ -8,7 +8,8 @@
 
 | Tier / Role | Model | Key Measured Results | CPU Latency |
 | --- | --- | --- | --- |
-| **Grand Generalist** | `Ensemble_VH` (`0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | `97.0% [94,100]` rew / **`99.0%` cbt** vs `Guided+ARv2` (`3.2%` stuck); **`+39.41` rew, `352 E`, `5.0%` stuck** (#1) in 8P showdown; **`41.0% [31,51]`** vs 1v1 Duel King | `0.34 ms` p95 (~2,930 Hz) |
+| **#1 Single-Model Grand Champion** | `models/checkpoints/best_distilled_vh.pt` (1.59 MB soft-KL distilled from `Ensemble_VH` on 123k 2P/4P/8P/shift states) | **`99.3%` avg B5-HARD cbt** (`100%` dense `108–0`, `100%` latency, `100%` noisy); **`31.0%` 4P Finals WR (#1)**; **`30.0%` 8P WR (`5.7%` stuck #1)**; **`95%` vs `FFA_v2` & `91.7%` vs `8P_raw` (900s)**; ties teacher (`43%`) | **`0.126 ms` p95 (~7,918 Hz)** |
+| **Grand Generalist (3-Model Teacher)** | `Ensemble_VH` (`0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | `97.0% [94,100]` rew / **`99.0%` cbt** vs `Guided+ARv2` (`3.2%` stuck); **`+39.41` rew, `352 E`, `5.0%` stuck** (#1) in 8P showdown; **`41.0% [31,51]`** vs 1v1 Duel King | `0.34 ms` p95 (~2,930 Hz) |
 | **1v1 Duel King** | `models/checkpoints/best_vec_ppo_v2.pt` (2P, 49.9M GPU steps, factored 30-dim + BC warm-start) | **`100%`** vs Random (`249–2` E); **`93.3%`** vs `FFA_v2` & **`85.0%`** vs `8P_raw` (900s endurance); `100%` cbt on `noisy_obs` | `0.174 ms` p95 (~5,914 Hz) |
 | **4P/8P Reliability Co-Champ** | `models/checkpoints/best_ffa_v2.pt` (4P, 29.95M GPU steps) | **`37.0%`** 4P Finals WR; **`37.5%`** 8P Finals WR (`pl=2.00`, `5.1%` stuck) | `0.17 ms` p95 |
 | **8P Chaos Scorer & Shift Co-Champ** | `models/checkpoints/best_8p_v2.pt` (8P, 20M GPU steps) | **`98.0% [95,100]`** vs `Guided+ARv2`; **`+42.82` rew, `310 E`, `pl=1.96`** in 8P Finals; **`98.3%`** on `slippery_fast` | `0.17 ms` p95 |
