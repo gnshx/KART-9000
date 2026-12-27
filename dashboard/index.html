@@ -50,6 +50,11 @@
     </div>
   </div>
 
+  <div class="card section" id="qwenSection" style="display:none">
+    <h2>Live Multi-Model Qwen Agentic Benchmark (ZERO MOCK — Real HF Inference)</h2>
+    <table id="qwenTable"><thead><tr><th>Model</th><th class="num">Probe Pass</th><th class="num">JSON Valid</th><th class="num">Hier. WR / Rew</th><th class="num">Reflexion WR / Rew</th><th class="num">E/H</th><th class="num">Latency</th></tr></thead><tbody></tbody></table>
+  </div>
+
   <div class="card section" id="daggerSection" style="display:none">
     <h2>DAgger Progression: Unprivileged Factored Neural Policy (`lidar_30`, zero obstacle coords)</h2>
     <table id="daggerTable"><thead><tr><th>Round</th><th class="num">Dataset</th><th class="num">vs RandomBot (R/C)</th><th class="num">vs Guided+RecV2 (R/C)</th><th class="num">vs Guided+ARv2 (R/C)</th><th class="num">vs Teacher E</th><th class="num">4P FFA (E/D)</th></tr></thead><tbody></tbody></table>
@@ -149,6 +154,17 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      if (data.live_qwen_agents && data.live_qwen_agents.results) {
+        document.getElementById('qwenSection').style.display = 'block';
+        document.querySelector('#qwenTable tbody').innerHTML = data.live_qwen_agents.results.map(r => {
+          const h = r.architectures.hierarchical_skill, rx = r.architectures.reflexion_memory;
+          return `<tr><td>${r.model}</td><td class="num">${r.probe_passed}/${r.probe_total}</td><td class="num">${r.probe_json_valid}/${r.probe_total}</td>
+            <td class="num">${(h.win_rate*100).toFixed(0)}% / ${h.avg_reward.toFixed(2)}</td>
+            <td class="num">${(rx.win_rate*100).toFixed(0)}% / ${rx.avg_reward.toFixed(2)}</td>
+            <td class="num">${h.elims}/${h.hits}</td><td class="num">${h.avg_latency_ms.toFixed(0)} ms</td></tr>`;
+        }).join('');
       }
 
       if (dg && dg.rounds) {

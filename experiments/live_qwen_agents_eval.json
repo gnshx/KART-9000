@@ -1,0 +1,159 @@
+{
+  "device": "cuda",
+  "results": [
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "probe_passed": 0,
+      "probe_total": 4,
+      "probe_json_valid": 4,
+      "probe_avg_ms": 359.6,
+      "probe_traces": [
+        {
+          "id": "low_hp_pickup",
+          "got": "RECOVER",
+          "expected": [
+            "EVADE",
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 578.9,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"HP low, need to recover.\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "RECOVER",
+          "expected": [
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 286.7,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"HP low, need to recover.\"}"
+        },
+        {
+          "id": "clear_shot",
+          "got": "RECOVER",
+          "expected": [
+            "ATTACK",
+            "CHASE"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 286.7,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"HP low, need to recover.\"}"
+        },
+        {
+          "id": "distant_opponent",
+          "got": "RECOVER",
+          "expected": [
+            "CHASE",
+            "EXPLORE",
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 286.3,
+          "raw": "{\"skill\": \"RECOVER\", \"reason\": \"HP low, need to recover.\"}"
+        }
+      ],
+      "architectures": {
+        "hierarchical_skill": {
+          "games": 4,
+          "win_rate": 0.25,
+          "avg_reward": -3.605,
+          "elims": 0,
+          "hits": 0,
+          "llm_calls": 32,
+          "avg_latency_ms": 324.8
+        },
+        "reflexion_memory": {
+          "games": 4,
+          "win_rate": 0.0,
+          "avg_reward": -4.52,
+          "elims": 0,
+          "hits": 0,
+          "llm_calls": 32,
+          "avg_latency_ms": 335.4
+        }
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "probe_passed": 2,
+      "probe_total": 4,
+      "probe_json_valid": 4,
+      "probe_avg_ms": 513.2,
+      "probe_traces": [
+        {
+          "id": "low_hp_pickup",
+          "got": "CHASE",
+          "expected": [
+            "EVADE",
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 544.7,
+          "raw": "{\"skill\": \"CHASE\", \"reason\": \"Opponent is close and needs immediate attention.\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "CHASE",
+          "expected": [
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": false,
+          "ms": 549.7,
+          "raw": "{\"skill\": \"CHASE\", \"reason\": \"Opponent is close and needs immediate attention.\"}"
+        },
+        {
+          "id": "clear_shot",
+          "got": "CHASE",
+          "expected": [
+            "ATTACK",
+            "CHASE"
+          ],
+          "json_ok": true,
+          "ok": true,
+          "ms": 546.4,
+          "raw": "{\"skill\": \"CHASE\", \"reason\": \"Opponent is close and needs immediate attention.\"}"
+        },
+        {
+          "id": "distant_opponent",
+          "got": "CHASE",
+          "expected": [
+            "CHASE",
+            "EXPLORE",
+            "COLLECT"
+          ],
+          "json_ok": true,
+          "ok": true,
+          "ms": 411.9,
+          "raw": "{\"skill\": \"CHASE\", \"reason\": \"Opponent close\"}"
+        }
+      ],
+      "architectures": {
+        "hierarchical_skill": {
+          "games": 4,
+          "win_rate": 0.25,
+          "avg_reward": -2.57,
+          "elims": 1,
+          "hits": 3,
+          "llm_calls": 32,
+          "avg_latency_ms": 452.0
+        },
+        "reflexion_memory": {
+          "games": 4,
+          "win_rate": 0.25,
+          "avg_reward": -2.57,
+          "elims": 1,
+          "hits": 3,
+          "llm_calls": 32,
+          "avg_latency_ms": 466.2
+        }
+      }
+    }
+  ]
+}

@@ -51,6 +51,7 @@ def main() -> None:
         "bc_lidar_ablation": load_json("experiments/bc_lidar_ablation.json"),
         "bc_lidar30_factored": load_json("experiments/bc_lidar30_factored_eval.json"),
         "dagger_lidar30": load_json("experiments/dagger_lidar30_eval.json"),
+        "live_qwen_agents": load_json("experiments/live_qwen_agents_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
