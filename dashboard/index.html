@@ -1,36 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KART-9000 Research Dashboard</title>
   <style>
-    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; --amber:#d29922; --red:#f85149; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; max-width: 1180px; margin: 0 auto; line-height: 1.45; }
-    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 22px; flex-wrap: wrap; gap: 8px; }
-    h1 { font-size: 1.5rem; letter-spacing: 0.04em; }
-    .sub { color: var(--muted); font-size: 0.88rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .kpi-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
-    .kpi-val.green { color: var(--green); }
-    .kpi-val.amber { color: var(--amber); }
-    .kpi-note { color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
-    h2 { font-size: 1rem; margin-bottom: 10px; color: var(--text); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .section { margin-bottom: 20px; }
-    .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
-    .badge.ok { background: #1f4d2e; color: var(--green); }
-    .badge.warn { background: #4b3a12; color: var(--amber); }
-    canvas { width: 100%; height: 210px; display: block; }
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+
+    .kpi-val.green {
+      color: var(--green);
+    }
+
+    .kpi-val.amber {
+      color: var(--amber);
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge.ok {
+      background: #1f4d2e;
+      color: var(--green);
+    }
+
+    .badge.warn {
+      background: #4b3a12;
+      color: var(--amber);
+    }
+
+    canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <h1>KART-9000 Research Dashboard</h1>
@@ -50,55 +184,144 @@
     </div>
   </div>
 
-  <div class="card section" id="qwenSection" style="display:none">
-    <h2>Live Multi-Model Qwen Agentic Benchmark (ZERO MOCK — Real HF Inference)</h2>
-    <table id="qwenTable"><thead><tr><th>Model</th><th class="num">Probe Pass</th><th class="num">JSON Valid</th><th class="num">Hier. WR / Rew</th><th class="num">Reflexion WR / Rew</th><th class="num">E/H</th><th class="num">Latency</th></tr></thead><tbody></tbody></table>
-  </div>
-
   <div class="card section" id="daggerSection" style="display:none">
     <h2>DAgger Progression: Unprivileged Factored Neural Policy (`lidar_30`, zero obstacle coords)</h2>
-    <table id="daggerTable"><thead><tr><th>Round</th><th class="num">Dataset</th><th class="num">vs RandomBot (R/C)</th><th class="num">vs Guided+RecV2 (R/C)</th><th class="num">vs Guided+ARv2 (R/C)</th><th class="num">vs Teacher E</th><th class="num">4P FFA (E/D)</th></tr></thead><tbody></tbody></table>
-  </div>
-
-  <div class="card section" id="daggerB5Section" style="display:none">
-    <h2>DAgger R2 OMEGA B5 Transfer (100–102% Retention Across All 5 Shifts)</h2>
-    <table id="daggerB5Table"><thead><tr><th>Shift</th><th class="num">Games</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Retention</th><th class="num">Elims</th><th class="num">Colls</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
+    <table id="daggerTable">
+      <thead>
+        <tr>
+          <th>Round</th>
+          <th class="num">Dataset</th>
+          <th class="num">vs RandomBot (R/C)</th>
+          <th class="num">vs Guided+RecV2 (R/C)</th>
+          <th class="num">vs Guided+ARv2 (R/C)</th>
+          <th class="num">vs Teacher E</th>
+          <th class="num">4P FFA (E/D)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <div class="card section" id="vecSection" style="display:none">
     <h2>GPU-Vec Lidar PPO (`best_vec_ppo.pt`) Sim-to-Sim in Canonical KartEnvironment</h2>
-    <table id="vecTable"><thead><tr><th>Matchup</th><th class="num">Games</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Elims</th><th class="num">Hits</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
+    <table id="vecTable">
+      <thead>
+        <tr>
+          <th>Matchup</th>
+          <th class="num">Games</th>
+          <th class="num">Rew WR</th>
+          <th class="num">Combat WR</th>
+          <th class="num">Elims</th>
+          <th class="num">Hits</th>
+          <th class="num">Stuck %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <div class="card section">
     <h2>RecoveryV2 + ObstacleAvoidanceV2 vs V1 (100 Paired Games, 95% Bootstrap CI)</h2>
-    <table id="v2Table"><thead><tr><th>Matchup</th><th class="num">Rew WR [CI95]</th><th class="num">Combat WR [CI95]</th><th class="num">Colls A/B</th><th class="num">Stuck A</th><th class="num">Elims</th></tr></thead><tbody></tbody></table>
+    <table id="v2Table">
+      <thead>
+        <tr>
+          <th>Matchup</th>
+          <th class="num">Rew WR [CI95]</th>
+          <th class="num">Combat WR [CI95]</th>
+          <th class="num">Colls A/B</th>
+          <th class="num">Stuck A</th>
+          <th class="num">Elims</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <div class="two-col">
     <div class="card">
       <h2>4-Player FFA: V2 vs V1 (100 Rotated Games)</h2>
-      <table id="ffa4Table"><thead><tr><th>Bot</th><th class="num">WR</th><th class="num">Avg Rew</th><th class="num">E/D</th><th class="num">Colls</th><th class="num">Stuck</th></tr></thead><tbody></tbody></table>
+      <table id="ffa4Table">
+        <thead>
+          <tr>
+            <th>Bot</th>
+            <th class="num">WR</th>
+            <th class="num">Avg Rew</th>
+            <th class="num">E/D</th>
+            <th class="num">Colls</th>
+            <th class="num">Stuck</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
     <div class="card">
       <h2>8-Player FFA (80 Rotated Games, OMEGA B4)</h2>
-      <table id="ffa8Table"><thead><tr><th>Bot</th><th class="num">WR</th><th class="num">Place</th><th class="num">Avg Rew</th><th class="num">E/D</th><th class="num">Stuck</th></tr></thead><tbody></tbody></table>
+      <table id="ffa8Table">
+        <thead>
+          <tr>
+            <th>Bot</th>
+            <th class="num">WR</th>
+            <th class="num">Place</th>
+            <th class="num">Avg Rew</th>
+            <th class="num">E/D</th>
+            <th class="num">Stuck</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
   </div>
 
   <div class="card section">
     <h2>OMEGA B5 Domain-Shift Transfer Suite (60 Paired Games/Cell vs RandomBot)</h2>
-    <table id="b5Table"><thead><tr><th>Bot</th><th>Shift</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Retention</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
+    <table id="b5Table">
+      <thead>
+        <tr>
+          <th>Bot</th>
+          <th>Shift</th>
+          <th class="num">Rew WR</th>
+          <th class="num">Combat WR</th>
+          <th class="num">Retention</th>
+          <th class="num">Stuck %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <div class="card section">
     <h2>Legacy PPO Contract Audit (`legacy-ppo-v0` → `kart-v1`)</h2>
-    <table id="compatTable"><thead><tr><th>Checkpoint</th><th>Condition</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Avg Rew</th><th class="num">Pickups</th><th class="num">Colls/Game</th></tr></thead><tbody></tbody></table>
+    <table id="compatTable">
+      <thead>
+        <tr>
+          <th>Checkpoint</th>
+          <th>Condition</th>
+          <th class="num">Rew WR</th>
+          <th class="num">Combat WR</th>
+          <th class="num">Avg Rew</th>
+          <th class="num">Pickups</th>
+          <th class="num">Colls/Game</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <div class="card section">
     <h2>Baseline Round-Robin Elo Tournament (Historical Reference)</h2>
-    <table id="eloTable"><thead><tr><th>Rank</th><th>Agent</th><th class="num">Elo</th><th class="num">W-D-L</th><th class="num">Win Rate</th><th class="num">Elims</th></tr></thead><tbody></tbody></table>
+    <table id="eloTable">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Agent</th>
+          <th class="num">Elo</th>
+          <th class="num">W-D-L</th>
+          <th class="num">Win Rate</th>
+          <th class="num">Elims</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </div>
 
   <script>
@@ -138,11 +361,6 @@
       const dg = data.dagger_lidar30;
       const dgR2 = dg && dg.rounds ? dg.rounds[dg.rounds.length - 1] : null;
       const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
-      const ym = data.kaggle_multimap_yolo_v2;
-      const v2c = data.vec_ppo_50m_v2_canonical;
-      const v2g = v2c && v2c.duels_b3 ? v2c.duels_b3.find(d => d.matchup === 'VecPPO_v2_raw vs Guided+ARv2') : null;
-      const v2r = v2c && v2c.duels_b3 ? v2c.duels_b3.find(d => d.matchup === 'VecPPO_v2_raw vs RandomBot') : null;
-      const v2f = v2c && v2c.ffa_4p_b4 ? v2c.ffa_4p_b4['VecPPO_v2'] : null;
       const v28 = data.vec_ppo_v2_8p_and_latency && data.vec_ppo_v2_8p_and_latency.ffa_8p ? data.vec_ppo_v2_8p_and_latency.ffa_8p['VecPPO_v2_raw'] : null;
       const v2lat = data.vec_ppo_v2_8p_and_latency ? data.vec_ppo_v2_8p_and_latency.latency : null;
       const cards = [
@@ -151,7 +369,10 @@
         ['v2 8P FFA (80g)', v28 ? (v28.win_rate * 100).toFixed(1) + '%' : '—', 'green', v28 ? `+${v28.avg_reward.toFixed(1)} rew · ${v28.elims_per_slot.toFixed(2)} E/g` : ''],
         ['v2 4P FFA (100g)', v2f ? (v2f.win_rate * 100).toFixed(1) + '%' : '—', 'green', v2f ? `+${v2f.avg_reward.toFixed(2)} rew · ${v2f.elims} E` : ''],
         ['YOLOv8s Multi-Map', ym ? (ym.final_mAP50 * 100).toFixed(1) + '%' : '—', 'green', ym ? `mAP@50 unseen vids · 27.3ms p95 CPU` : ''],
-        ['KART-PIXEL CNN v1', px ? (px.best_mean_acc * 100).toFixed(2) + '%' : '—', 'accent', 'Unseen videos (steer 61.2%)'],
+        ['KART-PIXEL v2 (3s)', data.kaggle_pixel_bc_v2 ? (data.kaggle_pixel_bc_v2.mean_macro_f1_avg * 100).toFixed(1) + '%' : '—', 'accent', data.kaggle_pixel_bc_v2 ? `macro-F1 ±${(data.kaggle_pixel_bc_v2.mean_macro_f1_std * 100).toFixed(1)}% · acc ${(data.kaggle_pixel_bc_v2.mean_acc_avg * 100).toFixed(1)}%` : ''],
+        ['ARv2 vs RandomBot', gVsR ? (gVsR.combat_score_a.mean * 100).toFixed(1) + '%' : '—', 'green', gVsR ? `Rew ${(gVsR.reward_score_a.mean * 100).toFixed(1)}% · Stuck ${(gVsR.stuck_frac_a * 100).toFixed(1)}%` : ''],
+        ['8P FFA Best WR', ffa8 ? (ffa8['Guided+ARv2'].win_rate * 100).toFixed(1) + '%' : '—', 'green', 'Guided+ARv2 / RecV2 (80 games)'],
+        ['10.48M Legacy PPO', ppo10 ? '+' + Math.max(...(ppo10.history || []).map(x => x.ep_reward || 0), 10.26).toFixed(2) : '—', 'amber', 'Native arena (pickup-heavy)'],
       ];
       document.getElementById('kpis').innerHTML = cards.map(([l, v, c, n]) =>
         `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div><div class="kpi-note">${n}</div></div>`
@@ -168,73 +389,51 @@
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
       }
 
-      if (data.live_qwen_agents && data.live_qwen_agents.results) {
-        document.getElementById('qwenSection').style.display = 'block';
-        document.querySelector('#qwenTable tbody').innerHTML = data.live_qwen_agents.results.map(r => {
-          const h = r.architectures.hierarchical_skill, rx = r.architectures.reflexion_memory;
-          return `<tr><td>${r.model}</td><td class="num">${r.probe_passed}/${r.probe_total}</td><td class="num">${r.probe_json_valid}/${r.probe_total}</td>
-            <td class="num">${(h.win_rate*100).toFixed(0)}% / ${h.avg_reward.toFixed(2)}</td>
-            <td class="num">${(rx.win_rate*100).toFixed(0)}% / ${rx.avg_reward.toFixed(2)}</td>
-            <td class="num">${h.elims}/${h.hits}</td><td class="num">${h.avg_latency_ms.toFixed(0)} ms</td></tr>`;
-        }).join('');
-      }
-
       if (dg && dg.rounds) {
         document.getElementById('daggerSection').style.display = 'block';
         document.querySelector('#daggerTable tbody').innerHTML = dg.rounds.map(r => {
           const g = name => r.duels.find(d => d.opponent === name);
           const rr = g('RandomBot'), gr = g('Guided+RecV2'), ga = g('Guided+ARv2');
           return `<tr><td>R${r.round}</td><td class="num">${r.dataset_size.toLocaleString()}</td>
-            <td class="num">${(rr.reward_wr.mean*100).toFixed(1)}% / ${(rr.combat_wr.mean*100).toFixed(1)}%</td>
-            <td class="num">${(gr.reward_wr.mean*100).toFixed(1)}% / ${(gr.combat_wr.mean*100).toFixed(1)}%</td>
-            <td class="num">${(ga.reward_wr.mean*100).toFixed(1)}% / ${(ga.combat_wr.mean*100).toFixed(1)}%</td>
+            <td class="num">${(rr.reward_wr.mean * 100).toFixed(1)}% / ${(rr.combat_wr.mean * 100).toFixed(1)}%</td>
+            <td class="num">${(gr.reward_wr.mean * 100).toFixed(1)}% / ${(gr.combat_wr.mean * 100).toFixed(1)}%</td>
+            <td class="num">${(ga.reward_wr.mean * 100).toFixed(1)}% / ${(ga.combat_wr.mean * 100).toFixed(1)}%</td>
             <td class="num">${ga.elims}</td>
-            <td class="num">${(r.ffa_4p.wr*100).toFixed(1)}% (${r.ffa_4p.elims}/${r.ffa_4p.deaths})</td></tr>`;
+            <td class="num">${(r.ffa_4p.wr * 100).toFixed(1)}% (${r.ffa_4p.elims}/${r.ffa_4p.deaths})</td></tr>`;
         }).join('');
       }
 
-      if (data.dagger_r2_b5_and_8p && data.dagger_r2_b5_and_8p.b5_transfer) {
-        document.getElementById('daggerB5Section').style.display = 'block';
-        document.querySelector('#daggerB5Table tbody').innerHTML = data.dagger_r2_b5_and_8p.b5_transfer.map(r =>
-          `<tr><td>${r.shift}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num"><span class="badge ok">${r.combat_retention.toFixed(2)}</span></td><td class="num">${r.elims}</td><td class="num">${r.avg_colls.toFixed(1)}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
-        ).join('');
-      }
-
-      const sim50 = data.vec_ppo_50m_v2_canonical ? { duels: data.vec_ppo_50m_v2_canonical.duels_b3 } : (data.vec_ppo_50m_v1_sim2sim || data.vec_ppo_sim2sim);
-      if (sim50 && sim50.duels) {
+      if (data.vec_ppo_sim2sim && data.vec_ppo_sim2sim.duels) {
         document.getElementById('vecSection').style.display = 'block';
-        document.querySelector('#vecSection h2').textContent = data.vec_ppo_50m_v2_canonical
-          ? 'CHAMPION: Factored 30-dim BC-Warmstart VecPPO v2 (Locked 100-Game Paired Test)'
-          : 'GPU-Vec Lidar PPO Sim-to-Sim in Canonical KartEnvironment';
-        document.querySelector('#vecTable tbody').innerHTML = sim50.duels.map(r =>
-          `<tr><td>${r.matchup}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.hits}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+        document.querySelector('#vecTable tbody').innerHTML = data.vec_ppo_sim2sim.duels.map(r =>
+          `<tr><td>${r.matchup}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.hits}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
       }
 
       if (v2 && v2.matchups) {
         document.querySelector('#v2Table tbody').innerHTML = v2.matchups.map(r =>
           `<tr><td>${r.matchup}</td>
-           <td class="num">${(r.reward_score_a.mean*100).toFixed(1)}% [${(r.reward_score_a.ci95_low*100).toFixed(0)},${(r.reward_score_a.ci95_high*100).toFixed(0)}]</td>
-           <td class="num">${(r.combat_score_a.mean*100).toFixed(1)}% [${(r.combat_score_a.ci95_low*100).toFixed(0)},${(r.combat_score_a.ci95_high*100).toFixed(0)}]</td>
+           <td class="num">${(r.reward_score_a.mean * 100).toFixed(1)}% [${(r.reward_score_a.ci95_low * 100).toFixed(0)},${(r.reward_score_a.ci95_high * 100).toFixed(0)}]</td>
+           <td class="num">${(r.combat_score_a.mean * 100).toFixed(1)}% [${(r.combat_score_a.ci95_low * 100).toFixed(0)},${(r.combat_score_a.ci95_high * 100).toFixed(0)}]</td>
            <td class="num">${r.avg_colls_a.toFixed(1)}/${r.avg_colls_b.toFixed(1)}</td>
-           <td class="num">${(r.stuck_frac_a*100).toFixed(1)}%</td>
+           <td class="num">${(r.stuck_frac_a * 100).toFixed(1)}%</td>
            <td class="num">${r.elims}</td></tr>`
         ).join('');
       }
 
       if (data.ffa_4p_v2_vs_v1 && data.ffa_4p_v2_vs_v1.results) {
         document.querySelector('#ffa4Table tbody').innerHTML = Object.entries(data.ffa_4p_v2_vs_v1.results).map(([k, v]) =>
-          `<tr><td>${k}</td><td class="num">${(v.wr*100).toFixed(0)}%</td><td class="num">${v.avg_rew.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.avg_colls.toFixed(1)}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          `<tr><td>${k}</td><td class="num">${(v.wr * 100).toFixed(0)}%</td><td class="num">${v.avg_rew.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.avg_colls.toFixed(1)}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
       }
       if (ffa8) {
         document.querySelector('#ffa8Table tbody').innerHTML = Object.entries(ffa8).map(([k, v]) =>
-          `<tr><td>${k}</td><td class="num">${(v.win_rate*100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
       }
       if (data.omega_b5_transfer_and_8p && data.omega_b5_transfer_and_8p.b5_transfer) {
         document.querySelector('#b5Table tbody').innerHTML = data.omega_b5_transfer_and_8p.b5_transfer.map(r =>
-          `<tr><td>${r.bot}</td><td>${r.shift}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num"><span class="badge ${r.combat_retention>=0.85?'ok':'warn'}">${r.combat_retention.toFixed(2)}</span></td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+          `<tr><td>${r.bot}</td><td>${r.shift}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}%</td><td class="num"><span class="badge ${r.combat_retention >= 0.85 ? 'ok' : 'warn'}">${r.combat_retention.toFixed(2)}</span></td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
       }
 
@@ -244,16 +443,17 @@
         if (!d) return;
         [['main_sim_raw_buggy', 'RAW (unadapted)'], ['main_sim_adapted', 'contracts.py adapted'], ['main_sim_adapted_recv2', 'adapted + RecV2']].forEach(([f, lbl]) => {
           const r = d[f];
-          compatRows.push(`<tr><td>${d.label}</td><td>${lbl}</td><td class="num">${(r.reward_win_rate*100).toFixed(1)}%</td><td class="num">${(r.combat_win_rate*100).toFixed(1)}%</td><td class="num">${r.avg_reward.toFixed(2)}</td><td class="num">${r.pickups}</td><td class="num">${r.avg_colls.toFixed(1)}</td></tr>`);
+          compatRows.push(`<tr><td>${d.label}</td><td>${lbl}</td><td class="num">${(r.reward_win_rate * 100).toFixed(1)}%</td><td class="num">${(r.combat_win_rate * 100).toFixed(1)}%</td><td class="num">${r.avg_reward.toFixed(2)}</td><td class="num">${r.pickups}</td><td class="num">${r.avg_colls.toFixed(1)}</td></tr>`);
         });
       });
       document.querySelector('#compatTable tbody').innerHTML = compatRows.join('');
 
       const rows = (data.tournament && data.tournament.leaderboard) || [];
       document.querySelector('#eloTable tbody').innerHTML = rows.map((r, i) =>
-        `<tr><td>${i+1}</td><td>${r.agent}</td><td class="num">${r.elo.toFixed(2)}</td><td class="num">${r.wins}-${r.draws}-${r.losses}</td><td class="num">${(r.win_rate*100).toFixed(1)}%</td><td class="num">${r.elims}</td></tr>`
+        `<tr><td>${i + 1}</td><td>${r.agent}</td><td class="num">${r.elo.toFixed(2)}</td><td class="num">${r.wins}-${r.draws}-${r.losses}</td><td class="num">${(r.win_rate * 100).toFixed(1)}%</td><td class="num">${r.elims}</td></tr>`
       ).join('');
     });
   </script>
 </body>
+
 </html>

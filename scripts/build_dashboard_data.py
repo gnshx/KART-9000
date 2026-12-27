@@ -60,6 +60,7 @@ def main() -> None:
         "vec_ppo_50m_v2_canonical": load_json("experiments/vec_ppo_50m_v2_canonical_eval.json"),
         "vec_ppo_v2_8p_and_latency": load_json("experiments/vec_ppo_v2_8p_and_latency.json"),
         "yolo_n_vs_s_unseen40": load_json("experiments/yolo_n_vs_s_unseen40.json"),
+        "kaggle_pixel_bc_v2": load_json("experiments/kaggle_pixel_bc_v2/pixel_bc_v2/pixel_bc_v2_metrics.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

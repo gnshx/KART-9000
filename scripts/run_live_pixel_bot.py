@@ -19,7 +19,13 @@ from environments.simulator_2d import encode_action
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="KART-PIXEL native RGB live bot (dry-run default)")
-    parser.add_argument("--weights", type=str, default="models/checkpoints/kart_pixel_cnn.pt")
+    parser.add_argument(
+        "--weights",
+        type=str,
+        default="models/checkpoints/kart_pixel_cnn_v2.pt"
+        if Path("models/checkpoints/kart_pixel_cnn_v2.pt").exists()
+        else "models/checkpoints/kart_pixel_cnn.pt",
+    )
     parser.add_argument("--live", action="store_true", help="Enable keyboard control (authorized private rooms only)")
     parser.add_argument("--device", type=str, default="auto")
     parser.add_argument("--max-steps", type=int, default=600)
