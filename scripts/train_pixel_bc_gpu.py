@@ -20,9 +20,10 @@ from torch.utils.data import DataLoader, Dataset
 
 
 class PixelActionDataset(Dataset):
-    def __init__(self, records: list[dict], size: tuple[int, int] = (160, 96)) -> None:
+    def __init__(self, records: list[dict], size: tuple[int, int] = (160, 96), augment: bool = False) -> None:
         self.records = records
         self.size = size
+        self.augment = augment
 
     def __len__(self) -> int:
         return len(self.records)
@@ -31,11 +32,25 @@ class PixelActionDataset(Dataset):
         r = self.records[idx]
         img = cv2.imread(r["frame"])
         img = cv2.resize(img, self.size, interpolation=cv2.INTER_AREA)
+        steer = int(r["steer"])
+        if self.augment:
+            # Horizontal flip doubles steering diversity and preserves Smash Karts symmetry
+            if np.random.rand() < 0.5:
+                img = cv2.flip(img, 1)
+                if steer == 0:
+                    steer = 2
+                elif steer == 2:
+                    steer = 0
+            # Mild brightness/contrast jitter for cross-map lighting generalization
+            if np.random.rand() < 0.6:
+                alpha = float(np.random.uniform(0.85, 1.15))
+                beta = float(np.random.uniform(-12.0, 12.0))
+                img = np.clip(img.astype(np.float32) * alpha + beta, 0, 255).astype(np.uint8)
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         x = torch.from_numpy(img).permute(2, 0, 1)  # (3, H, W)
         return (
             x,
-            torch.tensor(r["steer"], dtype=torch.long),
+            torch.tensor(steer, dtype=torch.long),
             torch.tensor(r["throttle"], dtype=torch.long),
             torch.tensor(r["fire"], dtype=torch.long),
             torch.tensor(r["confidence"], dtype=torch.float32),
@@ -67,7 +82,7 @@ class KartPixelCNN(nn.Module):
             nn.Linear(128 * 3 * 5, 256),
             nn.LayerNorm(256),
             nn.GELU(),
-            nn.Dropout(0.15),
+            nn.Dropout(0.30),
         )
         self.steer_head = nn.Linear(256, 3)
         self.throttle_head = nn.Linear(256, 3)
@@ -105,8 +120,8 @@ def main() -> None:
     val_recs = [r for r in records if r["video"] in val_vids]
     print(f"[KART-PIXEL] device={device} filtered={len(records)} train={len(train_recs)} val={len(val_recs)} (val_vids={len(val_vids)})")
 
-    train_loader = DataLoader(PixelActionDataset(train_recs), batch_size=args.batch_size, shuffle=True, num_workers=2, pin_memory=True)
-    val_loader = DataLoader(PixelActionDataset(val_recs), batch_size=args.batch_size, shuffle=False, num_workers=2, pin_memory=True)
+    train_loader = DataLoader(PixelActionDataset(train_recs, augment=True), batch_size=args.batch_size, shuffle=True, num_workers=2, pin_memory=True)
+    val_loader = DataLoader(PixelActionDataset(val_recs, augment=False), batch_size=args.batch_size, shuffle=False, num_workers=2, pin_memory=True)
 
     model = KartPixelCNN().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -125,9 +140,9 @@ def main() -> None:
             with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
                 ls, lt, lf = model(x)
                 loss = (
-                    (F.cross_entropy(ls, st, reduction="none") * w).mean()
-                    + (F.cross_entropy(lt, th, reduction="none") * w).mean()
-                    + (F.cross_entropy(lf, fr, reduction="none") * w).mean()
+                    (F.cross_entropy(ls, st, reduction="none", label_smoothing=0.05) * w).mean()
+                    + (F.cross_entropy(lt, th, reduction="none", label_smoothing=0.05) * w).mean()
+                    + (F.cross_entropy(lf, fr, reduction="none", label_smoothing=0.05) * w).mean()
                 )
             scaler.scale(loss).backward()
             scaler.step(opt)

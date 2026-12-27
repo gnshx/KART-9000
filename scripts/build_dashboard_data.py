@@ -38,6 +38,9 @@ def main() -> None:
         "alpha_v5_ffa": load_json("experiments/alpha_v5_ffa_eval.json"),
         "final_all_bots": load_json("experiments/final_all_bots_leaderboard.json"),
         "rtx3060_autolabel": load_json("experiments/rtx3060_autolabel_summary.json"),
+        "action_labels_shortdt": load_json("experiments/action_labels_shortdt_summary.json"),
+        "pixel_bc_gpu": load_json("experiments/pixel_bc_gpu/pixel_bc_metrics.json"),
+        "rtx3060_ppo_10m": load_json("experiments/rtx3060_ppo_10m/kart_ppo_metrics.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

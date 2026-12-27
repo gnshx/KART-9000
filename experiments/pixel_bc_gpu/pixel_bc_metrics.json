@@ -1,0 +1,154 @@
+{
+  "device": "cuda",
+  "epochs": 16,
+  "train_samples": 6970,
+  "val_samples": 1282,
+  "best_mean_acc": 0.7083,
+  "elapsed_s": 69.73,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6595,
+      "val_loss": 2.4158,
+      "steer_acc": 0.4119,
+      "throttle_acc": 0.6927,
+      "fire_acc": 0.7925,
+      "mean_acc": 0.6323
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.5725,
+      "val_loss": 2.2343,
+      "steer_acc": 0.5655,
+      "throttle_acc": 0.6942,
+      "fire_acc": 0.7925,
+      "mean_acc": 0.6841
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.3588,
+      "val_loss": 2.1025,
+      "steer_acc": 0.5874,
+      "throttle_acc": 0.6958,
+      "fire_acc": 0.8276,
+      "mean_acc": 0.7036
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.2635,
+      "val_loss": 2.1991,
+      "steer_acc": 0.5866,
+      "throttle_acc": 0.6903,
+      "fire_acc": 0.7371,
+      "mean_acc": 0.6713
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1826,
+      "val_loss": 2.0626,
+      "steer_acc": 0.6115,
+      "throttle_acc": 0.6942,
+      "fire_acc": 0.819,
+      "mean_acc": 0.7083
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.0744,
+      "val_loss": 2.0576,
+      "steer_acc": 0.6045,
+      "throttle_acc": 0.6802,
+      "fire_acc": 0.8144,
+      "mean_acc": 0.6997
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.9368,
+      "val_loss": 2.7163,
+      "steer_acc": 0.5554,
+      "throttle_acc": 0.6693,
+      "fire_acc": 0.5655,
+      "mean_acc": 0.5967
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.7616,
+      "val_loss": 2.3085,
+      "steer_acc": 0.5827,
+      "throttle_acc": 0.6966,
+      "fire_acc": 0.8042,
+      "mean_acc": 0.6945
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5713,
+      "val_loss": 2.6587,
+      "steer_acc": 0.578,
+      "throttle_acc": 0.6872,
+      "fire_acc": 0.8198,
+      "mean_acc": 0.695
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4008,
+      "val_loss": 2.8829,
+      "steer_acc": 0.6045,
+      "throttle_acc": 0.6225,
+      "fire_acc": 0.7972,
+      "mean_acc": 0.6747
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.2685,
+      "val_loss": 3.5472,
+      "steer_acc": 0.5749,
+      "throttle_acc": 0.6919,
+      "fire_acc": 0.7683,
+      "mean_acc": 0.6784
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1685,
+      "val_loss": 3.8197,
+      "steer_acc": 0.5819,
+      "throttle_acc": 0.6006,
+      "fire_acc": 0.8081,
+      "mean_acc": 0.6635
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.1149,
+      "val_loss": 4.1805,
+      "steer_acc": 0.5671,
+      "throttle_acc": 0.6513,
+      "fire_acc": 0.7894,
+      "mean_acc": 0.6693
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0908,
+      "val_loss": 4.6918,
+      "steer_acc": 0.5764,
+      "throttle_acc": 0.6747,
+      "fire_acc": 0.8136,
+      "mean_acc": 0.6882
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.053,
+      "val_loss": 4.6772,
+      "steer_acc": 0.5858,
+      "throttle_acc": 0.6583,
+      "fire_acc": 0.7878,
+      "mean_acc": 0.6773
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0306,
+      "val_loss": 4.8383,
+      "steer_acc": 0.5733,
+      "throttle_acc": 0.6576,
+      "fire_acc": 0.759,
+      "mean_acc": 0.6633
+    }
+  ]
+}
