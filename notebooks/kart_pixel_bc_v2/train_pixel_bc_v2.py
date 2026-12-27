@@ -283,17 +283,37 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     manifest, frames_dir = locate_dataset()
+    # Index all JPGs by (video_dir_name, file_name) so nested Kaggle auto-extract layouts always resolve!
+    ds_root = manifest.parent
+    jpg_index: dict[tuple[str, str], Path] = {}
+    search_roots = [frames_dir, ds_root]
+    sample_paths: list[str] = []
+    for root_dir in search_roots:
+        if root_dir.exists():
+            for jpg in root_dir.rglob("*.jpg"):
+                if len(sample_paths) < 3:
+                    sample_paths.append(str(jpg))
+                jpg_index[(jpg.parent.name, jpg.name)] = jpg
+        if jpg_index:
+            break
+
     records = []
     with manifest.open() as f:
         for line in f:
             r = json.loads(line)
             if float(r["confidence"]) >= 0.35:
                 fp = resolve_frame_path(r["frame"], frames_dir)
+                if not fp.exists():
+                    parts = Path(r["frame"])
+                    fp = jpg_index.get((parts.parent.name, parts.name), fp)
                 if fp.exists():
                     r["resolved_path"] = str(fp)
                     records.append(r)
 
-    print(f"[KART-PIXEL-V2] device={device} manifest={manifest} frames_dir={frames_dir} samples={len(records)}")
+    print(f"[KART-PIXEL-V2] device={device} manifest={manifest} frames_dir={frames_dir} indexed_jpgs={len(jpg_index)} samples={len(records)}")
+    if not records:
+        print(f"Sample JPG paths found: {sample_paths}")
+        raise RuntimeError(f"Resolved 0 training frames under {ds_root}!")
     # 3-seed ablation (OMEGA multi-seed rigor!)
     seeds = [42, 43, 44]
     runs = [train_seed(records, s, epochs=20, batch_size=64, lr=1e-3, out_dir=out_dir, device=device) for s in seeds]
