@@ -48,6 +48,9 @@ def main() -> None:
         "legacy_ppo_10m_compat": load_json("experiments/legacy_ppo_10m_compat_eval.json"),
         "legacy_ppo_65k_compat": load_json("experiments/legacy_ppo_65k_compat_eval.json"),
         "vec_ppo_sim2sim": load_json("experiments/vec_ppo_sim2sim_eval.json"),
+        "bc_lidar_ablation": load_json("experiments/bc_lidar_ablation.json"),
+        "bc_lidar30_factored": load_json("experiments/bc_lidar30_factored_eval.json"),
+        "dagger_lidar30": load_json("experiments/dagger_lidar30_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

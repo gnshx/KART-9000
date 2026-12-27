@@ -1,0 +1,90 @@
+{
+  "samples": 61952,
+  "fire_pos_rate": 0.0355,
+  "best_val": {
+    "epoch": 24,
+    "steer_acc": 0.7084,
+    "thr_acc": 0.9739,
+    "fire_acc": 0.968,
+    "fire_f1": 0.6622
+  },
+  "duels": [
+    {
+      "opponent": "RandomBot",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.675,
+        "ci95_low": 0.575,
+        "ci95_high": 0.7753
+      },
+      "combat_wr": {
+        "mean": 0.8938,
+        "ci95_low": 0.825,
+        "ci95_high": 0.9563
+      },
+      "elims": "34-0",
+      "hits": "164-23",
+      "stuck_pct": 6.88
+    },
+    {
+      "opponent": "Guided+RecV2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.5125,
+        "ci95_low": 0.425,
+        "ci95_high": 0.6125
+      },
+      "combat_wr": {
+        "mean": 0.3812,
+        "ci95_low": 0.2875,
+        "ci95_high": 0.475
+      },
+      "elims": "20-40",
+      "hits": "152-210",
+      "stuck_pct": 6.8
+    },
+    {
+      "opponent": "Guided+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.2375,
+        "ci95_low": 0.15,
+        "ci95_high": 0.325
+      },
+      "combat_wr": {
+        "mean": 0.2313,
+        "ci95_low": 0.15,
+        "ci95_high": 0.325
+      },
+      "elims": "11-54",
+      "hits": "131-270",
+      "stuck_pct": 7.39
+    },
+    {
+      "opponent": "Expert+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.2625,
+        "ci95_low": 0.1625,
+        "ci95_high": 0.375
+      },
+      "combat_wr": {
+        "mean": 0.225,
+        "ci95_low": 0.125,
+        "ci95_high": 0.3375
+      },
+      "elims": "17-50",
+      "hits": "132-272",
+      "stuck_pct": 8.17
+    }
+  ],
+  "ffa_4p": {
+    "games": 40,
+    "wins": 12,
+    "wr": 0.3,
+    "elims": 19,
+    "hits": 93,
+    "deaths": 17
+  },
+  "elapsed_s": 48.12
+}

@@ -50,6 +50,11 @@
     </div>
   </div>
 
+  <div class="card section" id="daggerSection" style="display:none">
+    <h2>DAgger Progression: Unprivileged Factored Neural Policy (`lidar_30`, zero obstacle coords)</h2>
+    <table id="daggerTable"><thead><tr><th>Round</th><th class="num">Dataset</th><th class="num">vs RandomBot (R/C)</th><th class="num">vs Guided+RecV2 (R/C)</th><th class="num">vs Guided+ARv2 (R/C)</th><th class="num">vs Teacher E</th><th class="num">4P FFA (E/D)</th></tr></thead><tbody></tbody></table>
+  </div>
+
   <div class="card section" id="vecSection" style="display:none">
     <h2>GPU-Vec Lidar PPO (`best_vec_ppo.pt`) Sim-to-Sim in Canonical KartEnvironment</h2>
     <table id="vecTable"><thead><tr><th>Matchup</th><th class="num">Games</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Elims</th><th class="num">Hits</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
@@ -120,10 +125,13 @@
       const v2 = data.recovery_avoid_v2_eval;
       const gVsR = v2 && v2.matchups ? v2.matchups.find(m => m.matchup.includes('ARv2 vs RandomBot')) : null;
       const ffa8 = data.omega_b5_transfer_and_8p && data.omega_b5_transfer_and_8p.ffa_8p ? data.omega_b5_transfer_and_8p.ffa_8p.results : null;
+      const dg = data.dagger_lidar30;
+      const dgR2 = dg && dg.rounds ? dg.rounds[dg.rounds.length - 1] : null;
+      const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
       const cards = [
         ['YOLOv8n Vision mAP@50', '98.24%', 'green', 'Roboflow v5 (peak 98.80%)'],
+        ['DAgger R2 (Unpriv.)', dgRand ? (dgRand.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dgRand ? `vs Random (${dgRand.elims} E) · 3.4% stuck` : ''],
         ['KART-PIXEL CNN v1', px ? (px.best_mean_acc * 100).toFixed(2) + '%' : '—', 'accent', 'Unseen videos (steer 61.2%)'],
-        ['Auto-Labeled Frames', '9,737', 'accent', '13,950 boxes (@smashkart)'],
         ['ARv2 vs RandomBot', gVsR ? (gVsR.combat_score_a.mean * 100).toFixed(1) + '%' : '—', 'green', gVsR ? `Rew ${(gVsR.reward_score_a.mean*100).toFixed(1)}% · Stuck ${(gVsR.stuck_frac_a*100).toFixed(1)}%` : ''],
         ['8P FFA Best WR', ffa8 ? (ffa8['Guided+ARv2'].win_rate * 100).toFixed(1) + '%' : '—', 'green', 'Guided+ARv2 / RecV2 (80 games)'],
         ['10.48M Legacy PPO', ppo10 ? '+' + Math.max(...(ppo10.history || []).map(x => x.ep_reward || 0), 10.26).toFixed(2) : '—', 'amber', 'Native arena (pickup-heavy)'],
@@ -141,6 +149,20 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      if (dg && dg.rounds) {
+        document.getElementById('daggerSection').style.display = 'block';
+        document.querySelector('#daggerTable tbody').innerHTML = dg.rounds.map(r => {
+          const g = name => r.duels.find(d => d.opponent === name);
+          const rr = g('RandomBot'), gr = g('Guided+RecV2'), ga = g('Guided+ARv2');
+          return `<tr><td>R${r.round}</td><td class="num">${r.dataset_size.toLocaleString()}</td>
+            <td class="num">${(rr.reward_wr.mean*100).toFixed(1)}% / ${(rr.combat_wr.mean*100).toFixed(1)}%</td>
+            <td class="num">${(gr.reward_wr.mean*100).toFixed(1)}% / ${(gr.combat_wr.mean*100).toFixed(1)}%</td>
+            <td class="num">${(ga.reward_wr.mean*100).toFixed(1)}% / ${(ga.combat_wr.mean*100).toFixed(1)}%</td>
+            <td class="num">${ga.elims}</td>
+            <td class="num">${(r.ffa_4p.wr*100).toFixed(1)}% (${r.ffa_4p.elims}/${r.ffa_4p.deaths})</td></tr>`;
+        }).join('');
       }
 
       if (data.vec_ppo_sim2sim && data.vec_ppo_sim2sim.duels) {

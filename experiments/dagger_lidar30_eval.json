@@ -1,0 +1,260 @@
+{
+  "elapsed_s": 171.38,
+  "rounds": [
+    {
+      "round": 0,
+      "dataset_size": 38920,
+      "best_val": {
+        "epoch": 18,
+        "steer_acc": 0.7363,
+        "thr_acc": 0.951,
+        "fire_acc": 0.9672,
+        "fire_f1": 0.59
+      },
+      "duels": [
+        {
+          "opponent": "RandomBot",
+          "reward_wr": {
+            "mean": 0.425,
+            "ci95_low": 0.325,
+            "ci95_high": 0.5375
+          },
+          "combat_wr": {
+            "mean": 0.8625,
+            "ci95_low": 0.8,
+            "ci95_high": 0.925
+          },
+          "elims": "19-0",
+          "hits": "96-12",
+          "stuck_pct": 7.26
+        },
+        {
+          "opponent": "Guided+RecV2",
+          "reward_wr": {
+            "mean": 0.375,
+            "ci95_low": 0.275,
+            "ci95_high": 0.475
+          },
+          "combat_wr": {
+            "mean": 0.3187,
+            "ci95_low": 0.2313,
+            "ci95_high": 0.4062
+          },
+          "elims": "10-48",
+          "hits": "93-212",
+          "stuck_pct": 8.1
+        },
+        {
+          "opponent": "Guided+ARv2",
+          "reward_wr": {
+            "mean": 0.1625,
+            "ci95_low": 0.0875,
+            "ci95_high": 0.25
+          },
+          "combat_wr": {
+            "mean": 0.3125,
+            "ci95_low": 0.2188,
+            "ci95_high": 0.4062
+          },
+          "elims": "16-53",
+          "hits": "140-240",
+          "stuck_pct": 7.17
+        },
+        {
+          "opponent": "Expert+ARv2",
+          "reward_wr": {
+            "mean": 0.15,
+            "ci95_low": 0.0875,
+            "ci95_high": 0.225
+          },
+          "combat_wr": {
+            "mean": 0.2562,
+            "ci95_low": 0.1625,
+            "ci95_high": 0.3625
+          },
+          "elims": "12-41",
+          "hits": "109-226",
+          "stuck_pct": 8.71
+        }
+      ],
+      "ffa_4p": {
+        "games": 40,
+        "wins": 4,
+        "wr": 0.1,
+        "elims": 10,
+        "hits": 65,
+        "deaths": 15
+      }
+    },
+    {
+      "round": 1,
+      "dataset_size": 69940,
+      "best_val": {
+        "epoch": 18,
+        "steer_acc": 0.7415,
+        "thr_acc": 0.9483,
+        "fire_acc": 0.978,
+        "fire_f1": 0.6603
+      },
+      "duels": [
+        {
+          "opponent": "RandomBot",
+          "reward_wr": {
+            "mean": 0.825,
+            "ci95_low": 0.725,
+            "ci95_high": 0.9125
+          },
+          "combat_wr": {
+            "mean": 0.975,
+            "ci95_low": 0.9437,
+            "ci95_high": 1.0
+          },
+          "elims": "54-0",
+          "hits": "227-11",
+          "stuck_pct": 4.52
+        },
+        {
+          "opponent": "Guided+RecV2",
+          "reward_wr": {
+            "mean": 0.6,
+            "ci95_low": 0.4875,
+            "ci95_high": 0.7
+          },
+          "combat_wr": {
+            "mean": 0.4437,
+            "ci95_low": 0.3375,
+            "ci95_high": 0.5437
+          },
+          "elims": "28-35",
+          "hits": "184-201",
+          "stuck_pct": 4.77
+        },
+        {
+          "opponent": "Guided+ARv2",
+          "reward_wr": {
+            "mean": 0.4062,
+            "ci95_low": 0.3,
+            "ci95_high": 0.5188
+          },
+          "combat_wr": {
+            "mean": 0.4875,
+            "ci95_low": 0.375,
+            "ci95_high": 0.6062
+          },
+          "elims": "32-32",
+          "hits": "212-214",
+          "stuck_pct": 5.16
+        },
+        {
+          "opponent": "Expert+ARv2",
+          "reward_wr": {
+            "mean": 0.4938,
+            "ci95_low": 0.3812,
+            "ci95_high": 0.6125
+          },
+          "combat_wr": {
+            "mean": 0.5875,
+            "ci95_low": 0.475,
+            "ci95_high": 0.7
+          },
+          "elims": "37-31",
+          "hits": "242-223",
+          "stuck_pct": 5.15
+        }
+      ],
+      "ffa_4p": {
+        "games": 40,
+        "wins": 9,
+        "wr": 0.225,
+        "elims": 17,
+        "hits": 118,
+        "deaths": 17
+      }
+    },
+    {
+      "round": 2,
+      "dataset_size": 100825,
+      "best_val": {
+        "epoch": 12,
+        "steer_acc": 0.6997,
+        "thr_acc": 0.9488,
+        "fire_acc": 0.9778,
+        "fire_f1": 0.6776
+      },
+      "duels": [
+        {
+          "opponent": "RandomBot",
+          "reward_wr": {
+            "mean": 0.9125,
+            "ci95_low": 0.825,
+            "ci95_high": 0.9875
+          },
+          "combat_wr": {
+            "mean": 0.9938,
+            "ci95_low": 0.9812,
+            "ci95_high": 1.0
+          },
+          "elims": "66-0",
+          "hits": "268-16",
+          "stuck_pct": 3.36
+        },
+        {
+          "opponent": "Guided+RecV2",
+          "reward_wr": {
+            "mean": 0.625,
+            "ci95_low": 0.525,
+            "ci95_high": 0.725
+          },
+          "combat_wr": {
+            "mean": 0.5188,
+            "ci95_low": 0.4188,
+            "ci95_high": 0.6188
+          },
+          "elims": "27-35",
+          "hits": "197-204",
+          "stuck_pct": 3.79
+        },
+        {
+          "opponent": "Guided+ARv2",
+          "reward_wr": {
+            "mean": 0.4813,
+            "ci95_low": 0.3563,
+            "ci95_high": 0.6062
+          },
+          "combat_wr": {
+            "mean": 0.5062,
+            "ci95_low": 0.4,
+            "ci95_high": 0.6125
+          },
+          "elims": "38-35",
+          "hits": "225-222",
+          "stuck_pct": 4.76
+        },
+        {
+          "opponent": "Expert+ARv2",
+          "reward_wr": {
+            "mean": 0.4688,
+            "ci95_low": 0.35,
+            "ci95_high": 0.5875
+          },
+          "combat_wr": {
+            "mean": 0.4813,
+            "ci95_low": 0.3688,
+            "ci95_high": 0.5875
+          },
+          "elims": "30-33",
+          "hits": "197-222",
+          "stuck_pct": 4.34
+        }
+      ],
+      "ffa_4p": {
+        "games": 40,
+        "wins": 6,
+        "wr": 0.15,
+        "elims": 27,
+        "hits": 146,
+        "deaths": 18
+      }
+    }
+  ]
+}
