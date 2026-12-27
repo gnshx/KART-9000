@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-multimap-yolo-gpu",
+  "title": "KART 9000 MultiMap YOLO GPU",
+  "code_file": "train_multimap_yolo.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["nahiwin/kart-9000-smashkart-autolabeled"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
