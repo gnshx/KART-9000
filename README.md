@@ -1,42 +1,50 @@
 # KART-9000
 
-[OMEGA research roadmap](docs/OMEGA_ROADMAP.md) — 12-week plan for comparing imitation, video learning, reinforcement learning, self-play and hybrid agents.
+[OMEGA research roadmap](docs/OMEGA_ROADMAP.md) — 12-week plan comparing imitation, video learning, multi-agent GPU-vectorized RL, self-play, vision, and LLM agents for autonomous kart combat.
 
 **Learning to Drive, Fight, Adapt and Win.**
 
-Multi-agent reinforcement learning, imitation learning, world models, and competitive self-play (`KART-ALPHA`) for autonomous kart combat.
+## Current Champions (Locked-Test Paired Seeds, 95% Bootstrap CIs)
+
+| Tier / Role | Model | Key Measured Results | CPU Latency |
+| --- | --- | --- | --- |
+| **Grand Generalist** | `Ensemble_VH` (`0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | `97.0% [94,100]` rew / **`99.0%` cbt** vs `Guided+ARv2` (`3.2%` stuck); **`+39.41` rew, `352 E`, `5.0%` stuck** (#1) in 8P showdown; **`41.0% [31,51]`** vs 1v1 Duel King | `0.34 ms` p95 (~2,930 Hz) |
+| **1v1 Duel King** | `models/checkpoints/best_vec_ppo_v2.pt` (2P, 49.9M GPU steps, factored 30-dim + BC warm-start) | **`100%`** vs Random (`249–2` E); **`93.3%`** vs `FFA_v2` & **`85.0%`** vs `8P_raw` (900s endurance); `100%` cbt on `noisy_obs` | `0.174 ms` p95 (~5,914 Hz) |
+| **4P/8P Reliability Co-Champ** | `models/checkpoints/best_ffa_v2.pt` (4P, 29.95M GPU steps) | **`37.0%`** 4P Finals WR; **`37.5%`** 8P Finals WR (`pl=2.00`, `5.1%` stuck) | `0.17 ms` p95 |
+| **8P Chaos Scorer & Shift Co-Champ** | `models/checkpoints/best_8p_v2.pt` (8P, 20M GPU steps) | **`98.0% [95,100]`** vs `Guided+ARv2`; **`+42.82` rew, `310 E`, `pl=1.96`** in 8P Finals; **`98.3%`** on `slippery_fast` | `0.17 ms` p95 |
+| **Shift-Proof Blend** | `Ensemble_Eq` (`1/3, 1/3, 1/3`) | **`96.7–100.0%` cbt** across all 5 B5-HARD shifts vs `Guided+ARv2` (`0.97–1.00` retention); **`40.0%`** WR in 8P vs single specialists | `0.34 ms` p95 |
+| **Multi-Map Vision Detector** | `YOLOv8s` (`smashkart_9k_yolov8s_best.pt`, 7.68k train / 1.44k unseen-video val) | **`P=81.1%, R=77.7%, mAP@50=86.1%, mAP@50-95=70.0%`** (peak ep 25) | `27.3 ms` p95 |
+| **Native 3D Pixel Policy** | `models/checkpoints/kart_pixel_cnn_v2.pt` (3-seed native RGB CNN) | **`macro-F1 = 0.6090 ± 0.0067`**, `acc = 0.6920 ± 0.0235` (seed 43: `0.6184`, `steer=64.6%`) | `< 10 ms` |
+| **Live Zero-Mock LLM Agents** | `Qwen2.5-1.5B/3B/7B-Instruct` (zero-shot vs few-shot) | Few-shot `3B`: `3/4` probe, `75%` WR (`1,859 ms`); `7B` 4-bit: **`4/4` probe, `100%` JSON** (`3,848 ms`) | `1.2–4.1 s` |
+
+Honest negative results recorded under `experiments/`:
+- `evo_dagger_lidar30_eval.json` — noisy 24-seed ES perturbation (`43.0%` vs `DAggerR2`, rejected).
+- `mpc_plus_ppo_pilot.json` — `MPC4+VecPPO_v2` (`privileged_sim_clone`, constant-opponent cruise assumption) crashed to `5.0%` vs `VecPPO_v2_raw` (rejected).
 
 ## Quickstart
 
 ```bash
-# Run headless simulator + baseline tournament smoke test
-python3 scripts/smoke_test.py
+# Run test suite (contracts, controllers, ensemble blending)
+pytest -q
 
-# Run KART-ALPHA self-play engine (MCTS + Policy/Value network)
-python3 scripts/run_alpha_selfplay.py --games 2 --mcts-sims 16 --device auto
+# Rebuild dashboard/data.json from experiments/*.json
+python3 scripts/build_dashboard_data.py
+
+# Run live screen / native pixel bots (dry_run=True by default; add --live only in authorized private rooms, Esc stops)
+python3 scripts/run_live_screen_bot.py --device cpu
+python3 scripts/run_live_pixel_bot.py --device cpu
+
+# Record synchronized real human (screen, WASD+Space) sessions
+python3 scripts/record_human_session.py --dry-check
 ```
 
-## Compute Profiles
+## Key Structure
 
-- `configs/compute/cpu.yaml` — Local CPU simulation & debugging (default on this machine)
-- `configs/compute/gpu_nahiwin.yaml` — NVIDIA GPU / CUDA (mixed precision, batched self-play)
-- `configs/compute/tpu.yaml` — TPU / XLA (Kaggle TPU / Colab TPU / JAX)
-
-## Structure
-
-- `environments/simulator_2d/` — Deterministic 60 Hz 2D kart-combat arena, physics, weapons, pickups
-- `environments/wrappers/` — Gymnasium-compatible single-agent wrapper
-- `agents/baseline/` — `RandomBot`, `WanderBot`, `CollectorBot`, `AggressiveBot`, `ExpertBot`
-- `agents/selfplay/` — `KART-ALPHA`: AlphaZero-inspired MCTS + Policy/Value network + self-play loop
-- `agents/agentic_vllm/` — `AgenticVLLMAgent`: zero-ML multi-architecture runner (`direct_cot`, `hierarchical_skill`, `reflexion_memory`)
-- `controllers/recovery/` — `StuckRecoveryWrapper` (-50% to -79% stuck/collision frames)
-- `agents/world_model/` — `AnalyticalMPCPlanner` (V1) & `LearnedDynamicsModel` (V2)
-- `configs/` — Environment, agent, reward, and compute configurations
-- `scripts/` — CLI runners for smoke tests, self-play, tournaments, diagnostics, and continual loops
-- `tests/` — Pytest unit tests
-
-## Extended Roadmap Tracks
-
-- **`KART-ALPHA` (Self-Play)** — PUCT MCTS + Policy/Value network with Dirichlet noise, league opponent mixing, and BC warm-start (`95%` vs `ExpertBot` with `StuckRecoveryWrapper`).
-- **`KART-AGENTIC` (Multi-Architecture vLLM)** — `direct_cot`, `hierarchical_skill`, and `reflexion_memory` architectures over any OpenAI-compatible vLLM endpoint plus `scripts/probe_vllm_understanding.py`.
-- **Direct-Reasoning vLLM-in-the-Loop** — live gameplay trace analysis and JSON strategic decisions driving rule-gated controllers (`GuidedTacticBot`, `80%` vs unrecovered `KartAlphaV3`).
+- `environments/` — Canonical 60 Hz 2D kart-combat sim (`kart-v1`) + `contracts.py` legacy adapters
+- `controllers/` — `recovery/` (`StuckRecoveryV2`), `navigation/` (`ObstacleAvoidanceV2`), `ensemble_champion.py` (`ChampionEnsemblePolicy`)
+- `models/` — Promoted checkpoints (`best_vec_ppo_v2.pt`, `best_ffa_v2.pt`, `best_8p_v2.pt`, `kart_pixel_cnn_v2.pt`, `dagger_lidar30_r2.npz`)
+- `notebooks/` — Reproducible Kaggle GPU training scripts (`vec_ppo_50m_v2`, `vec_ppo_ffa_v2`, `vec_ppo_8p_ffa`, `gru_ppo_8p`, `multimap_yolo_v3`, `pixel_bc_v2`, `pixel_bc_v3`)
+- `experiments/` — JSON benchmark logs with paired seeds & 95% bootstrap CIs
+- `dashboard/` — Live static HTML dashboard (`index.html` + `data.json`)
+- `scripts/` — Evaluators, trainers, recorders, and live runners
+- `tests/` — Pytest suite

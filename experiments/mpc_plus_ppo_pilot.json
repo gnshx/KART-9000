@@ -1,0 +1,59 @@
+{
+  "elapsed_s": 92.22,
+  "results": [
+    {
+      "matchup": "MPC4+VecPPO_v2 (priv) vs VecPPO_v2_raw",
+      "tier": "privileged_sim_clone",
+      "games": 40,
+      "reward_wr": {
+        "mean": 0.05,
+        "ci95_low": 0.0,
+        "ci95_high": 0.125
+      },
+      "combat_wr": {
+        "mean": 0.1125,
+        "ci95_low": 0.025,
+        "ci95_high": 0.2
+      },
+      "elims": "57-108",
+      "p50_ms": 1.57,
+      "p95_ms": 1.8
+    },
+    {
+      "matchup": "MPC4+VecPPO_v2 (priv) vs FFA_v2_raw",
+      "tier": "privileged_sim_clone",
+      "games": 40,
+      "reward_wr": {
+        "mean": 0.25,
+        "ci95_low": 0.15,
+        "ci95_high": 0.35
+      },
+      "combat_wr": {
+        "mean": 0.35,
+        "ci95_low": 0.2,
+        "ci95_high": 0.475
+      },
+      "elims": "72-102",
+      "p50_ms": 1.59,
+      "p95_ms": 1.83
+    },
+    {
+      "matchup": "MPC4+VecPPO_v2 (priv) vs Guided+ARv2",
+      "tier": "privileged_sim_clone",
+      "games": 40,
+      "reward_wr": {
+        "mean": 0.775,
+        "ci95_low": 0.625,
+        "ci95_high": 0.9
+      },
+      "combat_wr": {
+        "mean": 0.9125,
+        "ci95_low": 0.825,
+        "ci95_high": 0.975
+      },
+      "elims": "58-14",
+      "p50_ms": 1.61,
+      "p95_ms": 1.86
+    }
+  ]
+}

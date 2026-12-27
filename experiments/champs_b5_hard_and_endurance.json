@@ -1,0 +1,316 @@
+{
+  "elapsed_s": 108.08,
+  "b5_vs_guided_arv2": {
+    "VecPPO_v2_raw": [
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "elims": "133-21",
+        "stuck_pct": 5.65,
+        "shift": "nominal",
+        "combat_retention": 1.0
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "98-4",
+        "stuck_pct": 11.6,
+        "shift": "dense_obstacles",
+        "combat_retention": 1.018
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.85,
+          "ci95_low": 0.7667,
+          "ci95_high": 0.9333
+        },
+        "combat_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "elims": "82-16",
+        "stuck_pct": 9.04,
+        "shift": "slippery_fast",
+        "combat_retention": 0.982
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8167,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.925,
+          "ci95_low": 0.8333,
+          "ci95_high": 0.9917
+        },
+        "elims": "103-15",
+        "stuck_pct": 6.44,
+        "shift": "latency_2step",
+        "combat_retention": 0.974
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "108-11",
+        "stuck_pct": 6.73,
+        "shift": "noisy_obs",
+        "combat_retention": 1.053
+      }
+    ],
+    "FFA_v2_raw": [
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "127-14",
+        "stuck_pct": 5.24,
+        "shift": "nominal",
+        "combat_retention": 1.0
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.8833,
+          "ci95_low": 0.8,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "101-7",
+        "stuck_pct": 13.28,
+        "shift": "dense_obstacles",
+        "combat_retention": 1.0
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "98-4",
+        "stuck_pct": 7.27,
+        "shift": "slippery_fast",
+        "combat_retention": 1.017
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.8833,
+          "ci95_high": 1.0
+        },
+        "elims": "112-16",
+        "stuck_pct": 5.5,
+        "shift": "latency_2step",
+        "combat_retention": 0.983
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "94-17",
+        "stuck_pct": 4.37,
+        "shift": "noisy_obs",
+        "combat_retention": 1.0
+      }
+    ],
+    "8P_raw": [
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "elims": "132-12",
+        "stuck_pct": 3.88,
+        "shift": "nominal",
+        "combat_retention": 1.0
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.9583,
+          "ci95_low": 0.9083,
+          "ci95_high": 1.0
+        },
+        "elims": "99-5",
+        "stuck_pct": 9.66,
+        "shift": "dense_obstacles",
+        "combat_retention": 1.009
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "111-9",
+        "stuck_pct": 5.41,
+        "shift": "slippery_fast",
+        "combat_retention": 1.035
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "elims": "106-18",
+        "stuck_pct": 5.2,
+        "shift": "latency_2step",
+        "combat_retention": 0.982
+      },
+      {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "elims": "95-12",
+        "stuck_pct": 4.73,
+        "shift": "noisy_obs",
+        "combat_retention": 1.0
+      }
+    ]
+  },
+  "endurance_900s": [
+    {
+      "games": 60,
+      "reward_wr": {
+        "mean": 0.9333,
+        "ci95_low": 0.85,
+        "ci95_high": 1.0
+      },
+      "combat_wr": {
+        "mean": 0.95,
+        "ci95_low": 0.8833,
+        "ci95_high": 1.0
+      },
+      "elims": "393-224",
+      "stuck_pct": 6.65,
+      "matchup": "VecPPO_v2_raw vs FFA_v2_raw (900s)"
+    },
+    {
+      "games": 60,
+      "reward_wr": {
+        "mean": 0.85,
+        "ci95_low": 0.75,
+        "ci95_high": 0.9333
+      },
+      "combat_wr": {
+        "mean": 0.8667,
+        "ci95_low": 0.7667,
+        "ci95_high": 0.95
+      },
+      "elims": "355-237",
+      "stuck_pct": 7.07,
+      "matchup": "VecPPO_v2_raw vs 8P_raw (900s)"
+    },
+    {
+      "games": 60,
+      "reward_wr": {
+        "mean": 0.4167,
+        "ci95_low": 0.2667,
+        "ci95_high": 0.5667
+      },
+      "combat_wr": {
+        "mean": 0.4167,
+        "ci95_low": 0.2667,
+        "ci95_high": 0.55
+      },
+      "elims": "276-273",
+      "stuck_pct": 4.96,
+      "matchup": "FFA_v2_raw vs 8P_raw (900s)"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+"""Reusable KART-9000 Grand Generalist: Weighted Probability Ensemble of 2P/4P/8P PPO Specialists.
+
+Default weights `vh` = (0.50 VecPPO_v2, 0.25 FFA_v2, 0.25 8P_raw):
+  - Ties 1v1 Duel King VecPPO_v2 (41.0% [31, 51] rew / 44.0% cbt, 100 paired games)
+  - 97.0% rew / 99.0% cbt vs Guided+ARv2 (3.2% stuck)
+  - #1 avg reward (+39.41), #1 elims (352 / 4.40 E/g), #1 lowest stuck (5.0%) in 8P FFA showdown
+  - 0.34 ms p95 single-thread CPU (~2,930 Hz)
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Sequence
+
+import numpy as np
+
+from scripts.train_bc_lidar_factored import featurize_ego
+from scripts.train_bc_lidar_student import compute_lidar_8
+
+
+DEFAULT_CKPTS: tuple[str, ...] = (
+    "models/checkpoints/best_vec_ppo_v2.pt",
+    "models/checkpoints/best_ffa_v2.pt",
+    "models/checkpoints/best_8p_v2.pt",
+)
+
+WEIGHT_PRESETS: dict[str, tuple[float, float, float]] = {
+    "vh": (0.50, 0.25, 0.25),  # Grand Generalist: best 1v1 + best 8P reward/elims/stuck
+    "eq": (1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0),  # 99.2-100% B5-HARD combat retention
+    "ff": (0.20, 0.40, 0.40),  # FFA-biased blend
+}
+
+
+def blend_action_probs(
+    probs_list: Sequence[tuple[np.ndarray, np.ndarray, np.ndarray]],
+    weights: Sequence[float],
+    fire_thresh: float = 0.45,
+) -> int:
+    """Pure-NumPy factored probability blend -> discrete action in [0..17]."""
+    w = np.asarray(weights, dtype=np.float64)
+    w = w / w.sum()
+    ps = sum(wi * np.asarray(p[0], dtype=np.float64) for wi, p in zip(w, probs_list))
+    pt = sum(wi * np.asarray(p[1], dtype=np.float64) for wi, p in zip(w, probs_list))
+    pf = sum(wi * np.asarray(p[2], dtype=np.float64) for wi, p in zip(w, probs_list))
+    st = int(np.argmax(ps))
+    th = int(np.argmax(pt))
+    fr = 1 if float(pf[1]) >= fire_thresh else 0
+    return (st * 3 + th) * 2 + fr
+
+
+class ChampionEnsemblePolicy:
+    """Unprivileged real-time ensemble policy over (VecPPO_v2, FFA_v2, 8P_raw)."""
+
+    def __init__(
+        self,
+        ckpt_paths: Sequence[str | Path] = DEFAULT_CKPTS,
+        preset: str = "vh",
+        fire_thresh: float = 0.45,
+        device: str = "cpu",
+    ) -> None:
+        import torch
+        from scripts.eval_vec_ppo_v2_canonical import FactoredActorCritic
+
+        self._torch = torch
+        self.device = device
+        self.weights = WEIGHT_PRESETS[preset]
+        self.fire_thresh = fire_thresh
+        self.models = []
+        for p in ckpt_paths:
+            ck = torch.load(Path(p), map_location=device, weights_only=False)
+            m = FactoredActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 512))).to(device)
+            m.load_state_dict(ck["state_dict"])
+            m.eval()
+            self.models.append(m)
+
+    def act_features(self, x30: np.ndarray) -> int:
+        torch = self._torch
+        with torch.no_grad():
+            t = torch.from_numpy(np.asarray(x30, dtype=np.float32)).unsqueeze(0).to(self.device)
+            probs = []
+            for m in self.models:
+                ls, lt, lf, _ = m(t)
+                probs.append((
+                    torch.softmax(ls, dim=-1)[0].cpu().numpy(),
+                    torch.softmax(lt, dim=-1)[0].cpu().numpy(),
+                    torch.softmax(lf, dim=-1)[0].cpu().numpy(),
+                ))
+        return blend_action_probs(probs, self.weights, fire_thresh=self.fire_thresh)
+
+    def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
+        return self.act_features(featurize_ego(obs16, compute_lidar_8(env, agent_id)))

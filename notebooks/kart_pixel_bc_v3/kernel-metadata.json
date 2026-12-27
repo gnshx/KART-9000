@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-pixel-bc-v3-gpu",
+  "title": "KART 9000 Pixel BC v3 Motion GPU",
+  "code_file": "train_pixel_bc_v3.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-pixel-action-shortdt"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

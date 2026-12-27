@@ -184,6 +184,55 @@
     </div>
   </div>
 
+  <div class="card section" id="ensembleSection" style="display:none">
+    <h2>Grand Generalist: Zero-GPU Ensemble (`Ensemble_VH`: 0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw, 0.34ms p95 CPU)</h2>
+    <table id="ensDuelTable">
+      <thead>
+        <tr>
+          <th>1v1 Matchup (100 Paired Games)</th>
+          <th class="num">Rew WR [CI95]</th>
+          <th class="num">Combat WR</th>
+          <th class="num">Elims</th>
+          <th class="num">Stuck %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h2>8P FFA Ensemble Showdown (80 Rotated Games)</h2>
+        <table id="ens8Table">
+          <thead>
+            <tr>
+              <th>Bot</th>
+              <th class="num">WR</th>
+              <th class="num">Place</th>
+              <th class="num">Avg Rew</th>
+              <th class="num">E/D</th>
+              <th class="num">Stuck</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>B5-HARD Shift vs Guided+ARv2 (`Ensemble_Eq`, 60g/cell)</h2>
+        <table id="ensB5Table">
+          <thead>
+            <tr>
+              <th>Shift</th>
+              <th class="num">Rew WR</th>
+              <th class="num">Combat WR</th>
+              <th class="num">Ret</th>
+              <th class="num">Stuck</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div class="card section" id="finalsSection" style="display:none">
     <h2>Three-Way Grand Finals: `best_8p_v2` vs `best_ffa_v2` vs `best_vec_ppo_v2` (Locked Test Seeds)</h2>
     <table id="finalsDuelTable">
@@ -430,6 +479,12 @@
       const v2g = v2d.find(d => d.matchup === 'VecPPO_v2_raw vs Guided+ARv2') || null;
       const v2f = data.vec_ppo_50m_v2_canonical && data.vec_ppo_50m_v2_canonical.ffa_4p_b4 ? data.vec_ppo_50m_v2_canonical.ffa_4p_b4['VecPPO_v2'] : null;
       const ym = data.kaggle_multimap_yolo_v2 || null;
+      const ev2 = data.ensemble_v2_eval || null;
+      const evh8 = ev2 && ev2.ffa_8p_b4 ? ev2.ffa_8p_b4['Ensemble_VH'] : null;
+      const evhg = ev2 && ev2.duels_b3 ? ev2.duels_b3.find(d => d.matchup === 'Ensemble_VH vs Guided+ARv2') : null;
+      const evhv = ev2 && ev2.duels_b3 ? ev2.duels_b3.find(d => d.matchup === 'Ensemble_VH vs VecPPO_v2_raw') : null;
+      const mpc = data.mpc_plus_ppo_pilot || null;
+      const mpcv = mpc && mpc.results ? mpc.results.find(r => r.matchup.includes('vs VecPPO_v2_raw')) : null;
       const tw = data.three_way_finals || null;
       const tw8 = tw && tw.ffa_8p ? tw.ffa_8p['8P_raw'] : null;
       const twf = tw && tw.ffa_8p ? tw.ffa_8p['FFA_v2_raw'] : null;
@@ -442,7 +497,10 @@
       const v2lat = data.vec_ppo_v2_8p_and_latency ? data.vec_ppo_v2_8p_and_latency.latency : null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
+        ['Ensemble_VH vs Guided', evhg ? (evhg.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', evhg ? `Rew ${(evhg.reward_wr.mean*100).toFixed(1)}% · ${evhg.elims} E · ${evhg.stuck_pct}% stuck` : ''],
+        ['Ensemble_VH 8P Rew', evh8 ? '+' + evh8.avg_reward.toFixed(2) : '—', 'green', evh8 ? `${(evh8.win_rate*100).toFixed(1)}% WR · ${evh8.elims} E · ${evh8.stuck_pct.toFixed(1)}% stuck` : ''],
         ['1v1 Duel King (v2)', v2r ? (v2r.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2r ? `vs Random (${v2r.elims} E) · p95 ${v2lat ? v2lat.p95_ms.toFixed(2) : '?'}ms` : ''],
+        ['MPC4 Pilot (Rejected)', mpcv ? (mpcv.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'amber', mpcv ? `vs VecPPO_v2 · constant-opp bias` : ''],
         ['8P_raw vs Guided+ARv2', twg ? (twg.reward_wr.mean * 100).toFixed(1) + '%' : (v2g ? (v2g.combat_wr.mean * 100).toFixed(1) + '%' : '—'), 'green', twg ? `Cbt ${(twg.combat_wr.mean*100).toFixed(1)}% · ${twg.elims} E · ${twg.stuck_pct}% stuck` : ''],
         ['8P Finals: FFA_v2 WR', twf ? (twf.win_rate * 100).toFixed(1) + '%' : '—', 'green', twf ? `pl=${twf.mean_placement.toFixed(2)} · +${twf.avg_reward.toFixed(1)} · ${twf.stuck_pct.toFixed(1)}% stuck` : ''],
         ['8P Finals: 8P_raw Rew', tw8 ? '+' + tw8.avg_reward.toFixed(2) : '—', 'green', tw8 ? `${(tw8.win_rate*100).toFixed(1)}% WR · pl=${tw8.mean_placement.toFixed(2)} · ${tw8.elims} E` : ''],
@@ -466,6 +524,23 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      if (ev2 && ev2.duels_b3) {
+        document.getElementById('ensembleSection').style.display = 'block';
+        document.querySelector('#ensDuelTable tbody').innerHTML = ev2.duels_b3.map(r =>
+          `<tr><td>${r.matchup}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}% [${(r.reward_wr.ci95_low * 100).toFixed(0)},${(r.reward_wr.ci95_high * 100).toFixed(0)}]</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+        ).join('');
+        if (ev2.ffa_8p_b4) {
+          document.querySelector('#ens8Table tbody').innerHTML = Object.entries(ev2.ffa_8p_b4).map(([k, v]) =>
+            `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          ).join('');
+        }
+        if (ev2.b5_ensemble_eq) {
+          document.querySelector('#ensB5Table tbody').innerHTML = ev2.b5_ensemble_eq.map(r =>
+            `<tr><td>${r.shift}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}%</td><td class="num"><span class="badge ${r.combat_retention >= 0.9 ? 'ok' : 'warn'}">${r.combat_retention.toFixed(2)}</span></td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+          ).join('');
+        }
       }
 
       if (tw && tw.duels) {

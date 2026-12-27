@@ -68,6 +68,10 @@ def main() -> None:
         "grand_champ_ffa_v2_vs_vec_v2": load_json("experiments/grand_champ_ffa_v2_vs_vec_v2.json"),
         "kaggle_vec_ppo_8p_ffa": load_json("experiments/kaggle_vec_ppo_8p_ffa/vec_ppo_8p_ffa/vec_ppo_8p_ffa_metrics.json"),
         "three_way_finals": load_json("experiments/three_way_finals_eval.json"),
+        "champs_b5_hard_and_endurance": load_json("experiments/champs_b5_hard_and_endurance.json"),
+        "mpc_plus_ppo_pilot": load_json("experiments/mpc_plus_ppo_pilot.json"),
+        "moc_and_ensemble_eval": load_json("experiments/moc_and_ensemble_eval.json"),
+        "ensemble_v2_eval": load_json("experiments/ensemble_v2_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
