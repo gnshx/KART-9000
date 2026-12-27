@@ -138,13 +138,14 @@
       const dg = data.dagger_lidar30;
       const dgR2 = dg && dg.rounds ? dg.rounds[dg.rounds.length - 1] : null;
       const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
+      const ym = data.kaggle_multimap_yolo_v2;
       const cards = [
-        ['YOLOv8n Vision mAP@50', '98.24%', 'green', 'Roboflow v5 (peak 98.80%)'],
+        ['YOLOv8n Roboflow v5', '98.24%', 'green', 'Single-map clean val (peak 98.80%)'],
+        ['YOLOv8s Multi-Map', ym ? (ym.final_mAP50 * 100).toFixed(1) + '%' : '—', 'green', ym ? `mAP@50 unseen vids (mAP50-95 ${(ym.final_mAP50_95*100).toFixed(1)}%)` : ''],
         ['DAgger R2 (Unpriv.)', dgRand ? (dgRand.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dgRand ? `vs Random (${dgRand.elims} E) · 3.4% stuck` : ''],
         ['KART-PIXEL CNN v1', px ? (px.best_mean_acc * 100).toFixed(2) + '%' : '—', 'accent', 'Unseen videos (steer 61.2%)'],
         ['ARv2 vs RandomBot', gVsR ? (gVsR.combat_score_a.mean * 100).toFixed(1) + '%' : '—', 'green', gVsR ? `Rew ${(gVsR.reward_score_a.mean*100).toFixed(1)}% · Stuck ${(gVsR.stuck_frac_a*100).toFixed(1)}%` : ''],
         ['8P FFA Best WR', ffa8 ? (ffa8['Guided+ARv2'].win_rate * 100).toFixed(1) + '%' : '—', 'green', 'Guided+ARv2 / RecV2 (80 games)'],
-        ['10.48M Legacy PPO', ppo10 ? '+' + Math.max(...(ppo10.history || []).map(x => x.ep_reward || 0), 10.26).toFixed(2) : '—', 'amber', 'Native arena (pickup-heavy)'],
       ];
       document.getElementById('kpis').innerHTML = cards.map(([l, v, c, n]) =>
         `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div><div class="kpi-note">${n}</div></div>`

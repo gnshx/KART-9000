@@ -14,3 +14,5 @@ experiments/kaggle_yolo_gpu/
 experiments/kaggle_yolo_gpu_v2/smashkart/
 experiments/kaggle_yolo_gpu_v2/yolov8n.pt
 experiments/kaggle_vec_ppo_50m_v1/*.pt
+experiments/kaggle_multimap_yolo_v2/**/*.pt
+experiments/kaggle_multimap_yolo_v2/*.log

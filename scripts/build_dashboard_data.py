@@ -55,6 +55,7 @@ def main() -> None:
         "dagger_r2_b5_and_8p": load_json("experiments/dagger_r2_b5_and_8p.json"),
         "kaggle_vec_ppo_50m_v1": load_json("experiments/kaggle_vec_ppo_50m_v1/vec_ppo_metrics.json"),
         "vec_ppo_50m_v1_sim2sim": load_json("experiments/vec_ppo_50m_v1_sim2sim_eval.json"),
+        "kaggle_multimap_yolo_v2": load_json("experiments/kaggle_multimap_yolo_v2/multimap_yolo_summary.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
