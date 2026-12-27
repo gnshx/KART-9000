@@ -1,0 +1,486 @@
+{
+  "framework": "microsoft/agent-lightning 1.0.4 GRPO loop",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "trainable_params": 165960320,
+  "train_seeds": [
+    80000,
+    80001,
+    80002,
+    80003
+  ],
+  "val_seeds_locked": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70004,
+    70005
+  ],
+  "group_size_G": 4,
+  "elapsed_s": 572.98,
+  "pre_grpo": {
+    "tag": "pre_grpo_zeroshot",
+    "win_rate": 0.0,
+    "avg_rl_reward": -1.366,
+    "json_valid_rate": 1.0,
+    "skill_totals": {
+      "COLLECT": 24
+    },
+    "matches": [
+      {
+        "seed": 70000,
+        "won": false,
+        "reward_ego": -4.88,
+        "reward_opp": 1.4,
+        "rl_reward": -0.814,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "seed": 70001,
+        "won": false,
+        "reward_ego": -15.68,
+        "reward_opp": 0.4,
+        "rl_reward": -1.304,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "seed": 70002,
+        "won": false,
+        "reward_ego": -14.88,
+        "reward_opp": 1.4,
+        "rl_reward": -1.314,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "seed": 70003,
+        "won": false,
+        "reward_ego": -17.62,
+        "reward_opp": 2.6,
+        "rl_reward": -1.511,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "seed": 70004,
+        "won": false,
+        "reward_ego": -10.24,
+        "reward_opp": 13.4,
+        "rl_reward": -1.682,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "seed": 70005,
+        "won": false,
+        "reward_ego": -8.0,
+        "reward_opp": 13.4,
+        "rl_reward": -1.57,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mean_train_reward": -0.944,
+      "pg_updates": 2,
+      "elapsed_s": 214.2,
+      "eval": {
+        "tag": "after_grpo_rnd1",
+        "win_rate": 0.0,
+        "avg_rl_reward": -1.366,
+        "json_valid_rate": 1.0,
+        "skill_totals": {
+          "COLLECT": 24
+        },
+        "matches": [
+          {
+            "seed": 70000,
+            "won": false,
+            "reward_ego": -4.88,
+            "reward_opp": 1.4,
+            "rl_reward": -0.814,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70001,
+            "won": false,
+            "reward_ego": -15.68,
+            "reward_opp": 0.4,
+            "rl_reward": -1.304,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70002,
+            "won": false,
+            "reward_ego": -14.88,
+            "reward_opp": 1.4,
+            "rl_reward": -1.314,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70003,
+            "won": false,
+            "reward_ego": -17.62,
+            "reward_opp": 2.6,
+            "rl_reward": -1.511,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70004,
+            "won": false,
+            "reward_ego": -10.24,
+            "reward_opp": 13.4,
+            "rl_reward": -1.682,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70005,
+            "won": false,
+            "reward_ego": -8.0,
+            "reward_opp": 13.4,
+            "rl_reward": -1.57,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "mean_train_reward": -0.928,
+      "pg_updates": 0,
+      "elapsed_s": 152.7,
+      "eval": {
+        "tag": "after_grpo_rnd2",
+        "win_rate": 0.0,
+        "avg_rl_reward": -1.366,
+        "json_valid_rate": 1.0,
+        "skill_totals": {
+          "COLLECT": 24
+        },
+        "matches": [
+          {
+            "seed": 70000,
+            "won": false,
+            "reward_ego": -4.88,
+            "reward_opp": 1.4,
+            "rl_reward": -0.814,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70001,
+            "won": false,
+            "reward_ego": -15.68,
+            "reward_opp": 0.4,
+            "rl_reward": -1.304,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70002,
+            "won": false,
+            "reward_ego": -14.88,
+            "reward_opp": 1.4,
+            "rl_reward": -1.314,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70003,
+            "won": false,
+            "reward_ego": -17.62,
+            "reward_opp": 2.6,
+            "rl_reward": -1.511,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70004,
+            "won": false,
+            "reward_ego": -10.24,
+            "reward_opp": 13.4,
+            "rl_reward": -1.682,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70005,
+            "won": false,
+            "reward_ego": -8.0,
+            "reward_opp": 13.4,
+            "rl_reward": -1.57,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "mean_train_reward": -0.928,
+      "pg_updates": 0,
+      "elapsed_s": 152.8,
+      "eval": {
+        "tag": "after_grpo_rnd3",
+        "win_rate": 0.0,
+        "avg_rl_reward": -1.366,
+        "json_valid_rate": 1.0,
+        "skill_totals": {
+          "COLLECT": 24
+        },
+        "matches": [
+          {
+            "seed": 70000,
+            "won": false,
+            "reward_ego": -4.88,
+            "reward_opp": 1.4,
+            "rl_reward": -0.814,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70001,
+            "won": false,
+            "reward_ego": -15.68,
+            "reward_opp": 0.4,
+            "rl_reward": -1.304,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70002,
+            "won": false,
+            "reward_ego": -14.88,
+            "reward_opp": 1.4,
+            "rl_reward": -1.314,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70003,
+            "won": false,
+            "reward_ego": -17.62,
+            "reward_opp": 2.6,
+            "rl_reward": -1.511,
+            "elims": "0-0",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70004,
+            "won": false,
+            "reward_ego": -10.24,
+            "reward_opp": 13.4,
+            "rl_reward": -1.682,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          },
+          {
+            "seed": 70005,
+            "won": false,
+            "reward_ego": -8.0,
+            "reward_opp": 13.4,
+            "rl_reward": -1.57,
+            "elims": "0-1",
+            "json_valid_rate": 1.0,
+            "skill_counts": {
+              "COLLECT": 4
+            },
+            "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+          }
+        ]
+      }
+    }
+  ],
+  "final_eval": {
+    "tag": "after_grpo_rnd3",
+    "win_rate": 0.0,
+    "avg_rl_reward": -1.366,
+    "json_valid_rate": 1.0,
+    "skill_totals": {
+      "COLLECT": 24
+    },
+    "matches": [
+      {
+        "seed": 70000,
+        "won": false,
+        "reward_ego": -4.88,
+        "reward_opp": 1.4,
+        "rl_reward": -0.814,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      },
+      {
+        "seed": 70001,
+        "won": false,
+        "reward_ego": -15.68,
+        "reward_opp": 0.4,
+        "rl_reward": -1.304,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      },
+      {
+        "seed": 70002,
+        "won": false,
+        "reward_ego": -14.88,
+        "reward_opp": 1.4,
+        "rl_reward": -1.314,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      },
+      {
+        "seed": 70003,
+        "won": false,
+        "reward_ego": -17.62,
+        "reward_opp": 2.6,
+        "rl_reward": -1.511,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      },
+      {
+        "seed": 70004,
+        "won": false,
+        "reward_ego": -10.24,
+        "reward_opp": 13.4,
+        "rl_reward": -1.682,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      },
+      {
+        "seed": 70005,
+        "won": false,
+        "reward_ego": -8.0,
+        "reward_opp": 13.4,
+        "rl_reward": -1.57,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        },
+        "sample": "{\"skill\": \"COLLECT\", \"reason\": \"speed > 0.10\"}"
+      }
+    ]
+  }
+}

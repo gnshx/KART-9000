@@ -38,3 +38,5 @@ experiments/mixed_polish_eval/*.pt
 experiments/pixel_bc_v3/*.pt
 experiments/super4_vh_eval/*.pt
 experiments/m06_ddqn_eval/*.pt
+experiments/agl_grpo_qwen05b/
+experiments/agl_sft_grpo_qwen05b/

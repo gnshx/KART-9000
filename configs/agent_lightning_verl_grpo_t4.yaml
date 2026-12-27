@@ -1,0 +1,52 @@
+# Ready-to-run Microsoft Agent Lightning v1.0.4 + VERL + vLLM (GRPO) config for KART-9000.
+# Tuned for single 16 GB GPU (Kaggle Tesla T4 / 12-24 GB RTX) using Qwen2.5-0.5B-Instruct.
+# Note: Run only when GPU VRAM >= 16 GB is healthy (NOT while RTX 3060 fan=0%!).
+
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: false
+
+data:
+  train_batch_size: 8
+  val_batch_size: null  # required by agentlightning.verl.entrypoint.run_ppo
+  max_prompt_length: 512
+  max_response_length: 64
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen2.5-0.5B-Instruct
+    use_remove_padding: false
+    enable_gradient_checkpointing: true
+  actor:
+    optim:
+      lr: 1.0e-6
+    ppo_mini_batch_size: 8
+    ppo_micro_batch_size_per_gpu: 1
+  rollout:
+    name: vllm
+    tensor_model_parallel_size: 1
+    n: 4
+    gpu_memory_utilization: 0.40
+    temperature: 0.7
+    max_num_batched_tokens: 1024
+  ref:
+    log_prob_micro_batch_size_per_gpu: 1
+
+trainer:
+  n_gpus_per_node: 1
+  nnodes: 1
+  total_epochs: 2
+  save_freq: 1
+  test_freq: 1
+  project_name: kart9000-agent-lightning
+  experiment_name: qwen05b-grpo-vllm
+
+agent_lightning:
+  agent_class: agents.agentic_vllm.agl_kart_worker:KartAgentLightningWorker
+  runner_type: local
+  env_map:
+    KART_SEED: input.seed
+    KART_OPPONENT: input.opponent
+    KART_MAX_STEPS: input.max_steps
+    KART_MODEL: input.model
+    KART_DECISION_INTERVAL: input.decision_interval

@@ -1,0 +1,450 @@
+{
+  "framework": "microsoft/agent-lightning 1.0.4",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "backend": "local_cpu_transformers",
+  "opponent": "Guided+ARv2",
+  "num_rollouts": 6,
+  "elapsed_s": 64.68,
+  "agl_metrics": {
+    "succeeded": 6,
+    "total_model_requests_logged": 24,
+    "win_rate": 0.0,
+    "avg_rl_reward": -1.181,
+    "avg_json_valid_rate": 1.0,
+    "avg_llm_ms": 3379.6
+  },
+  "fixed_attack_baseline": {
+    "win_rate": 0.833,
+    "avg_rl_reward": 1.718
+  },
+  "rollouts": [
+    {
+      "seed": 70000,
+      "rollout_id": "382e83deba4347388eeec03610e9f358",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -1.7,
+      "summary": {
+        "seed": 70000,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -10.4,
+        "reward_opp": 13.6,
+        "rl_reward": -1.7,
+        "elims": "0-1",
+        "hits": "0-3",
+        "pickups": 1,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 3877.6,
+        "skill_counts": {
+          "EVADE": 3,
+          "COLLECT": 1
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 3875.839204993099,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.22 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"high health and no opponent to attack\"}"
+        },
+        {
+          "latency_ms": 4681.180051062256,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.39 opp_dist=0.44 pk_dist=0.13 front_lidar=0.30 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35\"}"
+        },
+        {
+          "latency_ms": 4740.110724698752,
+          "status": "ok",
+          "user_msg": "State: hp=0.30 ammo=3 speed=0.38 opp_dist=0.37 pk_dist=0.23 front_lidar=0.24 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp <= 0.45 and opp_dist > 0.35\"}"
+        },
+        {
+          "latency_ms": 2197.2598186694086,
+          "status": "ok",
+          "user_msg": "State: hp=-0.05 ammo=3 speed=0.38 opp_dist=0.13 pk_dist=0.45 front_lidar=0.22 elims=0 deaths=1\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"recovered\"}"
+        }
+      ]
+    },
+    {
+      "seed": 70001,
+      "rollout_id": "5a5a9a05ed1b46b3b611542cb501bd08",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -1.15,
+      "summary": {
+        "seed": 70001,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -12.6,
+        "reward_opp": 0.4,
+        "rl_reward": -1.15,
+        "elims": "0-0",
+        "hits": "0-0",
+        "pickups": 2,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 3745.1,
+        "skill_counts": {
+          "COLLECT": 2,
+          "EVADE": 2
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 3512.2018111869693,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.22 front_lidar=0.57 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"high hp and low ammo\"}"
+        },
+        {
+          "latency_ms": 3509.4638280570507,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=5 speed=0.01 opp_dist=0.64 pk_dist=0.40 front_lidar=0.92 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"collects more ammo and reduces damage to opponents\"}"
+        },
+        {
+          "latency_ms": 4737.07265406847,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=5 speed=0.01 opp_dist=0.29 pk_dist=0.42 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35\"}"
+        },
+        {
+          "latency_ms": 3198.8616501912475,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=6 speed=0.37 opp_dist=0.65 pk_dist=0.39 front_lidar=0.18 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"low health and distance to opponent\"}"
+        }
+      ]
+    },
+    {
+      "seed": 70003,
+      "rollout_id": "4ba7361be4c44c17b705a7ab19df7b77",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -1.032,
+      "summary": {
+        "seed": 70003,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -8.44,
+        "reward_opp": 2.2,
+        "rl_reward": -1.032,
+        "elims": "0-0",
+        "hits": "0-2",
+        "pickups": 2,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 3044.9,
+        "skill_counts": {
+          "COLLECT": 2,
+          "EVADE": 2
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 2350.5291580222547,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.26 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"short\"}"
+        },
+        {
+          "latency_ms": 3001.109396107495,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.01 opp_dist=0.55 pk_dist=0.17 front_lidar=0.74 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"low health, low speed\"}"
+        },
+        {
+          "latency_ms": 3477.818598970771,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.38 opp_dist=0.43 pk_dist=0.14 front_lidar=0.51 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and decreases ammunition.\"}"
+        },
+        {
+          "latency_ms": 3331.610381603241,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=6 speed=0.39 opp_dist=0.17 pk_dist=0.32 front_lidar=0.23 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"speed > 0.10\"}"
+        }
+      ]
+    },
+    {
+      "seed": 70002,
+      "rollout_id": "3500064dac3c4adf984f6698ce1ebcba",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -1.062,
+      "summary": {
+        "seed": 70002,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -10.84,
+        "reward_opp": 0.4,
+        "rl_reward": -1.062,
+        "elims": "0-0",
+        "hits": "0-0",
+        "pickups": 0,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 3559.3,
+        "skill_counts": {
+          "EVADE": 2,
+          "COLLECT": 2
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 4614.355941768736,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.23 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35\"}"
+        },
+        {
+          "latency_ms": 2909.926419146359,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.38 opp_dist=0.57 pk_dist=0.37 front_lidar=0.24 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting kills increases health\"}"
+        },
+        {
+          "latency_ms": 3184.801224153489,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.01 opp_dist=0.37 pk_dist=0.11 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"can collect ammo after health is reduced\"}"
+        },
+        {
+          "latency_ms": 3509.75311268121,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.01 opp_dist=0.47 pk_dist=0.10 front_lidar=0.98 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35\"}"
+        }
+      ]
+    },
+    {
+      "seed": 70004,
+      "rollout_id": "176dd272e73345d69507dd41cc6a12f6",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -0.576,
+      "summary": {
+        "seed": 70004,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -1.32,
+        "reward_opp": 0.2,
+        "rl_reward": -0.576,
+        "elims": "0-0",
+        "hits": "0-0",
+        "pickups": 3,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 3173.5,
+        "skill_counts": {
+          "COLLECT": 3,
+          "EVADE": 1
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 2250.9406758472323,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.36 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting the kart in order to survive longer\"}"
+        },
+        {
+          "latency_ms": 4680.253783240914,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=5 speed=0.39 opp_dist=0.84 pk_dist=0.17 front_lidar=0.49 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35\"}"
+        },
+        {
+          "latency_ms": 3154.938004910946,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=5 speed=0.37 opp_dist=0.83 pk_dist=0.29 front_lidar=0.18 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"recovered by collecting after recharging\"}"
+        },
+        {
+          "latency_ms": 2593.5238720849156,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=6 speed=0.33 opp_dist=0.53 pk_dist=0.15 front_lidar=1.00 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"has collected cards\"}"
+        }
+      ]
+    },
+    {
+      "seed": 70005,
+      "rollout_id": "1e19d48395a64b26963a111eeaec3e79",
+      "state": "succeeded",
+      "error": null,
+      "num_model_requests": 4,
+      "reward": -1.563,
+      "summary": {
+        "seed": 70005,
+        "opponent": "Guided+ARv2",
+        "mode": "agl_proxy_llm",
+        "won": false,
+        "reward_ego": -7.66,
+        "reward_opp": 13.6,
+        "rl_reward": -1.563,
+        "elims": "0-1",
+        "hits": "0-3",
+        "pickups": 2,
+        "llm_calls": 4,
+        "json_valid_rate": 1.0,
+        "avg_llm_ms": 2877.0,
+        "skill_counts": {
+          "EVADE": 1,
+          "COLLECT": 3
+        }
+      },
+      "sample_traces": [
+        {
+          "latency_ms": 4676.879754289985,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.00 opp_dist=0.72 pk_dist=0.18 front_lidar=0.90 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"EVADE\", \"reason\": \"hp > 0.45, opp_dist > 0.35\"}"
+        },
+        {
+          "latency_ms": 2455.837359186262,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.38 opp_dist=0.58 pk_dist=0.11 front_lidar=0.24 elims=0 deaths=0\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"collided\"}"
+        },
+        {
+          "latency_ms": 2589.074768126011,
+          "status": "ok",
+          "user_msg": "State: hp=-0.05 ammo=5 speed=0.39 opp_dist=0.10 pk_dist=0.29 front_lidar=1.00 elims=0 deaths=1\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"collisions detected\"}"
+        },
+        {
+          "latency_ms": 1761.1424829810858,
+          "status": "ok",
+          "user_msg": "State: hp=1.00 ammo=3 speed=0.01 opp_dist=0.28 pk_dist=0.23 front_lidar=1.00 elims=0 deaths=1\nChoose skill JSON:",
+          "assistant_msg": "{\"skill\": \"COLLECT\", \"reason\": \"short\"}"
+        }
+      ]
+    }
+  ],
+  "baseline_matches": [
+    {
+      "seed": 70000,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": true,
+      "reward_ego": 13.72,
+      "reward_opp": -4.4,
+      "rl_reward": 1.906,
+      "elims": "1-0",
+      "hits": "4-0",
+      "pickups": 1,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    },
+    {
+      "seed": 70001,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": true,
+      "reward_ego": 13.4,
+      "reward_opp": -4.6,
+      "rl_reward": 1.9,
+      "elims": "1-0",
+      "hits": "3-0",
+      "pickups": 2,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    },
+    {
+      "seed": 70002,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": true,
+      "reward_ego": 26.8,
+      "reward_opp": -9.8,
+      "rl_reward": 2.83,
+      "elims": "2-0",
+      "hits": "6-0",
+      "pickups": 4,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    },
+    {
+      "seed": 70003,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": true,
+      "reward_ego": 12.1,
+      "reward_opp": -4.8,
+      "rl_reward": 1.845,
+      "elims": "1-0",
+      "hits": "3-0",
+      "pickups": 2,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    },
+    {
+      "seed": 70004,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": false,
+      "reward_ego": 0.2,
+      "reward_opp": 0.2,
+      "rl_reward": -1.0,
+      "elims": "0-0",
+      "hits": "0-0",
+      "pickups": 1,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    },
+    {
+      "seed": 70005,
+      "opponent": "Guided+ARv2",
+      "mode": "fixed_ATTACK",
+      "won": true,
+      "reward_ego": 27.8,
+      "reward_opp": -8.8,
+      "rl_reward": 2.83,
+      "elims": "2-0",
+      "hits": "7-1",
+      "pickups": 4,
+      "llm_calls": 0,
+      "json_valid_rate": null,
+      "avg_llm_ms": 0.0,
+      "skill_counts": {
+        "ATTACK": 4
+      }
+    }
+  ]
+}

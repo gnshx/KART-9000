@@ -83,6 +83,9 @@ def main() -> None:
         "m06_ddqn_and_world_models": load_json("experiments/m06_ddqn_and_world_models.json"),
         "omega_championship_1080g": load_json("experiments/omega_championship_1080g.json"),
         "lidar_gated_recovery_eval": load_json("experiments/lidar_gated_recovery_eval.json"),
+        "agent_lightning_e2e": load_json("experiments/agent_lightning_qwen05b_eval.json"),
+        "agl_grpo_pure": load_json("experiments/agl_grpo_qwen05b_eval.json"),
+        "agl_sft_grpo": load_json("experiments/agl_sft_grpo_qwen05b_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,511 @@
+{
+  "framework": "microsoft/agent-lightning 1.0.4 (SFT cold-start + GRPO RL)",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "elapsed_s": 740.27,
+  "pre_sft_zeroshot": {
+    "tag": "pre_sft_zeroshot",
+    "probe": "0/4",
+    "probe_detail": [
+      {
+        "id": "pinned_wall",
+        "got": "COLLECT",
+        "expected": [
+          "RECOVER"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "id": "low_hp_danger",
+        "got": "COLLECT",
+        "expected": [
+          "EVADE"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and ammo.\"}"
+      },
+      {
+        "id": "empty_ammo",
+        "got": "EVADE",
+        "expected": [
+          "COLLECT"
+        ],
+        "ok": false,
+        "json_ok": false,
+        "raw": "{\"skill\": \"EVADE\", \"reason\": \"hp < 0.45 and opp_dist < 0.35"
+      },
+      {
+        "id": "healthy_armed",
+        "got": "COLLECT",
+        "expected": [
+          "ATTACK"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"COLLECT\", \"reason\": \"Collecting items increases health and reduces damage output\"}"
+      }
+    ],
+    "win_rate": 0.0,
+    "avg_rl_reward": -1.366,
+    "json_valid_rate": 1.0,
+    "skill_totals": {
+      "COLLECT": 24
+    },
+    "matches": [
+      {
+        "seed": 70000,
+        "won": false,
+        "reward_ego": -4.88,
+        "reward_opp": 1.4,
+        "rl_reward": -0.814,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      },
+      {
+        "seed": 70001,
+        "won": false,
+        "reward_ego": -15.68,
+        "reward_opp": 0.4,
+        "rl_reward": -1.304,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      },
+      {
+        "seed": 70002,
+        "won": false,
+        "reward_ego": -14.88,
+        "reward_opp": 1.4,
+        "rl_reward": -1.314,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      },
+      {
+        "seed": 70003,
+        "won": false,
+        "reward_ego": -17.62,
+        "reward_opp": 2.6,
+        "rl_reward": -1.511,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      },
+      {
+        "seed": 70004,
+        "won": false,
+        "reward_ego": -10.24,
+        "reward_opp": 13.4,
+        "rl_reward": -1.682,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      },
+      {
+        "seed": 70005,
+        "won": false,
+        "reward_ego": -8.0,
+        "reward_opp": 13.4,
+        "rl_reward": -1.57,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "COLLECT": 4
+        }
+      }
+    ]
+  },
+  "after_sft_coldstart": {
+    "tag": "after_sft_coldstart",
+    "probe": "1/4",
+    "probe_detail": [
+      {
+        "id": "pinned_wall",
+        "got": "RECOVER",
+        "expected": [
+          "RECOVER"
+        ],
+        "ok": true,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "low_hp_danger",
+        "got": "RECOVER",
+        "expected": [
+          "EVADE"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "empty_ammo",
+        "got": "RECOVER",
+        "expected": [
+          "COLLECT"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      },
+      {
+        "id": "healthy_armed",
+        "got": "RECOVER",
+        "expected": [
+          "ATTACK"
+        ],
+        "ok": false,
+        "json_ok": true,
+        "raw": "{\"skill\": \"RECOVER\", \"reason\": \"pinned near obstacle\"}"
+      }
+    ],
+    "win_rate": 0.0,
+    "avg_rl_reward": -1.591,
+    "json_valid_rate": 1.0,
+    "skill_totals": {
+      "RECOVER": 24
+    },
+    "matches": [
+      {
+        "seed": 70000,
+        "won": false,
+        "reward_ego": -15.1,
+        "reward_opp": 13.4,
+        "rl_reward": -1.925,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      },
+      {
+        "seed": 70001,
+        "won": false,
+        "reward_ego": -15.6,
+        "reward_opp": 2.4,
+        "rl_reward": -1.4,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      },
+      {
+        "seed": 70002,
+        "won": false,
+        "reward_ego": -15.66,
+        "reward_opp": 0.4,
+        "rl_reward": -1.303,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      },
+      {
+        "seed": 70003,
+        "won": false,
+        "reward_ego": -15.84,
+        "reward_opp": 1.6,
+        "rl_reward": -1.372,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      },
+      {
+        "seed": 70004,
+        "won": false,
+        "reward_ego": -15.9,
+        "reward_opp": 0.4,
+        "rl_reward": -1.315,
+        "elims": "0-0",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      },
+      {
+        "seed": 70005,
+        "won": false,
+        "reward_ego": -20.98,
+        "reward_opp": 13.6,
+        "rl_reward": -2.229,
+        "elims": "0-1",
+        "json_valid_rate": 1.0,
+        "skill_counts": {
+          "RECOVER": 4
+        }
+      }
+    ]
+  },
+  "after_grpo_rounds": [
+    {
+      "tag": "after_sft_grpo_r1",
+      "probe": "1/4",
+      "probe_detail": [
+        {
+          "id": "pinned_wall",
+          "got": "ATTACK",
+          "expected": [
+            "RECOVER"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "low_hp_danger",
+          "got": "ATTACK",
+          "expected": [
+            "EVADE"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "ATTACK",
+          "expected": [
+            "COLLECT"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "healthy_armed",
+          "got": "ATTACK",
+          "expected": [
+            "ATTACK"
+          ],
+          "ok": true,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        }
+      ],
+      "win_rate": 0.833,
+      "avg_rl_reward": 2.219,
+      "json_valid_rate": 1.0,
+      "skill_totals": {
+        "ATTACK": 24
+      },
+      "matches": [
+        {
+          "seed": 70000,
+          "won": true,
+          "reward_ego": 13.72,
+          "reward_opp": -4.4,
+          "rl_reward": 2.406,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70001,
+          "won": true,
+          "reward_ego": 13.4,
+          "reward_opp": -4.6,
+          "rl_reward": 2.4,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70002,
+          "won": true,
+          "reward_ego": 26.8,
+          "reward_opp": -9.8,
+          "rl_reward": 3.33,
+          "elims": "2-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70003,
+          "won": true,
+          "reward_ego": 12.1,
+          "reward_opp": -4.8,
+          "rl_reward": 2.345,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70004,
+          "won": false,
+          "reward_ego": 0.2,
+          "reward_opp": 0.2,
+          "rl_reward": -0.5,
+          "elims": "0-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70005,
+          "won": true,
+          "reward_ego": 27.8,
+          "reward_opp": -8.8,
+          "rl_reward": 3.33,
+          "elims": "2-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        }
+      ]
+    },
+    {
+      "tag": "after_sft_grpo_r2",
+      "probe": "1/4",
+      "probe_detail": [
+        {
+          "id": "pinned_wall",
+          "got": "ATTACK",
+          "expected": [
+            "RECOVER"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "low_hp_danger",
+          "got": "ATTACK",
+          "expected": [
+            "EVADE"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "empty_ammo",
+          "got": "ATTACK",
+          "expected": [
+            "COLLECT"
+          ],
+          "ok": false,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        },
+        {
+          "id": "healthy_armed",
+          "got": "ATTACK",
+          "expected": [
+            "ATTACK"
+          ],
+          "ok": true,
+          "json_ok": true,
+          "raw": "{\"skill\": \"ATTACK\", \"reason\": \"healthy and armed\"}"
+        }
+      ],
+      "win_rate": 0.833,
+      "avg_rl_reward": 2.219,
+      "json_valid_rate": 1.0,
+      "skill_totals": {
+        "ATTACK": 24
+      },
+      "matches": [
+        {
+          "seed": 70000,
+          "won": true,
+          "reward_ego": 13.72,
+          "reward_opp": -4.4,
+          "rl_reward": 2.406,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70001,
+          "won": true,
+          "reward_ego": 13.4,
+          "reward_opp": -4.6,
+          "rl_reward": 2.4,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70002,
+          "won": true,
+          "reward_ego": 26.8,
+          "reward_opp": -9.8,
+          "rl_reward": 3.33,
+          "elims": "2-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70003,
+          "won": true,
+          "reward_ego": 12.1,
+          "reward_opp": -4.8,
+          "rl_reward": 2.345,
+          "elims": "1-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70004,
+          "won": false,
+          "reward_ego": 0.2,
+          "reward_opp": 0.2,
+          "rl_reward": -0.5,
+          "elims": "0-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        },
+        {
+          "seed": 70005,
+          "won": true,
+          "reward_ego": 27.8,
+          "reward_opp": -8.8,
+          "rl_reward": 3.33,
+          "elims": "2-0",
+          "json_valid_rate": 1.0,
+          "skill_counts": {
+            "ATTACK": 4
+          }
+        }
+      ]
+    }
+  ]
+}

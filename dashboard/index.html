@@ -304,6 +304,23 @@
     </div>
   </div>
 
+  <div class="card section" id="aglSection" style="display:none">
+    <h2>Microsoft Agent Lightning v1.0.4 × Qwen2.5-0.5B-Instruct (Zero-Mock E2E &amp; GRPO RL)</h2>
+    <table id="aglTable">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th class="num">Probe</th>
+          <th class="num">WR (6 Locked Seeds)</th>
+          <th class="num">Avg RL Rew</th>
+          <th class="num">JSON Valid</th>
+          <th>Skill Dist</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
   <div class="card section" id="qwenSection" style="display:none">
     <h2>Live Zero-Mock Qwen LLM Agents (Zero-Shot RTX 3060 vs Few-Shot Kaggle T4)</h2>
     <table id="qwenTable">
@@ -600,6 +617,28 @@
             `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
           ).join('');
         }
+      }
+
+      const agl = data.agl_sft_grpo || null;
+      const aglPure = data.agl_grpo_pure || null;
+      const aglE2e = data.agent_lightning_e2e || null;
+      if (agl || aglE2e) {
+        const aRows = [];
+        if (aglE2e && aglE2e.agl_metrics) {
+          aRows.push(`<tr><td>E2E Proxy (Zero-Shot via agl-server)</td><td class="num">—</td><td class="num">${(aglE2e.agl_metrics.win_rate*100).toFixed(1)}%</td><td class="num">${aglE2e.agl_metrics.avg_rl_reward.toFixed(3)}</td><td class="num">${(aglE2e.agl_metrics.avg_json_valid_rate*100).toFixed(0)}%</td><td>24/24 proxied (${aglE2e.agl_metrics.avg_llm_ms.toFixed(0)}ms)</td></tr>`);
+          aRows.push(`<tr><td>Fixed-ATTACK Baseline (No LLM)</td><td class="num">—</td><td class="num">${(aglE2e.fixed_attack_baseline.win_rate*100).toFixed(1)}%</td><td class="num">${aglE2e.fixed_attack_baseline.avg_rl_reward.toFixed(3)}</td><td class="num">—</td><td>best_distilled_vh.pt</td></tr>`);
+        }
+        if (aglPure && aglPure.final_eval) {
+          aRows.push(`<tr><td>Pure GRPO (no SFT cold-start)</td><td class="num">—</td><td class="num">${(aglPure.final_eval.win_rate*100).toFixed(1)}%</td><td class="num">${aglPure.final_eval.avg_rl_reward.toFixed(3)}</td><td class="num">${(aglPure.final_eval.json_valid_rate*100).toFixed(0)}%</td><td>${JSON.stringify(aglPure.final_eval.skill_totals)} (collapsed)</td></tr>`);
+        }
+        if (agl) {
+          [agl.pre_sft_zeroshot, agl.after_sft_coldstart, ...(agl.after_grpo_rounds || [])].forEach(ev => {
+            if (!ev) return;
+            aRows.push(`<tr><td>${ev.tag}</td><td class="num">${ev.probe}</td><td class="num">${(ev.win_rate*100).toFixed(1)}%</td><td class="num">${ev.avg_rl_reward.toFixed(3)}</td><td class="num">${(ev.json_valid_rate*100).toFixed(0)}%</td><td>${JSON.stringify(ev.skill_totals)}</td></tr>`);
+          });
+        }
+        document.getElementById('aglSection').style.display = 'block';
+        document.querySelector('#aglTable tbody').innerHTML = aRows.join('');
       }
 
       const qRows = [];
