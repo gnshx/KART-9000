@@ -56,6 +56,8 @@ def main() -> None:
         "kaggle_vec_ppo_50m_v1": load_json("experiments/kaggle_vec_ppo_50m_v1/vec_ppo_metrics.json"),
         "vec_ppo_50m_v1_sim2sim": load_json("experiments/vec_ppo_50m_v1_sim2sim_eval.json"),
         "kaggle_multimap_yolo_v2": load_json("experiments/kaggle_multimap_yolo_v2/multimap_yolo_summary.json"),
+        "kaggle_vec_ppo_50m_v2": load_json("experiments/kaggle_vec_ppo_50m_v2/vec_ppo_50m_v2/vec_ppo_50m_v2_metrics.json"),
+        "vec_ppo_50m_v2_canonical": load_json("experiments/vec_ppo_50m_v2_canonical_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

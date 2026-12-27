@@ -139,13 +139,17 @@
       const dgR2 = dg && dg.rounds ? dg.rounds[dg.rounds.length - 1] : null;
       const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
       const ym = data.kaggle_multimap_yolo_v2;
+      const v2c = data.vec_ppo_50m_v2_canonical;
+      const v2g = v2c && v2c.duels_b3 ? v2c.duels_b3.find(d => d.matchup === 'VecPPO_v2_raw vs Guided+ARv2') : null;
+      const v2r = v2c && v2c.duels_b3 ? v2c.duels_b3.find(d => d.matchup === 'VecPPO_v2_raw vs RandomBot') : null;
+      const v2f = v2c && v2c.ffa_4p_b4 ? v2c.ffa_4p_b4['VecPPO_v2'] : null;
       const cards = [
+        ['VecPPO v2 Champion', v2r ? (v2r.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2r ? `vs Random (${v2r.elims} E) · raw unpriv.` : ''],
+        ['v2 vs Guided+ARv2', v2g ? (v2g.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2g ? `Rew ${(v2g.reward_wr.mean*100).toFixed(0)}% · ${v2g.elims} E · ${v2g.stuck_pct}% stuck` : ''],
+        ['v2 4P FFA (100g)', v2f ? (v2f.win_rate * 100).toFixed(1) + '%' : '—', 'green', v2f ? `+${v2f.avg_reward.toFixed(2)} rew · ${v2f.elims} E` : ''],
+        ['YOLOv8s Multi-Map', ym ? (ym.final_mAP50 * 100).toFixed(1) + '%' : '—', 'green', ym ? `mAP@50 unseen vids (50-95: ${(ym.final_mAP50_95*100).toFixed(1)}%)` : ''],
         ['YOLOv8n Roboflow v5', '98.24%', 'green', 'Single-map clean val (peak 98.80%)'],
-        ['YOLOv8s Multi-Map', ym ? (ym.final_mAP50 * 100).toFixed(1) + '%' : '—', 'green', ym ? `mAP@50 unseen vids (mAP50-95 ${(ym.final_mAP50_95*100).toFixed(1)}%)` : ''],
-        ['DAgger R2 (Unpriv.)', dgRand ? (dgRand.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dgRand ? `vs Random (${dgRand.elims} E) · 3.4% stuck` : ''],
         ['KART-PIXEL CNN v1', px ? (px.best_mean_acc * 100).toFixed(2) + '%' : '—', 'accent', 'Unseen videos (steer 61.2%)'],
-        ['ARv2 vs RandomBot', gVsR ? (gVsR.combat_score_a.mean * 100).toFixed(1) + '%' : '—', 'green', gVsR ? `Rew ${(gVsR.reward_score_a.mean*100).toFixed(1)}% · Stuck ${(gVsR.stuck_frac_a*100).toFixed(1)}%` : ''],
-        ['8P FFA Best WR', ffa8 ? (ffa8['Guided+ARv2'].win_rate * 100).toFixed(1) + '%' : '—', 'green', 'Guided+ARv2 / RecV2 (80 games)'],
       ];
       document.getElementById('kpis').innerHTML = cards.map(([l, v, c, n]) =>
         `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div><div class="kpi-note">${n}</div></div>`
@@ -194,9 +198,12 @@
         ).join('');
       }
 
-      const sim50 = data.vec_ppo_50m_v1_sim2sim || data.vec_ppo_sim2sim;
+      const sim50 = data.vec_ppo_50m_v2_canonical ? { duels: data.vec_ppo_50m_v2_canonical.duels_b3 } : (data.vec_ppo_50m_v1_sim2sim || data.vec_ppo_sim2sim);
       if (sim50 && sim50.duels) {
         document.getElementById('vecSection').style.display = 'block';
+        document.querySelector('#vecSection h2').textContent = data.vec_ppo_50m_v2_canonical
+          ? 'CHAMPION: Factored 30-dim BC-Warmstart VecPPO v2 (Locked 100-Game Paired Test)'
+          : 'GPU-Vec Lidar PPO Sim-to-Sim in Canonical KartEnvironment';
         document.querySelector('#vecTable tbody').innerHTML = sim50.duels.map(r =>
           `<tr><td>${r.matchup}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num">${r.elims}</td><td class="num">${r.hits}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
         ).join('');
