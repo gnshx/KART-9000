@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-vec-ppo-50m-gpu",
+  "title": "KART 9000 Vec PPO 50M GPU",
+  "code_file": "train_vec_ppo_50m.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
