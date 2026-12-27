@@ -86,6 +86,10 @@ def main() -> None:
         "agent_lightning_e2e": load_json("experiments/agent_lightning_qwen05b_eval.json"),
         "agl_grpo_pure": load_json("experiments/agl_grpo_qwen05b_eval.json"),
         "agl_sft_grpo": load_json("experiments/agl_sft_grpo_qwen05b_eval.json"),
+        "kaggle_multimap_yolo_v3": load_json("experiments/kaggle_multimap_yolo_v3/yolo_v3/multimap_yolo_v3_summary.json"),
+        "yolo_v8s_vs_11s_unseen40": load_json("experiments/yolo_v8s_vs_11s_unseen40.json"),
+        "kaggle_gru_ppo_8p": load_json("experiments/kaggle_gru_ppo_8p/gru_ppo_8p/gru_ppo_8p_metrics.json"),
+        "gru_ppo_8p_canonical": load_json("experiments/gru_ppo_8p_canonical_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,16 @@
+{
+  "yolov8s_9k_v2": {
+    "karts": 29,
+    "boxes": 18,
+    "total_dets": 47,
+    "p50_ms": 50.7,
+    "p95_ms": 51.0
+  },
+  "yolo11s_9k_v3": {
+    "karts": 27,
+    "boxes": 18,
+    "total_dets": 45,
+    "p50_ms": 46.2,
+    "p95_ms": 46.6
+  }
+}

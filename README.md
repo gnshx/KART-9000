@@ -15,7 +15,8 @@
 | **4P/8P Reliability Co-Champ** | `models/checkpoints/best_ffa_v2.pt` (4P, 29.95M GPU steps) | **`37.0%`** 4P Finals WR; **`37.5%`** 8P Finals WR (`pl=2.00`, `5.1%` stuck) | `0.17 ms` p95 |
 | **8P Chaos Scorer & Shift Co-Champ** | `models/checkpoints/best_8p_v2.pt` (8P, 20M GPU steps) | **`98.0% [95,100]`** vs `Guided+ARv2`; **`+42.82` rew, `310 E`, `pl=1.96`** in 8P Finals; **`98.3%`** on `slippery_fast` | `0.17 ms` p95 |
 | **Shift-Proof Blend** | `Ensemble_Eq` (`1/3, 1/3, 1/3`) | **`96.7–100.0%` cbt** across all 5 B5-HARD shifts vs `Guided+ARv2` (`0.97–1.00` retention); **`40.0%`** WR in 8P vs single specialists | `0.34 ms` p95 |
-| **Multi-Map Vision Detector** | `YOLOv8s` (`smashkart_9k_yolov8s_best.pt`, 7.68k train / 1.44k unseen-video val) | **`P=81.1%, R=77.7%, mAP@50=86.1%, mAP@50-95=70.0%`** (peak ep 25) | `27.3 ms` p95 |
+| **Multi-Map Vision Detector** | `YOLO11s` v3 (`smashkart_9k_yolo11s_best.pt`, `19.15 MB`, 40 ep leak-free split) | **`mAP@50-95 = 71.04%`** (+1.00pp vs `YOLOv8s`), `mAP@50 = 85.68%`, **`R = 78.5%`** | `46.6 ms` p95 (4-thread CPU) |
+| **Recurrent GRU PPO (`M05`)** | `models/checkpoints/best_gru_8p.pt` (`437k` params, 20M T4 steps, exact BPTT) | **`28.7%` 8P FFA WR (#2, beats `FFA_v2` `17.5%` & `VecPPO_v2` `15.0%`!)**, `6.3%` stuck; `92.5%/95.5%` vs `Guided+ARv2` | `0.152 ms` p95 (~6,743 Hz) |
 | **Native 3D Pixel Policy** | `models/checkpoints/kart_pixel_cnn_v2.pt` (3-seed native RGB CNN) | **`macro-F1 = 0.6090 ± 0.0067`**, `acc = 0.6920 ± 0.0235` (seed 43: `0.6184`, `steer=64.6%`) | `< 10 ms` |
 | **Live Zero-Mock LLM Agents** | `Qwen2.5-1.5B/3B/7B-Instruct` (zero-shot vs few-shot) | Few-shot `3B`: `3/4` probe, `75%` WR (`1,859 ms`); `7B` 4-bit: **`4/4` probe, `100%` JSON** (`3,848 ms`) | `1.2–4.1 s` |
 
