@@ -89,7 +89,7 @@ def main() -> None:
         t0 = time.perf_counter()
         ws = bridge.predict(frame)
         action, conf = decide_action_from_world_state(ws, frame_width=float(frame.shape[1]))
-        adapter.send(action, confidence=conf)
+        adapter.send_action(action, confidence=conf)
         latencies.append((time.perf_counter() - t0) * 1000.0)
     cap.release()
     adapter.stop()
