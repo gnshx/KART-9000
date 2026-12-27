@@ -22,11 +22,19 @@ from environments.simulator_2d import encode_action
 
 
 def decide_action_from_world_state(world_state, frame_width: float = 640.0) -> tuple[int, float]:
-    """Convert YOLO-detected screen boxes (karts / box pickups) into action [0..17]."""
+    """Convert YOLO-detected screen boxes (karts / box pickups) into action [0..17].
+
+    Filters out the ego kart (centered largest kart box in 3rd-person view).
+    """
     center_x = frame_width * 0.5
-    targets = world_state.opponents or world_state.pickups
+    # Skip ego kart near screen center (|dx| < 12% of half-width)
+    enemies = [
+        k for k in (world_state.opponents or [])
+        if abs((float(k.get("cx", center_x)) - center_x) / max(1.0, center_x)) > 0.12
+    ]
+    targets = enemies or world_state.pickups
     if not targets:
-        return COAST_ACTION, 0.0
+        return encode_action(1, throttle=2, fire=0), 0.0  # drive forward to explore
 
     # Prefer nearest/largest bounding box
     best = max(targets, key=lambda t: t.get("area", 0.0))
