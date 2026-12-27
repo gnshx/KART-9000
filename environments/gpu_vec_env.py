@@ -196,19 +196,18 @@ class GPUVecKartEnv:
         tr = self.turn_rate.unsqueeze(-1)
 
         for _ in range(self.substeps):
-            # Respawn dead karts
+            # Respawn dead karts (zero-sync branchless)
             dead = ~self.alive
             self.resp = torch.where(dead, self.resp - dt, self.resp)
             do_resp = dead & (self.resp <= 0.0)
-            if do_resp.any():
-                self.kx = torch.where(do_resp, self._rand((self.B, self.A), 10.0, 90.0), self.kx)
-                self.ky = torch.where(do_resp, self._rand((self.B, self.A), 10.0, 90.0), self.ky)
-                self.vx = torch.where(do_resp, torch.zeros_like(self.vx), self.vx)
-                self.vy = torch.where(do_resp, torch.zeros_like(self.vy), self.vy)
-                self.hd = torch.where(do_resp, self._rand((self.B, self.A), -math.pi, math.pi), self.hd)
-                self.hp = torch.where(do_resp, torch.full_like(self.hp, 100.0), self.hp)
-                self.ammo = torch.where(do_resp, torch.full_like(self.ammo, 3.0), self.ammo)
-                self.alive = self.alive | do_resp
+            self.kx = torch.where(do_resp, self._rand((self.B, self.A), 10.0, 90.0), self.kx)
+            self.ky = torch.where(do_resp, self._rand((self.B, self.A), 10.0, 90.0), self.ky)
+            self.vx = torch.where(do_resp, torch.zeros_like(self.vx), self.vx)
+            self.vy = torch.where(do_resp, torch.zeros_like(self.vy), self.vy)
+            self.hd = torch.where(do_resp, self._rand((self.B, self.A), -math.pi, math.pi), self.hd)
+            self.hp = torch.where(do_resp, torch.full_like(self.hp, 100.0), self.hp)
+            self.ammo = torch.where(do_resp, torch.full_like(self.ammo, 3.0), self.ammo)
+            self.alive = self.alive | do_resp
 
             af = self.alive.float()
             self.cd = (self.cd - dt).clamp_min(0.0)
@@ -239,136 +238,127 @@ class GPUVecKartEnv:
             self.vx = torch.where(hw_l | hw_r, self.vx * -0.4, self.vx)
             self.vy = torch.where(hw_t | hw_b, self.vy * -0.4, self.vy)
 
-            # Obstacle collisions (B, A, O)
+            # Obstacle collisions (B, A, O) — branchless
             dx = self.kx.unsqueeze(-1) - self.ox.unsqueeze(1)
             dy = self.ky.unsqueeze(-1) - self.oy.unsqueeze(1)
             dist = torch.hypot(dx, dy)
             min_d = r + self.orad.unsqueeze(1)
             ohit = (dist < min_d) & (dist > 1e-5) & self.alive.unsqueeze(-1)
-            if ohit.any():
-                nx = dx / dist.clamp_min(1e-5)
-                ny = dy / dist.clamp_min(1e-5)
-                push = (min_d - dist).clamp_min(0.0) * ohit.float()
-                self.kx = self.kx + (nx * push).sum(-1)
-                self.ky = self.ky + (ny * push).sum(-1)
-                any_oh = ohit.any(-1)
-                self.vx = torch.where(any_oh, self.vx * 0.3, self.vx)
-                self.vy = torch.where(any_oh, self.vy * 0.3, self.vy)
-                wall_hit = wall_hit | any_oh
+            nx = dx / dist.clamp_min(1e-5)
+            ny = dy / dist.clamp_min(1e-5)
+            push = (min_d - dist).clamp_min(0.0) * ohit.float()
+            self.kx = self.kx + (nx * push).sum(-1)
+            self.ky = self.ky + (ny * push).sum(-1)
+            any_oh = ohit.any(-1)
+            self.vx = torch.where(any_oh, self.vx * 0.3, self.vx)
+            self.vy = torch.where(any_oh, self.vy * 0.3, self.vy)
+            wall_hit = wall_hit | any_oh
 
             whf = wall_hit.float()
             colls = colls + whf
             rewards = rewards - 0.02 * whf
 
-            # Fire projectiles into first free slot per env
+            # Fire projectiles into first free slot per env (zero-sync scatter)
             want_fire = fire & self.alive & (self.ammo >= 1.0) & (self.cd <= 0.0)
-            if want_fire.any():
-                ps = self.proj_speed
-                for ai in range(self.A):
-                    wf = want_fire[:, ai]
-                    if not wf.any():
-                        continue
-                    free = self.pr_ttl <= 0.0  # (B, M)
-                    has_free = free.any(-1) & wf
-                    if has_free.any():
-                        slot = free.float().argmax(dim=-1)
-                        bi = has_free.nonzero(as_tuple=False).squeeze(-1)
-                        si = slot[bi]
-                        ca = ch[bi, ai]
-                        sa = sh[bi, ai]
-                        self.prx[bi, si] = self.kx[bi, ai] + ca * (r + 1.5)
-                        self.pry[bi, si] = self.ky[bi, ai] + sa * (r + 1.5)
-                        self.prvx[bi, si] = ca * ps[bi]
-                        self.prvy[bi, si] = sa * ps[bi]
-                        self.pr_ttl[bi, si] = 1.8
-                        self.pr_owner[bi, si] = ai
-                        self.ammo[bi, ai] = self.ammo[bi, ai] - 1.0
-                        self.cd[bi, ai] = self.fire_cd_time
+            ps = self.proj_speed
+            slot_ids = torch.arange(self.M, device=self.device).view(1, self.M)
+            for ai in range(self.A):
+                free = self.pr_ttl <= 0.0
+                slot = free.float().argmax(dim=-1, keepdim=True)  # (B, 1)
+                can_spawn = (want_fire[:, ai] & free.any(-1)).unsqueeze(-1)  # (B, 1)
+                smask = (slot_ids == slot) & can_spawn  # (B, M)
+                ca = ch[:, ai : ai + 1]
+                sa = sh[:, ai : ai + 1]
+                self.prx = torch.where(smask, self.kx[:, ai : ai + 1] + ca * (r + 1.5), self.prx)
+                self.pry = torch.where(smask, self.ky[:, ai : ai + 1] + sa * (r + 1.5), self.pry)
+                self.prvx = torch.where(smask, ca * ps.unsqueeze(-1), self.prvx)
+                self.prvy = torch.where(smask, sa * ps.unsqueeze(-1), self.prvy)
+                self.pr_ttl = torch.where(smask, torch.full_like(self.pr_ttl, 1.8), self.pr_ttl)
+                self.pr_owner = torch.where(smask, torch.full_like(self.pr_owner, ai), self.pr_owner)
+                spawned = can_spawn.squeeze(-1).float()
+                self.ammo[:, ai] = self.ammo[:, ai] - spawned
+                self.cd[:, ai] = torch.where(can_spawn.squeeze(-1), torch.full_like(self.cd[:, ai], self.fire_cd_time), self.cd[:, ai])
 
-            # Pickups (B, P)
+            # Pickups (B, P) — branchless
             self.p_timer = torch.where(~self.p_active, self.p_timer - dt, self.p_timer)
-            resp_p = (~self.p_active) & (self.p_timer <= 0.0)
-            self.p_active = self.p_active | resp_p
-            if self.p_active.any():
-                pdx = self.kx.unsqueeze(-1) - self.px.unsqueeze(1)  # (B, A, P)
-                pdy = self.ky.unsqueeze(-1) - self.py.unsqueeze(1)
-                pd = torch.hypot(pdx, pdy)
-                grab = (pd < (self.kart_r + self.pickup_r)) & self.alive.unsqueeze(-1) & self.p_active.unsqueeze(1)
-                if grab.any():
-                    # First agent claiming each pickup wins it
-                    pk_claimed = grab.any(dim=1)  # (B, P)
-                    first_a = grab.float().argmax(dim=1)  # (B, P)
-                    b_idx, p_idx = pk_claimed.nonzero(as_tuple=True)
-                    a_idx = first_a[b_idx, p_idx]
-                    self.p_active[b_idx, p_idx] = False
-                    self.p_timer[b_idx, p_idx] = self.pickup_respawn_time
-                    self.ammo[b_idx, a_idx] = (self.ammo[b_idx, a_idx] + 2.0).clamp_max(6.0)
-                    self.hp[b_idx, a_idx] = (self.hp[b_idx, a_idx] + 20.0).clamp_max(100.0)
-                    rewards[b_idx, a_idx] += 0.35
-                    pickups_got[b_idx, a_idx] += 1.0
+            self.p_active = self.p_active | ((~self.p_active) & (self.p_timer <= 0.0))
+            pdx = self.kx.unsqueeze(-1) - self.px.unsqueeze(1)  # (B, A, P)
+            pdy = self.ky.unsqueeze(-1) - self.py.unsqueeze(1)
+            pd = torch.hypot(pdx, pdy)
+            grab = (pd < (self.kart_r + self.pickup_r)) & self.alive.unsqueeze(-1) & self.p_active.unsqueeze(1)
+            pk_claimed = grab.any(dim=1)  # (B, P)
+            first_a = grab.float().argmax(dim=1)  # (B, P)
+            a_ids_p = torch.arange(self.A, device=self.device).view(1, self.A, 1)
+            won_pk = ((a_ids_p == first_a.unsqueeze(1)) & pk_claimed.unsqueeze(1)).float().sum(-1)  # (B, A)
+            self.p_active = self.p_active & (~pk_claimed)
+            self.p_timer = torch.where(pk_claimed, torch.full_like(self.p_timer, self.pickup_respawn_time), self.p_timer)
+            self.ammo = (self.ammo + 2.0 * won_pk).clamp_max(6.0)
+            self.hp = (self.hp + 20.0 * won_pk).clamp_max(100.0)
+            rewards = rewards + 0.35 * won_pk
+            pickups_got = pickups_got + won_pk
 
-            # Projectiles move & collide (B, M)
+            # Projectiles move & collide (B, M) — fully vectorized scatter_add_
             p_alive = self.pr_ttl > 0.0
-            if p_alive.any():
-                self.prx = self.prx + self.prvx * dt * p_alive.float()
-                self.pry = self.pry + self.prvy * dt * p_alive.float()
-                self.pr_ttl = (self.pr_ttl - dt).clamp_min(0.0)
-                oob = (self.prx < 0) | (self.prx > self.arena_w) | (self.pry < 0) | (self.pry > self.arena_h)
-                # Obstacle hit (B, M, O)
-                odx = self.prx.unsqueeze(-1) - self.ox.unsqueeze(1)
-                ody = self.pry.unsqueeze(-1) - self.oy.unsqueeze(1)
-                pr_obs = (torch.hypot(odx, ody) < (self.proj_r + self.orad.unsqueeze(1))).any(-1)
-                kill_pr = oob | pr_obs
+            paf = p_alive.float()
+            self.prx = self.prx + self.prvx * dt * paf
+            self.pry = self.pry + self.prvy * dt * paf
+            self.pr_ttl = (self.pr_ttl - dt).clamp_min(0.0)
+            oob = (self.prx < 0) | (self.prx > self.arena_w) | (self.pry < 0) | (self.pry > self.arena_h)
+            odx = self.prx.unsqueeze(-1) - self.ox.unsqueeze(1)
+            ody = self.pry.unsqueeze(-1) - self.oy.unsqueeze(1)
+            pr_obs = (torch.hypot(odx, ody) < (self.proj_r + self.orad.unsqueeze(1))).any(-1)
+            kill_pr = oob | pr_obs
 
-                # Kart hit (B, M, A)
-                kdx = self.prx.unsqueeze(-1) - self.kx.unsqueeze(1)
-                kdy = self.pry.unsqueeze(-1) - self.ky.unsqueeze(1)
-                kd = torch.hypot(kdx, kdy)
-                a_ids = torch.arange(self.A, device=self.device).view(1, 1, self.A)
-                not_owner = a_ids != self.pr_owner.unsqueeze(-1)
-                khit = (
-                    (kd < (self.proj_r + self.kart_r))
-                    & p_alive.unsqueeze(-1)
-                    & (~kill_pr.unsqueeze(-1))
-                    & self.alive.unsqueeze(1)
-                    & not_owner
-                )
-                if khit.any():
-                    hit_any = khit.any(-1)  # (B, M)
-                    victim_a = khit.float().argmax(-1)  # (B, M)
-                    hb, hm = hit_any.nonzero(as_tuple=True)
-                    hv = victim_a[hb, hm]
-                    ho = self.pr_owner[hb, hm].clamp_min(0)
-                    # Apply damage sequentially to avoid race conditions when 2 hits land same substep
-                    for i in range(hb.numel()):
-                        bi = int(hb[i])
-                        vi = int(hv[i])
-                        oi = int(ho[i])
-                        if not self.alive[bi, vi]:
-                            continue
-                        self.hp[bi, vi] -= 35.0
-                        rewards[bi, oi] += 1.5
-                        hits[bi, oi] += 1.0
-                        if self.hp[bi, vi] <= 0.0:
-                            self.alive[bi, vi] = False
-                            self.resp[bi, vi] = self.respawn_time
-                            rewards[bi, oi] += 10.0
-                            rewards[bi, vi] -= 5.0
-                            elims[bi, oi] += 1.0
-                    kill_pr = kill_pr | hit_any
+            kdx = self.prx.unsqueeze(-1) - self.kx.unsqueeze(1)
+            kdy = self.pry.unsqueeze(-1) - self.ky.unsqueeze(1)
+            kd = torch.hypot(kdx, kdy)
+            a_ids = torch.arange(self.A, device=self.device).view(1, 1, self.A)
+            not_owner = a_ids != self.pr_owner.unsqueeze(-1)
+            khit = (
+                (kd < (self.proj_r + self.kart_r))
+                & p_alive.unsqueeze(-1)
+                & (~kill_pr.unsqueeze(-1))
+                & self.alive.unsqueeze(1)
+                & not_owner
+            )
+            hit_any = khit.any(-1)  # (B, M)
+            victim_a = khit.float().argmax(-1)  # (B, M)
+            # One-hot (B, M, A) of the single victim hit by each projectile
+            v_mask = (a_ids == victim_a.unsqueeze(-1)) & hit_any.unsqueeze(-1)
+            dmg_per_a = v_mask.float().sum(dim=1) * 35.0  # (B, A)
+            prev_alive = self.alive
+            self.hp = self.hp - dmg_per_a
+            died = prev_alive & (self.hp <= 0.0)
+            self.alive = self.alive & (~died)
+            self.resp = torch.where(died, torch.full_like(self.resp, self.respawn_time), self.resp)
+            rewards = rewards - 5.0 * died.float()
 
-                self.pr_ttl = torch.where(kill_pr, torch.zeros_like(self.pr_ttl), self.pr_ttl)
+            # Credit hits & eliminations to projectile owners via scatter_add_
+            safe_owner = self.pr_owner.clamp_min(0)
+            owner_hits = torch.zeros_like(hits)
+            owner_hits.scatter_add_(1, safe_owner, hit_any.float())
+            hits = hits + owner_hits
+            rewards = rewards + 1.5 * owner_hits
+
+            # Elimination credit: projectile that dealt damage to a newly-died victim
+            v_died = (v_mask & died.unsqueeze(1)).any(-1).float()  # (B, M)
+            owner_elims = torch.zeros_like(elims)
+            owner_elims.scatter_add_(1, safe_owner, v_died)
+            elims = elims + owner_elims
+            rewards = rewards + 10.0 * owner_elims
+
+            kill_pr = kill_pr | hit_any
+            self.pr_ttl = torch.where(kill_pr, torch.zeros_like(self.pr_ttl), self.pr_ttl)
 
         self.step_count += 1
         dones = self.step_count >= self.max_steps
-        if dones.any():
-            self.reset(mask=dones)
+        self.reset(mask=dones)
 
         info = {
-            "hits": hits.sum().item(),
-            "elims": elims.sum().item(),
-            "colls": colls.sum().item(),
-            "pickups": pickups_got.sum().item(),
+            "hits": hits.sum(),
+            "elims": elims.sum(),
+            "colls": colls.sum(),
+            "pickups": pickups_got.sum(),
         }
         return self.observe(), rewards, dones, info
 

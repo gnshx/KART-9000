@@ -47,8 +47,8 @@ def evaluate_vs(model: ActorCritic, opponent_mode: str, device: torch.device, nu
     obs = env.reset()
     r0 = torch.zeros(num_envs, device=device)
     r1 = torch.zeros(num_envs, device=device)
-    hits_t = 0.0
-    elims_t = 0.0
+    hits_t = torch.tensor(0.0, device=device)
+    elims_t = torch.tensor(0.0, device=device)
     for _ in range(max_steps):
         logits, _ = model(obs[:, 0, :])
         a0 = logits.argmax(dim=-1)
@@ -69,8 +69,8 @@ def evaluate_vs(model: ActorCritic, opponent_mode: str, device: torch.device, nu
         "win_rate": round(wins, 4),
         "avg_rew_p0": round(r0.mean().item(), 3),
         "avg_rew_p1": round(r1.mean().item(), 3),
-        "total_hits": int(hits_t),
-        "total_elims": int(elims_t),
+        "total_hits": int(hits_t.item()),
+        "total_elims": int(elims_t.item()),
     }
 
 
@@ -125,7 +125,9 @@ def main() -> None:
     print(f"[GPU-VEC-PPO] device={device} B={B} A={args.num_agents} T={T} updates={total_updates} total_steps={total_updates * T * B:,}")
 
     for upd in range(1, total_updates + 1):
-        ep_hits = ep_elims = ep_colls = 0.0
+        ep_hits = torch.tensor(0.0, device=device)
+        ep_elims = torch.tensor(0.0, device=device)
+        ep_colls = torch.tensor(0.0, device=device)
         for t in range(T):
             obs_buf[t] = obs[:, 0, :]
             with torch.no_grad():
