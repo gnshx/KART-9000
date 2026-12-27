@@ -60,6 +60,11 @@
     <table id="daggerTable"><thead><tr><th>Round</th><th class="num">Dataset</th><th class="num">vs RandomBot (R/C)</th><th class="num">vs Guided+RecV2 (R/C)</th><th class="num">vs Guided+ARv2 (R/C)</th><th class="num">vs Teacher E</th><th class="num">4P FFA (E/D)</th></tr></thead><tbody></tbody></table>
   </div>
 
+  <div class="card section" id="daggerB5Section" style="display:none">
+    <h2>DAgger R2 OMEGA B5 Transfer (100–102% Retention Across All 5 Shifts)</h2>
+    <table id="daggerB5Table"><thead><tr><th>Shift</th><th class="num">Games</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Retention</th><th class="num">Elims</th><th class="num">Colls</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
+  </div>
+
   <div class="card section" id="vecSection" style="display:none">
     <h2>GPU-Vec Lidar PPO (`best_vec_ppo.pt`) Sim-to-Sim in Canonical KartEnvironment</h2>
     <table id="vecTable"><thead><tr><th>Matchup</th><th class="num">Games</th><th class="num">Rew WR</th><th class="num">Combat WR</th><th class="num">Elims</th><th class="num">Hits</th><th class="num">Stuck %</th></tr></thead><tbody></tbody></table>
@@ -179,6 +184,13 @@
             <td class="num">${ga.elims}</td>
             <td class="num">${(r.ffa_4p.wr*100).toFixed(1)}% (${r.ffa_4p.elims}/${r.ffa_4p.deaths})</td></tr>`;
         }).join('');
+      }
+
+      if (data.dagger_r2_b5_and_8p && data.dagger_r2_b5_and_8p.b5_transfer) {
+        document.getElementById('daggerB5Section').style.display = 'block';
+        document.querySelector('#daggerB5Table tbody').innerHTML = data.dagger_r2_b5_and_8p.b5_transfer.map(r =>
+          `<tr><td>${r.shift}</td><td class="num">${r.games}</td><td class="num">${(r.reward_wr.mean*100).toFixed(1)}%</td><td class="num">${(r.combat_wr.mean*100).toFixed(1)}%</td><td class="num"><span class="badge ok">${r.combat_retention.toFixed(2)}</span></td><td class="num">${r.elims}</td><td class="num">${r.avg_colls.toFixed(1)}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+        ).join('');
       }
 
       if (data.vec_ppo_sim2sim && data.vec_ppo_sim2sim.duels) {
