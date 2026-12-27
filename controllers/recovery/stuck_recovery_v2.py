@@ -10,6 +10,7 @@ and circular obstacles using only standard `obs_16` velocity/position signals.
 """
 from __future__ import annotations
 
+from collections import deque
 import math
 
 import numpy as np
@@ -40,8 +41,7 @@ class StuckRecoveryV2Wrapper:
         self._escalation = 0
         self._phase_left = 0
         self._phase = "idle"  # idle | reverse | clear
-        self._prev_x: float | None = None
-        self._prev_y: float | None = None
+        self._pos_hist: deque[tuple[float, float]] = deque(maxlen=6)
         self.triggers = 0
 
     def reset(self) -> None:
@@ -51,15 +51,19 @@ class StuckRecoveryV2Wrapper:
         self._escalation = 0
         self._phase_left = 0
         self._phase = "idle"
-        self._prev_x = None
-        self._prev_y = None
+        self._pos_hist.clear()
 
     def act(self, obs: np.ndarray) -> int:
         self._step_idx += 1
         x, y = float(obs[0]), float(obs[1])
         speed = math.hypot(float(obs[2]), float(obs[3]))
-        moved = 1.0 if self._prev_x is None else math.hypot(x - self._prev_x, y - self._prev_y)
-        self._prev_x, self._prev_y = x, y
+        self._pos_hist.append((x, y))
+        if len(self._pos_hist) >= 6:
+            # Net displacement over 5 steps cancels zero-mean sensor jitter (e.g., 3% tracking noise)
+            ox, oy = self._pos_hist[0]
+            net_moved = math.hypot(x - ox, y - oy)
+        else:
+            net_moved = 1.0
 
         # Avoid misfiring on spawn frame 1 while alive==1 and accelerating cleanly
         if self._step_idx <= 2:
@@ -84,8 +88,8 @@ class StuckRecoveryV2Wrapper:
                 self._phase = "idle"
             return encode_action(clr_steer, throttle=2, fire=0)
 
-        # True pin: low speed AND negligible displacement (avoids misfiring during slow close-range aiming)
-        is_stalled = (speed < self.speed_thresh) and (moved < 0.005)
+        # True pin: low net displacement over window OR low speed (noise-robust!)
+        is_stalled = (net_moved < 0.020) or (speed < self.speed_thresh and net_moved < 0.060)
         # Do not count respawn dead frames (alive == 0)
         if float(obs[8]) < 0.5:
             self._low_speed = 0

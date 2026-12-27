@@ -1,0 +1,164 @@
+{
+  "checkpoint": "models/checkpoints/best_vec_ppo.pt",
+  "train_metrics": {
+    "update": 100,
+    "steps": 13107200,
+    "sps": 32234.0,
+    "mean_step_rew": 0.0005,
+    "p_loss": -0.0062,
+    "v_loss": 0.0169,
+    "ent": 2.748,
+    "vs_guided_wr": 0.7344,
+    "vs_guided_rew": -1.219,
+    "vs_random_wr": 0.4219,
+    "vs_random_rew": 0.336,
+    "elapsed_s": 406.6
+  },
+  "elapsed_s": 28.88,
+  "duels": [
+    {
+      "matchup": "VecPPO_raw vs RandomBot",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.5938,
+        "ci95_low": 0.5062,
+        "ci95_high": 0.6813
+      },
+      "combat_wr": {
+        "mean": 0.6312,
+        "ci95_low": 0.5437,
+        "ci95_high": 0.7125
+      },
+      "elims": "14-0",
+      "hits": "54-24",
+      "deaths_a": 0,
+      "stuck_pct": 19.7
+    },
+    {
+      "matchup": "VecPPO_raw vs Guided+RecV2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.5,
+        "ci95_low": 0.4,
+        "ci95_high": 0.6
+      },
+      "combat_wr": {
+        "mean": 0.2062,
+        "ci95_low": 0.125,
+        "ci95_high": 0.2877
+      },
+      "elims": "1-42",
+      "hits": "32-162",
+      "deaths_a": 42,
+      "stuck_pct": 18.67
+    },
+    {
+      "matchup": "VecPPO_raw vs Guided+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.0625,
+        "ci95_low": 0.0125,
+        "ci95_high": 0.1125
+      },
+      "combat_wr": {
+        "mean": 0.0375,
+        "ci95_low": 0.0063,
+        "ci95_high": 0.075
+      },
+      "elims": "1-71",
+      "hits": "34-291",
+      "deaths_a": 71,
+      "stuck_pct": 18.65
+    },
+    {
+      "matchup": "VecPPO_raw vs Expert+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.1313,
+        "ci95_low": 0.0625,
+        "ci95_high": 0.2125
+      },
+      "combat_wr": {
+        "mean": 0.1062,
+        "ci95_low": 0.0437,
+        "ci95_high": 0.1812
+      },
+      "elims": "5-73",
+      "hits": "49-293",
+      "deaths_a": 73,
+      "stuck_pct": 15.73
+    },
+    {
+      "matchup": "VecPPO+RecV2 vs RandomBot",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.625,
+        "ci95_low": 0.525,
+        "ci95_high": 0.7188
+      },
+      "combat_wr": {
+        "mean": 0.5813,
+        "ci95_low": 0.4875,
+        "ci95_high": 0.6689
+      },
+      "elims": "6-0",
+      "hits": "37-27",
+      "deaths_a": 0,
+      "stuck_pct": 3.82
+    },
+    {
+      "matchup": "VecPPO+RecV2 vs Guided+RecV2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.5,
+        "ci95_low": 0.3625,
+        "ci95_high": 0.6375
+      },
+      "combat_wr": {
+        "mean": 0.1625,
+        "ci95_low": 0.0875,
+        "ci95_high": 0.2313
+      },
+      "elims": "0-43",
+      "hits": "24-175",
+      "deaths_a": 43,
+      "stuck_pct": 3.97
+    },
+    {
+      "matchup": "VecPPO+RecV2 vs Guided+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.075,
+        "ci95_low": 0.0125,
+        "ci95_high": 0.1378
+      },
+      "combat_wr": {
+        "mean": 0.0688,
+        "ci95_low": 0.0187,
+        "ci95_high": 0.125
+      },
+      "elims": "1-82",
+      "hits": "32-311",
+      "deaths_a": 82,
+      "stuck_pct": 4.39
+    },
+    {
+      "matchup": "VecPPO+RecV2 vs Expert+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.0875,
+        "ci95_low": 0.025,
+        "ci95_high": 0.1625
+      },
+      "combat_wr": {
+        "mean": 0.0625,
+        "ci95_low": 0.0125,
+        "ci95_high": 0.125
+      },
+      "elims": "0-72",
+      "hits": "39-296",
+      "deaths_a": 72,
+      "stuck_pct": 4.49
+    }
+  ]
+}

@@ -586,6 +586,25 @@ def main() -> None:
     model = ActorCritic(obs_dim=env.obs_dim, action_dim=ACTION_SPACE_SIZE, hidden=hidden).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4, eps=1e-5)
 
+    # Phase 0: BC warm-start from GuidedTactic+Lidar so PPO starts competent (ent << 2.89)
+    print("[VEC-PPO-4P] Phase 0: BC warm-start from GuidedTactic+Lidar (120 batches)...")
+    bc_ce = nn.CrossEntropyLoss()
+    bc_opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    for bc_step in range(120):
+        t_obs = obs[:, 0, :]
+        t_act = scripted_guided_actions(env, obs, 0)
+        logits, _ = model(t_obs)
+        bc_loss = bc_ce(logits, t_act)
+        bc_opt.zero_grad(set_to_none=True)
+        bc_loss.backward()
+        bc_opt.step()
+        with torch.no_grad():
+            acts_bc = torch.stack([scripted_guided_actions(env, obs, ai) for ai in range(A)], dim=-1)
+            obs, _, _, _ = env.step(acts_bc)
+        if (bc_step + 1) % 40 == 0:
+            acc = (logits.argmax(-1) == t_act).float().mean().item()
+            print(f"  bc={bc_step+1:03d} loss={bc_loss.item():.4f} acc={acc*100:.1f}%")
+
     snap = ActorCritic(obs_dim=env.obs_dim, action_dim=ACTION_SPACE_SIZE, hidden=hidden).to(device)
     snap.load_state_dict(model.state_dict())
     snap.eval()
@@ -661,7 +680,7 @@ def main() -> None:
                 p_loss = -torch.min(surr1, surr2).mean()
                 v_loss = 0.5 * (val - flat_ret[idx]).pow(2).mean()
                 ent = dist.entropy().mean()
-                loss = p_loss + 0.5 * v_loss - 0.012 * ent
+                loss = p_loss + 0.5 * v_loss - 0.003 * ent
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(), 0.5)

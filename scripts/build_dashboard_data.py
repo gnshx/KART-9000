@@ -44,6 +44,10 @@ def main() -> None:
         "omega_b1_b4_baseline": load_json("experiments/omega_b1_b4_baseline.json"),
         "recovery_avoid_v2_eval": load_json("experiments/recovery_avoid_v2_eval.json"),
         "ffa_4p_v2_vs_v1": load_json("experiments/ffa_4p_v2_vs_v1.json"),
+        "omega_b5_transfer_and_8p": load_json("experiments/omega_b5_transfer_and_8p.json"),
+        "legacy_ppo_10m_compat": load_json("experiments/legacy_ppo_10m_compat_eval.json"),
+        "legacy_ppo_65k_compat": load_json("experiments/legacy_ppo_65k_compat_eval.json"),
+        "vec_ppo_sim2sim": load_json("experiments/vec_ppo_sim2sim_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
