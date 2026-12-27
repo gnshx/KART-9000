@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KART-9000 — 3rd-Person Chase-Cam Arena</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 12px; }
+    .top { width: 1000px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    select, button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; cursor: pointer; }
+    canvas { background: #101622; border: 2px solid #30363d; border-radius: 8px; }
+    .hud { width: 1000px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 0.88rem; color: #c9d1d9; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <strong>KART-9000 — 3rd-Person Chase-Cam Arena (Original Sandbox)</strong>
+    <div>
+      <label>Follow: <select id="camSel"></select></label>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+  <canvas id="c" width="1000" height="580"></canvas>
+  <div class="hud"><span id="stats"></span><span id="timer"></span></div>
+  <script>
+    const ROSTER = [
+      { name: 'GuidedTactic+AR', color: '#58a6ff' },
+      { name: 'ExpertBot+AR', color: '#3fb950' },
+      { name: 'Aggressive+AR', color: '#f85149' },
+      { name: 'Collector+AR', color: '#d29922' },
+      { name: 'vLLM:hierarchical', color: '#39c5cf' },
+      { name: 'RandomBot', color: '#8b949e' },
+    ];
+    const camSel = document.getElementById('camSel');
+    ROSTER.forEach((r, i) => camSel.add(new Option(r.name, i)));
+    const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+    const W = 1000, H = 580, ARENA = 600, HORIZON = 215, FOV = 520;
+    let karts, obstacles, pickups, projectiles, timeLeft, lastT;
+
+    function reset() {
+      obstacles = [
+        { x: -160, y: -140, r: 28, h: 48 }, { x: 160, y: -140, r: 28, h: 48 },
+        { x: -160, y: 140, r: 28, h: 48 },  { x: 160, y: 140, r: 28, h: 48 },
+        { x: 0, y: 0, r: 26, h: 42 },
+      ];
+      pickups = [
+        { x: 0, y: -210, active: true, t: 0 }, { x: 0, y: 210, active: true, t: 0 },
+        { x: -210, y: 0, active: true, t: 0 }, { x: 210, y: 0, active: true, t: 0 },
+      ];
+      karts = ROSTER.map((r, i) => {
+        const a = (Math.PI * 2 * i) / ROSTER.length;
+        return { id: i, name: r.name, color: r.color, x: Math.cos(a) * 210, y: Math.sin(a) * 210, vx: 0, vy: 0, a: a + Math.PI, hp: 100, ammo: 3, score: 0, cd: 0, resp: 0, alive: true, stuck: 0, rec: 0 };
+      });
+      projectiles = []; timeLeft = 90; lastT = performance.now();
+    }
+    document.getElementById('resetBtn').onclick = reset;
+
+    function steerTo(k, tx, ty) {
+      let d = ((Math.atan2(ty - k.y, tx - k.x) - k.a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (d < -Math.PI) d += Math.PI * 2;
+      return { left: d < -0.15, right: d > 0.15, diff: Math.abs(d) };
+    }
+    function avoid(k) {
+      for (const o of obstacles) {
+        const dx = o.x - k.x, dy = o.y - k.y, d = Math.hypot(dx, dy) - o.r;
+        if (d < 46) {
+          let diff = ((Math.atan2(dy, dx) - k.a + Math.PI) % (Math.PI * 2)) - Math.PI;
+          if (diff < -Math.PI) diff += Math.PI * 2;
+          if (Math.abs(diff) < 1.15) return { left: diff >= 0, right: diff < 0, up: true, down: false, fire: false };
+        }
+      }
+      return null;
+    }
+    function botInp(k) {
+      if (k.name === 'RandomBot') return { left: Math.random() < 0.2, right: Math.random() < 0.2, up: Math.random() < 0.8, down: false, fire: Math.random() < 0.05 };
+      if (k.rec > 0) { k.rec--; return { left: k.id % 2 === 0, right: k.id % 2 !== 0, up: k.rec < 5, down: k.rec >= 5, fire: false }; }
+      if (Math.hypot(k.vx, k.vy) < 18) k.stuck++; else k.stuck = 0;
+      if (k.stuck > 12) { k.stuck = 0; k.rec = 16; return { left: k.id % 2 === 0, right: k.id % 2 !== 0, up: false, down: true, fire: false }; }
+      const av = avoid(k); if (av) return av;
+      let opp = null, od = 1e9;
+      for (const o of karts) if (o.id !== k.id && o.alive) { const dd = Math.hypot(o.x - k.x, o.y - k.y); if (dd < od) { od = dd; opp = o; } }
+      let pk = null, pd = 1e9;
+      for (const p of pickups) if (p.active) { const dd = Math.hypot(p.x - k.x, p.y - k.y); if (dd < pd) { pd = dd; pk = p; } }
+      const wantPk = pk && (k.name === 'Collector+AR' || k.hp < 45 || k.ammo === 0 || (k.name === 'GuidedTactic+AR' && k.ammo < 5 && pd < 140));
+      const t = wantPk ? pk : (opp || { x: 0, y: 0 });
+      const s = steerTo(k, t.x, t.y);
+      const fire = !wantPk && opp && s.diff < 0.2 && k.ammo > 0 && od < (k.name === 'GuidedTactic+AR' ? 240 : 320);
+      return { left: s.left, right: s.right, up: true, down: false, fire };
+    }
+
+    function project(cam, wx, wy, wz = 0) {
+      const dx = wx - cam.x, dy = wy - cam.y;
+      const cos = Math.cos(-cam.a), sin = Math.sin(-cam.a);
+      const rx = dx * cos - dy * sin; // forward
+      const ry = dx * sin + dy * cos; // right
+      if (rx < 8) return null;
+      const scale = FOV / rx;
+      return { sx: W / 2 + ry * scale, sy: HORIZON + (28 - wz) * scale, scale, depth: rx };
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      if (timeLeft > 0) {
+        timeLeft = Math.max(0, timeLeft - dt);
+        for (const k of karts) {
+          if (!k.alive) { k.resp -= dt; if (k.resp <= 0) { k.alive = true; k.hp = 100; k.ammo = 3; k.x = (Math.random() - 0.5) * 400; k.y = (Math.random() - 0.5) * 400; k.vx = 0; k.vy = 0; } continue; }
+          if (k.cd > 0) k.cd -= dt;
+          const inp = botInp(k);
+          if (inp.left) k.a -= 2.9 * dt; if (inp.right) k.a += 2.9 * dt;
+          if (inp.up) { k.vx += Math.cos(k.a) * 260 * dt; k.vy += Math.sin(k.a) * 260 * dt; }
+          if (inp.down) { k.vx -= Math.cos(k.a) * 140 * dt; k.vy -= Math.sin(k.a) * 140 * dt; }
+          k.vx *= Math.pow(0.9, dt * 60); k.vy *= Math.pow(0.9, dt * 60);
+          k.x = Math.min(Math.max(k.x + k.vx * dt, -ARENA / 2 + 16), ARENA / 2 - 16);
+          k.y = Math.min(Math.max(k.y + k.vy * dt, -ARENA / 2 + 16), ARENA / 2 - 16);
+          for (const o of obstacles) { const dx = k.x - o.x, dy = k.y - o.y, d = Math.hypot(dx, dy); if (d < o.r + 14 && d > 0.01) { k.x = o.x + (dx / d) * (o.r + 14); k.y = o.y + (dy / d) * (o.r + 14); k.vx *= 0.3; k.vy *= 0.3; } }
+          if (inp.fire && k.ammo > 0 && k.cd <= 0) { k.ammo--; k.cd = 0.45; projectiles.push({ owner: k.id, x: k.x + Math.cos(k.a) * 18, y: k.y + Math.sin(k.a) * 18, vx: Math.cos(k.a) * 420, vy: Math.sin(k.a) * 420, ttl: 1.3 }); }
+        }
+        for (const p of pickups) {
+          if (!p.active) { p.t -= dt; if (p.t <= 0) p.active = true; continue; }
+          for (const k of karts) if (k.alive && Math.hypot(k.x - p.x, k.y - p.y) < 26) { p.active = false; p.t = 6; k.ammo = Math.min(6, k.ammo + 2); k.hp = Math.min(100, k.hp + 20); }
+        }
+        projectiles = projectiles.filter(pr => {
+          pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.ttl -= dt;
+          if (pr.ttl <= 0 || Math.abs(pr.x) > ARENA / 2 || Math.abs(pr.y) > ARENA / 2) return false;
+          for (const o of obstacles) if (Math.hypot(pr.x - o.x, pr.y - o.y) < o.r + 4) return false;
+          for (const k of karts) if (k.alive && k.id !== pr.owner && Math.hypot(pr.x - k.x, pr.y - k.y) < 18) {
+            k.hp -= 35; if (k.hp <= 0) { k.alive = false; k.resp = 2; karts[pr.owner].score++; }
+            return false;
+          }
+          return true;
+        });
+      }
+
+      // Sky & ground
+      const ego = karts[Number(camSel.value) || 0];
+      const cam = { x: ego.x - Math.cos(ego.a) * 65, y: ego.y - Math.sin(ego.a) * 65, a: ego.a };
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, HORIZON);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+
+      // Painter's-algorithm sorted 3D draw list
+      const drawList = [];
+      for (const o of obstacles) {
+        const p = project(cam, o.x, o.y, 0); if (!p) continue;
+        drawList.push({ depth: p.depth, draw: () => {
+          const w = o.r * 1.8 * p.scale, h = o.h * p.scale;
+          ctx.fillStyle = '#475569'; ctx.fillRect(p.sx - w / 2, p.sy - h, w, h);
+        }});
+      }
+      for (const pk of pickups) if (pk.active) {
+        const p = project(cam, pk.x, pk.y, 8); if (!p) continue;
+        drawList.push({ depth: p.depth, draw: () => {
+          const s = 18 * p.scale; ctx.fillStyle = '#eab308'; ctx.fillRect(p.sx - s / 2, p.sy - s, s, s);
+        }});
+      }
+      for (const pr of projectiles) {
+        const p = project(cam, pr.x, pr.y, 10); if (!p) continue;
+        drawList.push({ depth: p.depth, draw: () => {
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(2, 5 * p.scale), 0, Math.PI * 2); ctx.fill();
+        }});
+      }
+      for (const k of karts) if (k.alive) {
+        const p = project(cam, k.x, k.y, 0); if (!p) continue;
+        drawList.push({ depth: p.depth, draw: () => {
+          const w = 28 * p.scale, h = 18 * p.scale;
+          ctx.fillStyle = k.color; ctx.fillRect(p.sx - w / 2, p.sy - h, w, h);
+          ctx.fillStyle = '#fff'; ctx.font = `${Math.max(10, 12 * p.scale)}px system-ui`;
+          ctx.fillText(k.name.split('+')[0], p.sx - w / 2, p.sy - h - 4);
+        }});
+      }
+      drawList.sort((a, b) => b.depth - a.depth).forEach(d => d.draw());
+
+      // Top-right 2D radar minimap
+      const mx = W - 135, my = 15, ms = 120;
+      ctx.fillStyle = 'rgba(13,17,23,0.85)'; ctx.fillRect(mx, my, ms, ms);
+      ctx.strokeStyle = '#30363d'; ctx.strokeRect(mx, my, ms, ms);
+      for (const o of obstacles) { ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(mx + ms / 2 + o.x * ms / ARENA, my + ms / 2 + o.y * ms / ARENA, o.r * ms / ARENA, 0, Math.PI * 2); ctx.fill(); }
+      for (const k of karts) if (k.alive) { ctx.fillStyle = k.color; ctx.beginPath(); ctx.arc(mx + ms / 2 + k.x * ms / ARENA, my + ms / 2 + k.y * ms / ARENA, 4, 0, Math.PI * 2); ctx.fill(); }
+
+      document.getElementById('stats').textContent = karts.map(k => `${k.name.split('+')[0]}:${k.score}`).join('  |  ');
+      document.getElementById('timer').textContent = `Time: ${Math.ceil(timeLeft)}s`;
+      requestAnimationFrame(tick);
+    }
+    reset(); requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
