@@ -15,12 +15,12 @@
 
 | Track | Target | Status | Notes |
 |-------|--------|--------|-------|
-| Tailnet CPU | `cse@100.72.40.1:~/KART-9000/alpha_run.log` | **Failed** | `ModuleNotFoundError: No module named 'numpy'` in `agents/selfplay/alpha_engine.py` (line 7) |
+| Tailnet CPU | `<remote-host>:~/KART-9000/alpha_run.log` | **Failed** | `ModuleNotFoundError: No module named 'numpy'` in `agents/selfplay/alpha_engine.py` (line 7) |
 | Kaggle TPU | `nukaladevisaiganesh/kart-9000-alpha-self-play-tpu` | **QUEUED** | `KernelWorkerStatus.QUEUED` (checked via default `kaggle` CLI 2.2.5) |
 | Kaggle GPU | `nahiwin/kart-9000-alpha-self-play-gpu` | **Pushed (unchecked)** | `KAGGLE_API_TOKEN` not set in environment; kernel was previously pushed |
 
 ## Next Steps
 
-1. **Fix Tailnet CPU environment:** Install `numpy` (and required dependencies from `pyproject.toml`) in the Python environment on `cse@100.72.40.1` (or activate the project venv) and relaunch `scripts/run_alpha_selfplay.py`.
+1. **Fix Tailnet CPU environment:** Install `numpy` (and required dependencies from `pyproject.toml`) in the Python environment on `<remote-host>` (or activate the project venv) and relaunch `scripts/run_alpha_selfplay.py`.
 2. **Monitor Kaggle TPU & GPU runs:** Re-check `nukaladevisaiganesh/kart-9000-alpha-self-play-tpu` once it leaves `QUEUED`, and check `nahiwin/kart-9000-alpha-self-play-gpu` when `KAGGLE_API_TOKEN` is available.
 3. **Consolidate Day 1–14 outputs:** Integrate worker test/benchmark results, PPO CLI verification, and `experiments/baseline_tournament.json` Elo table once peer workers finish.
