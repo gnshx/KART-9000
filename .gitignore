@@ -33,3 +33,6 @@ experiments/kaggle_multimap_yolo_v3/**/*.pt
 experiments/kaggle_multimap_yolo_v3/*.log
 experiments/distilled_vh_eval/*.pt
 experiments/distilled_gru_eval/*.pt
+experiments/polished_vh_eval/*.pt
+experiments/mixed_polish_eval/*.pt
+experiments/pixel_bc_v3/*.pt

@@ -1,0 +1,168 @@
+{
+  "elapsed_s": 287.01,
+  "steps": 819200,
+  "train_history": [
+    {
+      "upd": 20,
+      "steps": 163840,
+      "ent": 0.797,
+      "elapsed_s": 24.0
+    },
+    {
+      "upd": 40,
+      "steps": 327680,
+      "ent": 0.904,
+      "elapsed_s": 46.7
+    },
+    {
+      "upd": 60,
+      "steps": 491520,
+      "ent": 1.023,
+      "elapsed_s": 83.5
+    },
+    {
+      "upd": 80,
+      "steps": 655360,
+      "ent": 0.998,
+      "elapsed_s": 121.5
+    },
+    {
+      "upd": 100,
+      "steps": 819200,
+      "ent": 0.743,
+      "elapsed_s": 151.1
+    }
+  ],
+  "duels_b3": [
+    {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.69,
+        "ci95_low": 0.59,
+        "ci95_high": 0.78
+      },
+      "combat_wr": {
+        "mean": 0.7,
+        "ci95_low": 0.5999,
+        "ci95_high": 0.79
+      },
+      "elims": "321-255",
+      "stuck_pct": 7.28,
+      "matchup": "Polished_VH vs Distilled_VH"
+    },
+    {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.47,
+        "ci95_low": 0.39,
+        "ci95_high": 0.55
+      },
+      "combat_wr": {
+        "mean": 0.57,
+        "ci95_low": 0.485,
+        "ci95_high": 0.65
+      },
+      "elims": "288-283",
+      "stuck_pct": 7.62,
+      "matchup": "Polished_VH vs VecPPO_v2_raw"
+    },
+    {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.89,
+        "ci95_low": 0.82,
+        "ci95_high": 0.95
+      },
+      "combat_wr": {
+        "mean": 0.895,
+        "ci95_low": 0.825,
+        "ci95_high": 0.95
+      },
+      "elims": "346-189",
+      "stuck_pct": 6.93,
+      "matchup": "Polished_VH vs FFA_v2_raw"
+    },
+    {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.89,
+        "ci95_low": 0.81,
+        "ci95_high": 0.96
+      },
+      "combat_wr": {
+        "mean": 0.925,
+        "ci95_low": 0.875,
+        "ci95_high": 0.97
+      },
+      "elims": "310-166",
+      "stuck_pct": 6.2,
+      "matchup": "Polished_VH vs 8P_raw"
+    },
+    {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.83,
+        "ci95_low": 0.75,
+        "ci95_high": 0.9
+      },
+      "combat_wr": {
+        "mean": 0.91,
+        "ci95_low": 0.85,
+        "ci95_high": 0.96
+      },
+      "elims": "169-43",
+      "stuck_pct": 9.7,
+      "matchup": "Polished_VH vs Guided+ARv2"
+    }
+  ],
+  "ffa_8p_b4": {
+    "Polished_VH": {
+      "win_rate": 0.0875,
+      "mean_placement": 3.86,
+      "avg_reward": 25.549,
+      "elims": 227,
+      "deaths": 174,
+      "stuck_pct": 15.18
+    },
+    "Distilled_VH": {
+      "win_rate": 0.325,
+      "mean_placement": 2.71,
+      "avg_reward": 36.742,
+      "elims": 298,
+      "deaths": 204,
+      "stuck_pct": 5.7
+    },
+    "8P_raw": {
+      "win_rate": 0.2125,
+      "mean_placement": 2.94,
+      "avg_reward": 34.824,
+      "elims": 283,
+      "deaths": 182,
+      "stuck_pct": 9.09
+    },
+    "FFA_v2_raw": {
+      "win_rate": 0.2125,
+      "mean_placement": 3.02,
+      "avg_reward": 32.783,
+      "elims": 270,
+      "deaths": 201,
+      "stuck_pct": 4.86
+    },
+    "VecPPO_v2_raw": {
+      "win_rate": 0.1625,
+      "mean_placement": 3.27,
+      "avg_reward": 30.504,
+      "elims": 247,
+      "deaths": 168,
+      "stuck_pct": 9.68
+    },
+    "Guided+ARv2_avg": {
+      "win_rate": 0.0,
+      "mean_placement": 6.73,
+      "avg_reward": -2.678,
+      "elims": 161,
+      "deaths": 557,
+      "stuck_pct": 5.0
+    }
+  }
+}
