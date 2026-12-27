@@ -1,0 +1,30 @@
+{
+  "raw": {
+    "reward_wr": 0.96,
+    "elims": "250-19",
+    "total_slow_pct": 3.54,
+    "true_pin_pct": 2.67,
+    "triggers": 0
+  },
+  "lidar_gate(d=0.14,s=0.05,n=8,r=6)": {
+    "reward_wr": 0.98,
+    "elims": "251-19",
+    "total_slow_pct": 2.99,
+    "true_pin_pct": 2.12,
+    "triggers": 37
+  },
+  "lidar_gate(d=0.16,s=0.06,n=6,r=5)": {
+    "reward_wr": 0.97,
+    "elims": "251-22",
+    "total_slow_pct": 3.15,
+    "true_pin_pct": 2.25,
+    "triggers": 60
+  },
+  "lidar_gate(d=0.18,s=0.08,n=5,r=5)": {
+    "reward_wr": 0.96,
+    "elims": "248-21",
+    "total_slow_pct": 2.81,
+    "true_pin_pct": 1.92,
+    "triggers": 72
+  }
+}

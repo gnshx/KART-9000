@@ -13,8 +13,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from environments.game_adapter.browser_adapter import ACTION_TO_KEYS
-from scripts.run_screen_agent import decide_action_from_world_state
 from perception.state_estimation.world_state import WorldState
+from perception.tracking.mot_tracker import TemporalMOTTracker
+from scripts.run_screen_agent import decide_action_from_world_state
 
 
 def main() -> None:
@@ -65,7 +66,8 @@ def main() -> None:
             held.add(k)
 
     model = YOLO(args.weights)
-    print(f"[KART-9000] Live bot started | weights={args.weights} | dry_run={not args.live} | Esc to stop")
+    tracker = TemporalMOTTracker()
+    print(f"[KART-9000] Live bot started | weights={args.weights} | mot_ego=True | dry_run={not args.live} | Esc to stop")
     prev_thumb = None
     still_count = 0
     recover_left = 0
@@ -94,7 +96,7 @@ def main() -> None:
 
                 res = model.predict(frame, conf=args.conf, device=args.device, verbose=False)[0]
 
-                opponents, pickups = [], []
+                dets = []
                 if res.boxes is not None and len(res.boxes) > 0:
                     for cls_id, conf, xyxy in zip(
                         res.boxes.cls.tolist(),
@@ -102,29 +104,44 @@ def main() -> None:
                         res.boxes.xyxy.tolist(),
                     ):
                         x1, y1, x2, y2 = xyxy
-                        item = {
+                        dets.append({
+                            "cls": "kart" if int(cls_id) == 1 else "pickup",
                             "cx": (x1 + x2) * 0.5,
                             "cy": (y1 + y2) * 0.5,
-                            "area": (x2 - x1) * (y2 - y1),
+                            "w": max(1.0, x2 - x1),
+                            "h": max(1.0, y2 - y1),
                             "confidence": float(conf),
-                        }
-                        if int(cls_id) == 1:
-                            opponents.append(item)
-                        else:
-                            pickups.append(item)
+                        })
 
+                tws = tracker.update(dets, timestamp=time.time(), frame_w=float(frame.shape[1]), frame_h=float(frame.shape[0]))
+                opponents = tws["enemies"]
+                pickups = tws["pickups"]
                 if recover_left > 0:
                     action = (recover_dir * 3 + 0) * 2 + 0  # reverse + alternating turn
                     recover_left -= 1
                 else:
-                    ws = WorldState(timestamp=time.time(), opponents=opponents, pickups=pickups, confidence=1.0)
-                    action, conf = decide_action_from_world_state(ws, frame_width=float(frame.shape[1]))
+                    # MOT already removed ego kart while preserving centered enemies ahead
+                    ws = WorldState(timestamp=tws["timestamp"], opponents=opponents, pickups=pickups, confidence=1.0)
+                    # Pass frame_width=0 sentinel? Call direct bearing selector so centered enemy stays valid!
+                    if opponents:
+                        best = max(opponents, key=lambda t: t.get("area", 0.0))
+                        br = float(best["bearing"])
+                        st = 0 if br < -0.10 else (2 if br > 0.10 else 1)
+                        fr = 1 if (abs(br) < 0.18 and float(best["confidence"]) >= 0.45) else 0
+                        action = (st * 3 + 2) * 2 + fr
+                    elif pickups:
+                        best = max(pickups, key=lambda t: t.get("area", 0.0))
+                        br = float(best["bearing"])
+                        st = 0 if br < -0.10 else (2 if br > 0.10 else 1)
+                        action = (st * 3 + 2) * 2 + 0
+                    else:
+                        action = (1 * 3 + 2) * 2 + 0
                 keys = ACTION_TO_KEYS[action]
                 apply_keys(keys)
                 if step % 15 == 0:
                     ms = (time.perf_counter() - t0) * 1000.0
                     tag = " RECOVER" if recover_left > 0 else ""
-                    print(f"step={step:04d} karts={len(opponents)} boxes={len(pickups)} keys={sorted(keys)}{tag} {ms:.1f}ms")
+                    print(f"step={step:04d} enemies={len(opponents)} boxes={len(pickups)} ego={tws['masks']['has_ego']} keys={sorted(keys)}{tag} {ms:.1f}ms")
     finally:
         apply_keys(frozenset())
         print("[KART-9000] Stopped cleanly, all keys released.")

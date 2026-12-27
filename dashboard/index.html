@@ -184,6 +184,27 @@
     </div>
   </div>
 
+  <div class="card section" id="champ1080Section" style="display:none">
+    <h2>OMEGA 1,080-Game Locked-Test Championship &amp; Order-Invariant Elo (36 Pairs × 30 Duels)</h2>
+    <table id="champ1080Table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Agent</th>
+          <th class="num">Elo</th>
+          <th class="num">WR</th>
+          <th class="num">E/min</th>
+          <th class="num">D/min</th>
+          <th class="num">Pickups/g</th>
+          <th class="num">Colls/g</th>
+          <th class="num">Slow %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="wmBox" style="margin-top:12px"></div>
+  </div>
+
   <div class="card section" id="ensembleSection" style="display:none">
     <h2>Grand Generalist: Zero-GPU Ensemble (`Ensemble_VH`: 0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw, 0.34ms p95 CPU)</h2>
     <table id="ensDuelTable">
@@ -532,6 +553,19 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      const ch = data.omega_championship_1080g || null;
+      if (ch && ch.leaderboard) {
+        document.getElementById('champ1080Section').style.display = 'block';
+        document.querySelector('#champ1080Table tbody').innerHTML = ch.leaderboard.map((r, i) =>
+          `<tr><td>#${i + 1}</td><td>${r.agent}</td><td class="num">${r.elo.toFixed(1)}</td><td class="num">${(r.win_rate * 100).toFixed(1)}%</td><td class="num">${r.elims_per_min.toFixed(2)}</td><td class="num">${r.deaths_per_min.toFixed(2)}</td><td class="num">${r.pickups_per_game.toFixed(2)}</td><td class="num">${r.colls_per_game.toFixed(1)}</td><td class="num">${r.slow_pct.toFixed(2)}%</td></tr>`
+        ).join('');
+        const wm = data.m06_ddqn_and_world_models && data.m06_ddqn_and_world_models.world_models_v1_v3;
+        if (wm && wm.horizons) {
+          const rows = Object.entries(wm.horizons).map(([h, v]) => `${h}: V1=${v.v1_persistence_mse.toFixed(5)} · V2_MLP=${v.v2_mlp_mse.toFixed(5)} · V3_GRU=${v.v3_gru_mse.toFixed(5)}`).join(' | ');
+          document.getElementById('wmBox').innerHTML = `<div class="kpi-note"><strong>World Model MSE (60 unseen val eps):</strong> ${rows} &nbsp;·&nbsp; <strong>Non-transitive 3-cycles:</strong> ${(ch.nontransitive_cycles || []).length ? ch.nontransitive_cycles.join(', ') : 'None'}</div>`;
+        }
       }
 
       if (ev2 && ev2.duels_b3) {

@@ -36,3 +36,5 @@ experiments/distilled_gru_eval/*.pt
 experiments/polished_vh_eval/*.pt
 experiments/mixed_polish_eval/*.pt
 experiments/pixel_bc_v3/*.pt
+experiments/super4_vh_eval/*.pt
+experiments/m06_ddqn_eval/*.pt

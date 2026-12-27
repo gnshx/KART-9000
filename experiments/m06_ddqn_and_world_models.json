@@ -1,0 +1,69 @@
+{
+  "elapsed_s": 59.87,
+  "m06_dueling_ddqn": {
+    "steps": 500032,
+    "updates": 1938,
+    "elapsed_s": 56.78,
+    "last_huber_loss": 0.00023,
+    "duels": [
+      {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.52,
+          "ci95_low": 0.43,
+          "ci95_high": 0.61
+        },
+        "combat_wr": {
+          "mean": 0.635,
+          "ci95_low": 0.565,
+          "ci95_high": 0.705
+        },
+        "elims": "0-0",
+        "stuck_pct": 17.8,
+        "matchup": "M06_DuelingDDQN_500k vs RandomBot"
+      },
+      {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.06,
+          "ci95_low": 0.01,
+          "ci95_high": 0.12
+        },
+        "combat_wr": {
+          "mean": 0.06,
+          "ci95_low": 0.02,
+          "ci95_high": 0.11
+        },
+        "elims": "0-87",
+        "stuck_pct": 12.34,
+        "matchup": "M06_DuelingDDQN_500k vs Guided+ARv2"
+      }
+    ]
+  },
+  "world_models_v1_v3": {
+    "train_episodes": 240,
+    "val_episodes": 60,
+    "horizons": {
+      "H=1": {
+        "v1_persistence_mse": 0.001049,
+        "v2_mlp_mse": 0.000542,
+        "v3_gru_mse": 0.000614
+      },
+      "H=3": {
+        "v1_persistence_mse": 0.003,
+        "v2_mlp_mse": 0.001717,
+        "v3_gru_mse": 0.001804
+      },
+      "H=5": {
+        "v1_persistence_mse": 0.004733,
+        "v2_mlp_mse": 0.002932,
+        "v3_gru_mse": 0.003024
+      },
+      "H=10": {
+        "v1_persistence_mse": 0.008017,
+        "v2_mlp_mse": 0.005377,
+        "v3_gru_mse": 0.005037
+      }
+    }
+  }
+}

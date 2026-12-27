@@ -140085,5 +140085,423 @@
         ]
       }
     ]
+  },
+  "v01_v06_and_stuck_diag": {
+    "elapsed_s": 27.02,
+    "v01_v06_throughput": [
+      {
+        "id": "V01",
+        "num_envs": 1,
+        "rollout_steps": 2048,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 404.3,
+        "vec_ms_total": 5065.57,
+        "python_loop_sps": 41121.5,
+        "py_ms_total": 49.8,
+        "speedup_x": 0.01
+      },
+      {
+        "id": "V02",
+        "num_envs": 4,
+        "rollout_steps": 512,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 1573.3,
+        "vec_ms_total": 1301.71,
+        "python_loop_sps": 49468.0,
+        "py_ms_total": 41.4,
+        "speedup_x": 0.03
+      },
+      {
+        "id": "V03",
+        "num_envs": 8,
+        "rollout_steps": 256,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 3083.8,
+        "vec_ms_total": 664.13,
+        "python_loop_sps": 50345.8,
+        "py_ms_total": 40.68,
+        "speedup_x": 0.06
+      },
+      {
+        "id": "V04",
+        "num_envs": 16,
+        "rollout_steps": 128,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 5863.0,
+        "vec_ms_total": 349.31,
+        "python_loop_sps": 48206.1,
+        "py_ms_total": 42.48,
+        "speedup_x": 0.12
+      },
+      {
+        "id": "V05",
+        "num_envs": 32,
+        "rollout_steps": 64,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 11082.3,
+        "vec_ms_total": 184.8,
+        "python_loop_sps": 44388.5,
+        "py_ms_total": 46.14,
+        "speedup_x": 0.25
+      },
+      {
+        "id": "V06",
+        "num_envs": 64,
+        "rollout_steps": 32,
+        "transitions": 2048,
+        "vec_torch_cpu_sps": 19661.7,
+        "vec_ms_total": 104.16,
+        "python_loop_sps": 37290.8,
+        "py_ms_total": 54.92,
+        "speedup_x": 0.53
+      }
+    ],
+    "stuck_breakdown": {
+      "Distilled_VH_raw": {
+        "games": 100,
+        "reward_wr": 0.96,
+        "elims": "250-19",
+        "total_slow_pct": 3.54,
+        "spawn_accel_pct": 0.04,
+        "true_pin_collision_pct": 2.67,
+        "intentional_brake_pct": 0.64,
+        "other_pct": 0.18
+      },
+      "Distilled_VH+RecV2(0.07)": {
+        "games": 100,
+        "reward_wr": 0.9,
+        "elims": "173-14",
+        "total_slow_pct": 5.22,
+        "spawn_accel_pct": 0.03,
+        "true_pin_collision_pct": 4.15,
+        "intentional_brake_pct": 0.52,
+        "other_pct": 0.52
+      },
+      "Distilled_VH+RecV2(0.12)": {
+        "games": 100,
+        "reward_wr": 0.88,
+        "elims": "177-19",
+        "total_slow_pct": 5.65,
+        "spawn_accel_pct": 0.03,
+        "true_pin_collision_pct": 4.62,
+        "intentional_brake_pct": 0.52,
+        "other_pct": 0.48
+      }
+    }
+  },
+  "m06_ddqn_and_world_models": {
+    "elapsed_s": 59.87,
+    "m06_dueling_ddqn": {
+      "steps": 500032,
+      "updates": 1938,
+      "elapsed_s": 56.78,
+      "last_huber_loss": 0.00023,
+      "duels": [
+        {
+          "games": 100,
+          "reward_wr": {
+            "mean": 0.52,
+            "ci95_low": 0.43,
+            "ci95_high": 0.61
+          },
+          "combat_wr": {
+            "mean": 0.635,
+            "ci95_low": 0.565,
+            "ci95_high": 0.705
+          },
+          "elims": "0-0",
+          "stuck_pct": 17.8,
+          "matchup": "M06_DuelingDDQN_500k vs RandomBot"
+        },
+        {
+          "games": 100,
+          "reward_wr": {
+            "mean": 0.06,
+            "ci95_low": 0.01,
+            "ci95_high": 0.12
+          },
+          "combat_wr": {
+            "mean": 0.06,
+            "ci95_low": 0.02,
+            "ci95_high": 0.11
+          },
+          "elims": "0-87",
+          "stuck_pct": 12.34,
+          "matchup": "M06_DuelingDDQN_500k vs Guided+ARv2"
+        }
+      ]
+    },
+    "world_models_v1_v3": {
+      "train_episodes": 240,
+      "val_episodes": 60,
+      "horizons": {
+        "H=1": {
+          "v1_persistence_mse": 0.001049,
+          "v2_mlp_mse": 0.000542,
+          "v3_gru_mse": 0.000614
+        },
+        "H=3": {
+          "v1_persistence_mse": 0.003,
+          "v2_mlp_mse": 0.001717,
+          "v3_gru_mse": 0.001804
+        },
+        "H=5": {
+          "v1_persistence_mse": 0.004733,
+          "v2_mlp_mse": 0.002932,
+          "v3_gru_mse": 0.003024
+        },
+        "H=10": {
+          "v1_persistence_mse": 0.008017,
+          "v2_mlp_mse": 0.005377,
+          "v3_gru_mse": 0.005037
+        }
+      }
+    }
+  },
+  "omega_championship_1080g": {
+    "total_games": 1080,
+    "elapsed_s": 85.69,
+    "leaderboard": [
+      {
+        "agent": "VecPPO_v2",
+        "elo": 1857.0,
+        "win_rate": 0.8417,
+        "games": 240,
+        "elims_per_min": 4.97,
+        "deaths_per_min": 2.44,
+        "hits_per_game": 8.94,
+        "pickups_per_game": 3.28,
+        "colls_per_game": 73.5,
+        "slow_pct": 7.06
+      },
+      {
+        "agent": "Duel_Polish",
+        "elo": 1816.3,
+        "win_rate": 0.8083,
+        "games": 240,
+        "elims_per_min": 4.77,
+        "deaths_per_min": 2.49,
+        "hits_per_game": 8.67,
+        "pickups_per_game": 2.95,
+        "colls_per_game": 117.6,
+        "slow_pct": 11.25
+      },
+      {
+        "agent": "Distilled_VH",
+        "elo": 1792.1,
+        "win_rate": 0.7708,
+        "games": 240,
+        "elims_per_min": 5.09,
+        "deaths_per_min": 2.58,
+        "hits_per_game": 9.2,
+        "pickups_per_game": 3.48,
+        "colls_per_game": 61.4,
+        "slow_pct": 4.88
+      },
+      {
+        "agent": "8P_raw",
+        "elo": 1633.1,
+        "win_rate": 0.65,
+        "games": 240,
+        "elims_per_min": 3.88,
+        "deaths_per_min": 2.79,
+        "hits_per_game": 7.09,
+        "pickups_per_game": 4.65,
+        "colls_per_game": 79.8,
+        "slow_pct": 5.81
+      },
+      {
+        "agent": "FFA_v2",
+        "elo": 1582.4,
+        "win_rate": 0.5583,
+        "games": 240,
+        "elims_per_min": 3.99,
+        "deaths_per_min": 3.04,
+        "hits_per_game": 7.45,
+        "pickups_per_game": 3.15,
+        "colls_per_game": 102.7,
+        "slow_pct": 7.19
+      },
+      {
+        "agent": "Expert+ARv2",
+        "elo": 1301.6,
+        "win_rate": 0.2875,
+        "games": 240,
+        "elims_per_min": 0.78,
+        "deaths_per_min": 2.88,
+        "hits_per_game": 2.58,
+        "pickups_per_game": 2.57,
+        "colls_per_game": 107.0,
+        "slow_pct": 7.4
+      },
+      {
+        "agent": "DAggerR2",
+        "elo": 1296.3,
+        "win_rate": 0.2896,
+        "games": 240,
+        "elims_per_min": 0.68,
+        "deaths_per_min": 2.6,
+        "hits_per_game": 2.17,
+        "pickups_per_game": 3.15,
+        "colls_per_game": 68.9,
+        "slow_pct": 5.83
+      },
+      {
+        "agent": "Guided+ARv2",
+        "elo": 1238.6,
+        "win_rate": 0.2479,
+        "games": 240,
+        "elims_per_min": 0.67,
+        "deaths_per_min": 2.67,
+        "hits_per_game": 2.24,
+        "pickups_per_game": 3.21,
+        "colls_per_game": 93.0,
+        "slow_pct": 7.34
+      },
+      {
+        "agent": "RandomBot",
+        "elo": 982.6,
+        "win_rate": 0.0458,
+        "games": 240,
+        "elims_per_min": 0.01,
+        "deaths_per_min": 3.34,
+        "hits_per_game": 0.34,
+        "pickups_per_game": 0.26,
+        "colls_per_game": 49.0,
+        "slow_pct": 32.85
+      }
+    ],
+    "h2h_matrix": {
+      "Distilled_VH": {
+        "Distilled_VH": 0.5,
+        "Duel_Polish": 0.367,
+        "VecPPO_v2": 0.367,
+        "FFA_v2": 0.767,
+        "8P_raw": 0.767,
+        "DAggerR2": 1.0,
+        "Guided+ARv2": 0.967,
+        "Expert+ARv2": 0.933,
+        "RandomBot": 1.0
+      },
+      "Duel_Polish": {
+        "Distilled_VH": 0.633,
+        "Duel_Polish": 0.5,
+        "VecPPO_v2": 0.5,
+        "FFA_v2": 0.867,
+        "8P_raw": 0.833,
+        "DAggerR2": 0.767,
+        "Guided+ARv2": 0.967,
+        "Expert+ARv2": 0.933,
+        "RandomBot": 0.967
+      },
+      "VecPPO_v2": {
+        "Distilled_VH": 0.633,
+        "Duel_Polish": 0.5,
+        "VecPPO_v2": 0.5,
+        "FFA_v2": 0.9,
+        "8P_raw": 0.833,
+        "DAggerR2": 0.967,
+        "Guided+ARv2": 1.0,
+        "Expert+ARv2": 0.9,
+        "RandomBot": 1.0
+      },
+      "FFA_v2": {
+        "Distilled_VH": 0.233,
+        "Duel_Polish": 0.133,
+        "VecPPO_v2": 0.1,
+        "FFA_v2": 0.5,
+        "8P_raw": 0.2,
+        "DAggerR2": 0.967,
+        "Guided+ARv2": 0.933,
+        "Expert+ARv2": 0.9,
+        "RandomBot": 1.0
+      },
+      "8P_raw": {
+        "Distilled_VH": 0.233,
+        "Duel_Polish": 0.167,
+        "VecPPO_v2": 0.167,
+        "FFA_v2": 0.8,
+        "8P_raw": 0.5,
+        "DAggerR2": 0.9,
+        "Guided+ARv2": 0.933,
+        "Expert+ARv2": 1.0,
+        "RandomBot": 1.0
+      },
+      "DAggerR2": {
+        "Distilled_VH": 0.0,
+        "Duel_Polish": 0.233,
+        "VecPPO_v2": 0.033,
+        "FFA_v2": 0.033,
+        "8P_raw": 0.1,
+        "DAggerR2": 0.5,
+        "Guided+ARv2": 0.533,
+        "Expert+ARv2": 0.517,
+        "RandomBot": 0.867
+      },
+      "Guided+ARv2": {
+        "Distilled_VH": 0.033,
+        "Duel_Polish": 0.033,
+        "VecPPO_v2": 0.0,
+        "FFA_v2": 0.067,
+        "8P_raw": 0.067,
+        "DAggerR2": 0.467,
+        "Guided+ARv2": 0.5,
+        "Expert+ARv2": 0.417,
+        "RandomBot": 0.9
+      },
+      "Expert+ARv2": {
+        "Distilled_VH": 0.067,
+        "Duel_Polish": 0.067,
+        "VecPPO_v2": 0.1,
+        "FFA_v2": 0.1,
+        "8P_raw": 0.0,
+        "DAggerR2": 0.483,
+        "Guided+ARv2": 0.583,
+        "Expert+ARv2": 0.5,
+        "RandomBot": 0.9
+      },
+      "RandomBot": {
+        "Distilled_VH": 0.0,
+        "Duel_Polish": 0.033,
+        "VecPPO_v2": 0.0,
+        "FFA_v2": 0.0,
+        "8P_raw": 0.0,
+        "DAggerR2": 0.133,
+        "Guided+ARv2": 0.1,
+        "Expert+ARv2": 0.1,
+        "RandomBot": 0.5
+      }
+    },
+    "nontransitive_cycles": []
+  },
+  "lidar_gated_recovery_eval": {
+    "raw": {
+      "reward_wr": 0.96,
+      "elims": "250-19",
+      "total_slow_pct": 3.54,
+      "true_pin_pct": 2.67,
+      "triggers": 0
+    },
+    "lidar_gate(d=0.14,s=0.05,n=8,r=6)": {
+      "reward_wr": 0.98,
+      "elims": "251-19",
+      "total_slow_pct": 2.99,
+      "true_pin_pct": 2.12,
+      "triggers": 37
+    },
+    "lidar_gate(d=0.16,s=0.06,n=6,r=5)": {
+      "reward_wr": 0.97,
+      "elims": "251-22",
+      "total_slow_pct": 3.15,
+      "true_pin_pct": 2.25,
+      "triggers": 60
+    },
+    "lidar_gate(d=0.18,s=0.08,n=5,r=5)": {
+      "reward_wr": 0.96,
+      "elims": "248-21",
+      "total_slow_pct": 2.81,
+      "true_pin_pct": 1.92,
+      "triggers": 72
+    }
   }
 }

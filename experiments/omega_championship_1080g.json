@@ -1,0 +1,216 @@
+{
+  "total_games": 1080,
+  "elapsed_s": 85.69,
+  "leaderboard": [
+    {
+      "agent": "VecPPO_v2",
+      "elo": 1857.0,
+      "win_rate": 0.8417,
+      "games": 240,
+      "elims_per_min": 4.97,
+      "deaths_per_min": 2.44,
+      "hits_per_game": 8.94,
+      "pickups_per_game": 3.28,
+      "colls_per_game": 73.5,
+      "slow_pct": 7.06
+    },
+    {
+      "agent": "Duel_Polish",
+      "elo": 1816.3,
+      "win_rate": 0.8083,
+      "games": 240,
+      "elims_per_min": 4.77,
+      "deaths_per_min": 2.49,
+      "hits_per_game": 8.67,
+      "pickups_per_game": 2.95,
+      "colls_per_game": 117.6,
+      "slow_pct": 11.25
+    },
+    {
+      "agent": "Distilled_VH",
+      "elo": 1792.1,
+      "win_rate": 0.7708,
+      "games": 240,
+      "elims_per_min": 5.09,
+      "deaths_per_min": 2.58,
+      "hits_per_game": 9.2,
+      "pickups_per_game": 3.48,
+      "colls_per_game": 61.4,
+      "slow_pct": 4.88
+    },
+    {
+      "agent": "8P_raw",
+      "elo": 1633.1,
+      "win_rate": 0.65,
+      "games": 240,
+      "elims_per_min": 3.88,
+      "deaths_per_min": 2.79,
+      "hits_per_game": 7.09,
+      "pickups_per_game": 4.65,
+      "colls_per_game": 79.8,
+      "slow_pct": 5.81
+    },
+    {
+      "agent": "FFA_v2",
+      "elo": 1582.4,
+      "win_rate": 0.5583,
+      "games": 240,
+      "elims_per_min": 3.99,
+      "deaths_per_min": 3.04,
+      "hits_per_game": 7.45,
+      "pickups_per_game": 3.15,
+      "colls_per_game": 102.7,
+      "slow_pct": 7.19
+    },
+    {
+      "agent": "Expert+ARv2",
+      "elo": 1301.6,
+      "win_rate": 0.2875,
+      "games": 240,
+      "elims_per_min": 0.78,
+      "deaths_per_min": 2.88,
+      "hits_per_game": 2.58,
+      "pickups_per_game": 2.57,
+      "colls_per_game": 107.0,
+      "slow_pct": 7.4
+    },
+    {
+      "agent": "DAggerR2",
+      "elo": 1296.3,
+      "win_rate": 0.2896,
+      "games": 240,
+      "elims_per_min": 0.68,
+      "deaths_per_min": 2.6,
+      "hits_per_game": 2.17,
+      "pickups_per_game": 3.15,
+      "colls_per_game": 68.9,
+      "slow_pct": 5.83
+    },
+    {
+      "agent": "Guided+ARv2",
+      "elo": 1238.6,
+      "win_rate": 0.2479,
+      "games": 240,
+      "elims_per_min": 0.67,
+      "deaths_per_min": 2.67,
+      "hits_per_game": 2.24,
+      "pickups_per_game": 3.21,
+      "colls_per_game": 93.0,
+      "slow_pct": 7.34
+    },
+    {
+      "agent": "RandomBot",
+      "elo": 982.6,
+      "win_rate": 0.0458,
+      "games": 240,
+      "elims_per_min": 0.01,
+      "deaths_per_min": 3.34,
+      "hits_per_game": 0.34,
+      "pickups_per_game": 0.26,
+      "colls_per_game": 49.0,
+      "slow_pct": 32.85
+    }
+  ],
+  "h2h_matrix": {
+    "Distilled_VH": {
+      "Distilled_VH": 0.5,
+      "Duel_Polish": 0.367,
+      "VecPPO_v2": 0.367,
+      "FFA_v2": 0.767,
+      "8P_raw": 0.767,
+      "DAggerR2": 1.0,
+      "Guided+ARv2": 0.967,
+      "Expert+ARv2": 0.933,
+      "RandomBot": 1.0
+    },
+    "Duel_Polish": {
+      "Distilled_VH": 0.633,
+      "Duel_Polish": 0.5,
+      "VecPPO_v2": 0.5,
+      "FFA_v2": 0.867,
+      "8P_raw": 0.833,
+      "DAggerR2": 0.767,
+      "Guided+ARv2": 0.967,
+      "Expert+ARv2": 0.933,
+      "RandomBot": 0.967
+    },
+    "VecPPO_v2": {
+      "Distilled_VH": 0.633,
+      "Duel_Polish": 0.5,
+      "VecPPO_v2": 0.5,
+      "FFA_v2": 0.9,
+      "8P_raw": 0.833,
+      "DAggerR2": 0.967,
+      "Guided+ARv2": 1.0,
+      "Expert+ARv2": 0.9,
+      "RandomBot": 1.0
+    },
+    "FFA_v2": {
+      "Distilled_VH": 0.233,
+      "Duel_Polish": 0.133,
+      "VecPPO_v2": 0.1,
+      "FFA_v2": 0.5,
+      "8P_raw": 0.2,
+      "DAggerR2": 0.967,
+      "Guided+ARv2": 0.933,
+      "Expert+ARv2": 0.9,
+      "RandomBot": 1.0
+    },
+    "8P_raw": {
+      "Distilled_VH": 0.233,
+      "Duel_Polish": 0.167,
+      "VecPPO_v2": 0.167,
+      "FFA_v2": 0.8,
+      "8P_raw": 0.5,
+      "DAggerR2": 0.9,
+      "Guided+ARv2": 0.933,
+      "Expert+ARv2": 1.0,
+      "RandomBot": 1.0
+    },
+    "DAggerR2": {
+      "Distilled_VH": 0.0,
+      "Duel_Polish": 0.233,
+      "VecPPO_v2": 0.033,
+      "FFA_v2": 0.033,
+      "8P_raw": 0.1,
+      "DAggerR2": 0.5,
+      "Guided+ARv2": 0.533,
+      "Expert+ARv2": 0.517,
+      "RandomBot": 0.867
+    },
+    "Guided+ARv2": {
+      "Distilled_VH": 0.033,
+      "Duel_Polish": 0.033,
+      "VecPPO_v2": 0.0,
+      "FFA_v2": 0.067,
+      "8P_raw": 0.067,
+      "DAggerR2": 0.467,
+      "Guided+ARv2": 0.5,
+      "Expert+ARv2": 0.417,
+      "RandomBot": 0.9
+    },
+    "Expert+ARv2": {
+      "Distilled_VH": 0.067,
+      "Duel_Polish": 0.067,
+      "VecPPO_v2": 0.1,
+      "FFA_v2": 0.1,
+      "8P_raw": 0.0,
+      "DAggerR2": 0.483,
+      "Guided+ARv2": 0.583,
+      "Expert+ARv2": 0.5,
+      "RandomBot": 0.9
+    },
+    "RandomBot": {
+      "Distilled_VH": 0.0,
+      "Duel_Polish": 0.033,
+      "VecPPO_v2": 0.0,
+      "FFA_v2": 0.0,
+      "8P_raw": 0.0,
+      "DAggerR2": 0.133,
+      "Guided+ARv2": 0.1,
+      "Expert+ARv2": 0.1,
+      "RandomBot": 0.5
+    }
+  },
+  "nontransitive_cycles": []
+}

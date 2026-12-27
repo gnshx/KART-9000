@@ -1,0 +1,103 @@
+{
+  "elapsed_s": 27.02,
+  "v01_v06_throughput": [
+    {
+      "id": "V01",
+      "num_envs": 1,
+      "rollout_steps": 2048,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 404.3,
+      "vec_ms_total": 5065.57,
+      "python_loop_sps": 41121.5,
+      "py_ms_total": 49.8,
+      "speedup_x": 0.01
+    },
+    {
+      "id": "V02",
+      "num_envs": 4,
+      "rollout_steps": 512,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 1573.3,
+      "vec_ms_total": 1301.71,
+      "python_loop_sps": 49468.0,
+      "py_ms_total": 41.4,
+      "speedup_x": 0.03
+    },
+    {
+      "id": "V03",
+      "num_envs": 8,
+      "rollout_steps": 256,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 3083.8,
+      "vec_ms_total": 664.13,
+      "python_loop_sps": 50345.8,
+      "py_ms_total": 40.68,
+      "speedup_x": 0.06
+    },
+    {
+      "id": "V04",
+      "num_envs": 16,
+      "rollout_steps": 128,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 5863.0,
+      "vec_ms_total": 349.31,
+      "python_loop_sps": 48206.1,
+      "py_ms_total": 42.48,
+      "speedup_x": 0.12
+    },
+    {
+      "id": "V05",
+      "num_envs": 32,
+      "rollout_steps": 64,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 11082.3,
+      "vec_ms_total": 184.8,
+      "python_loop_sps": 44388.5,
+      "py_ms_total": 46.14,
+      "speedup_x": 0.25
+    },
+    {
+      "id": "V06",
+      "num_envs": 64,
+      "rollout_steps": 32,
+      "transitions": 2048,
+      "vec_torch_cpu_sps": 19661.7,
+      "vec_ms_total": 104.16,
+      "python_loop_sps": 37290.8,
+      "py_ms_total": 54.92,
+      "speedup_x": 0.53
+    }
+  ],
+  "stuck_breakdown": {
+    "Distilled_VH_raw": {
+      "games": 100,
+      "reward_wr": 0.96,
+      "elims": "250-19",
+      "total_slow_pct": 3.54,
+      "spawn_accel_pct": 0.04,
+      "true_pin_collision_pct": 2.67,
+      "intentional_brake_pct": 0.64,
+      "other_pct": 0.18
+    },
+    "Distilled_VH+RecV2(0.07)": {
+      "games": 100,
+      "reward_wr": 0.9,
+      "elims": "173-14",
+      "total_slow_pct": 5.22,
+      "spawn_accel_pct": 0.03,
+      "true_pin_collision_pct": 4.15,
+      "intentional_brake_pct": 0.52,
+      "other_pct": 0.52
+    },
+    "Distilled_VH+RecV2(0.12)": {
+      "games": 100,
+      "reward_wr": 0.88,
+      "elims": "177-19",
+      "total_slow_pct": 5.65,
+      "spawn_accel_pct": 0.03,
+      "true_pin_collision_pct": 4.62,
+      "intentional_brake_pct": 0.52,
+      "other_pct": 0.48
+    }
+  }
+}

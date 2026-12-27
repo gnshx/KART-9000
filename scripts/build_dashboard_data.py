@@ -79,6 +79,10 @@ def main() -> None:
         "mixed_polish_eval": load_json("experiments/mixed_polish_eval.json"),
         "super4_vh_eval": load_json("experiments/super4_vh_eval.json"),
         "pixel_bc_v3": load_json("experiments/pixel_bc_v3/pixel_bc_v3_metrics.json"),
+        "v01_v06_and_stuck_diag": load_json("experiments/v01_v06_and_stuck_diag.json"),
+        "m06_ddqn_and_world_models": load_json("experiments/m06_ddqn_and_world_models.json"),
+        "omega_championship_1080g": load_json("experiments/omega_championship_1080g.json"),
+        "lidar_gated_recovery_eval": load_json("experiments/lidar_gated_recovery_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

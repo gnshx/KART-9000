@@ -1,0 +1,46 @@
+# KART-9000 OMEGA — Status vs Expert Roadmap
+
+Updated against verified locked-test measurements on `origin/main` (1,080-game round-robin championship + B1–B5 suites + zero-mock vision/LLM benchmarks).
+
+## 1. Section 18 Acceptance Criteria Scorecard
+
+| Metric | Target | Current Verified Result | Status |
+| --- | --- | --- | --- |
+| 1v1 vs frozen `Expert+ARv2` | `>= 95%` | `Distilled_VH`: **`96.0% [92, 99]` rew / `98.5%` cbt** (`277–30` E) | **PASS** |
+| 1v1 vs strongest baseline (`Guided+ARv2`) | `>= 60%` | `8P_raw`: **`98.0% [95, 100]`**; `Distilled_VH`: **`96.5% [92.5, 100]` / `98.5%` cbt** | **PASS** |
+| 8-player FFA | `>= 30%` | `Ensemble_Eq`: **`40.0%`**; `FFA_v2`: **`37.5%`**; `8P_raw`: **`36.2%`**; `Distilled_VH`: **`30.0–32.5%`** | **PASS** |
+| 4-player FFA | `>= 50%` | `Distilled_VH`: **`31.0%`** vs 3 neural PPO champs (`99%` combined vs `Guided+ARv2` `1.0%`) | **GAP** (vs PPO peers) |
+| Time stuck / true pin | `< 2%` | Raw `Distilled_VH`: `3.54%` slow (`2.67%` true pin); **`lidar_gate(0.18, 0.08, 5, 5)`**: **`1.92%` true pin** (`2.81%` slow, `96.0%` WR) | **PASS** (true pin) |
+| Control latency p95 | `<= 50 ms` | Policy: **`0.126 ms`** (`~7,918 Hz`); `YOLOv8s` CPU: **`27.3 ms`** | **PASS** |
+| Unseen-shift retention | `>= 85%` | `Distilled_VH` B5-HARD vs `Guided+ARv2`: **`99.3%` avg cbt** (`ret = 1.00–1.02`) | **PASS** |
+| Real human private-room vs heuristic | measurable gain | Recorder ready; live self-fire bug fixed + `TemporalMOTTracker` wired; awaiting human recordings | **BLOCKED (User)** |
+
+## 2. 1,080-Game Locked-Test Round-Robin Elo Championship
+
+36 unique pairs × 30 spawn-swapped duels (`seeds 170000..170014`), order-invariant Elo (10 shuffled passes, K=24, start=1500), **zero non-transitive 3-cycles (>52%)** — see [`experiments/omega_championship_1080g.json`](../experiments/omega_championship_1080g.json):
+
+| Rank | Agent | Elo | WR | E/min | D/min | Pickups/g | Colls/g | Slow % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | `VecPPO_v2` | **1857.0** | **84.2%** | 4.97 | **2.44** | 3.28 | 73.5 | 7.06% |
+| #2 | `Duel_Polish` | 1816.3 | 80.8% | 4.77 | 2.49 | 2.95 | 117.6 | 11.25% |
+| #3 | `Distilled_VH` | 1792.1 | 77.1% | **5.09** | 2.58 | 3.48 | **61.4** | **4.88%** |
+| #4 | `8P_raw` | 1633.1 | 65.0% | 3.88 | 2.79 | **4.65** | 79.8 | 5.81% |
+| #5 | `FFA_v2` | 1582.4 | 55.8% | 3.99 | 3.04 | 3.15 | 102.7 | 7.19% |
+| #6 | `Expert+ARv2` | 1301.6 | 28.7% | 0.78 | 2.88 | 2.57 | 107.0 | 7.40% |
+| #7 | `DAggerR2` | 1296.3 | 29.0% | 0.68 | 2.60 | 3.15 | 68.9 | 5.83% |
+| #8 | `Guided+ARv2` | 1238.6 | 24.8% | 0.67 | 2.67 | 3.21 | 93.0 | 7.34% |
+| #9 | `RandomBot` | 982.6 | 4.6% | 0.01 | 3.34 | 0.26 | 49.0 | 32.85% |
+
+## 3. Expert Model Leaderboard Coverage (`M00..M24`)
+
+- **DONE / MEASURED:** `M00` Random (`982.6`), `M01` Expert+ARv2 (`1301.6`), `M02` Guided+ARv2 (`1238.6`), `M03` AlphaV3+Rec, `M04` PPO-MLP (`VecPPO_v2` `1857.0`), `M06` Dueling DDQN (`52%/6%` 500K screen — eliminated), `M09` BC/DAgger (`DAggerR2` `1296.3`), `M10/M05` Distilled GRU (`38%` vs MLP — eliminated on Markovian 30-dim), `M12/M13` Native 3D Pixel CNN `v2` (`0.6090` F1) & `v3` (`70.6%` acc), `M15/M16` BC + League PPO (`VecPPO_v2`, `FFA_v2`, `8P_raw`, `Duel_Polish`), `M18/M19` World Models V1–V3 + `MPC4` pilot (`5%` vs `VecPPO_v2` — rejected), `M21` Evo-DAgger (`43%` — rejected), `M23` Live Zero-Mock Qwen `1.5B/3B/7B-4bit`, `M24` `Ensemble_VH` & `Distilled_VH` (`best_distilled_vh.pt`).
+- **QUEUED (blocked on GPU/TPU quota or human data):** `M05` full RL-trained Recurrent GRU PPO (`notebooks/kart_gpu_gru_ppo_8p/`), `YOLO11s` 40-ep (`notebooks/kart_multimap_yolo_v3_gpu/`), 100M-step JAX TPU PPO (`notebooks/kart_tpu_jax_ppo_100m/`), `M09–M11` verified human-keystroke BC (awaiting `record_human_session.py` sessions), `M22` VLM screenshots, Godot 3D arena (Phase 5).
+
+## 4. Infrastructure & Safety Status
+
+- **Actions/contracts:** Fixed `legacy-ppo-v0` vs `kart-v1` across all 18 actions (`environments/contracts.py`); `29 passed, 1 skipped`.
+- **Perception:** Replaced naive single-frame center filter in `scripts/run_live_screen_bot.py` with `TemporalMOTTracker` + D2 distance tiers (`perception/tracking/mot_tracker.py`), preserving centered enemies ahead.
+- **Compute blockers:**
+  1. RTX 3060 `fan.speed = 0%` at `84–92°C` — kept idle until physically inspected.
+  2. Kaggle `nahiwin` GPU quota `39,699s / 21,600s` (resets `2027-01-02T00:00:00Z`); API TPU provisioning fell back to CPU (`hasEverRun: false`).
+  3. Native pixel models hit `~0.60–0.61` macro-F1 pseudo-label ceiling; requires real synchronized `(screen, WASD+Space)` recordings.
