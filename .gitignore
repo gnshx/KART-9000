@@ -23,3 +23,5 @@ experiments/kaggle_pixel_bc_v2/*.log
 experiments/kaggle_vec_ppo_ffa_v1/**/*.pt
 experiments/kaggle_vec_ppo_ffa_v1/*.log
 experiments/kaggle_live_qwen_fewshot/*.log
+experiments/kaggle_vec_ppo_ffa_v2/**/*.pt
+experiments/kaggle_vec_ppo_ffa_v2/*.log
