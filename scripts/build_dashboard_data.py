@@ -75,6 +75,10 @@ def main() -> None:
         "distilled_vh_eval": load_json("experiments/distilled_vh_eval.json"),
         "distilled_vh_full": load_json("experiments/distilled_vh_b5_and_endurance.json"),
         "distilled_gru_eval": load_json("experiments/distilled_gru_eval.json"),
+        "polished_vh_eval": load_json("experiments/polished_vh_eval.json"),
+        "mixed_polish_eval": load_json("experiments/mixed_polish_eval.json"),
+        "super4_vh_eval": load_json("experiments/super4_vh_eval.json"),
+        "pixel_bc_v3": load_json("experiments/pixel_bc_v3/pixel_bc_v3_metrics.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

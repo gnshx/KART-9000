@@ -8,7 +8,8 @@
 
 | Tier / Role | Model | Key Measured Results | CPU Latency |
 | --- | --- | --- | --- |
-| **#1 Single-Model Grand Champion** | `models/checkpoints/best_distilled_vh.pt` (1.59 MB soft-KL distilled from `Ensemble_VH` on 123k 2P/4P/8P/shift states) | **`99.3%` avg B5-HARD cbt** (`100%` dense `108–0`, `100%` latency, `100%` noisy); **`31.0%` 4P Finals WR (#1)**; **`30.0%` 8P WR (`5.7%` stuck #1)**; **`95%` vs `FFA_v2` & `91.7%` vs `8P_raw` (900s)**; ties teacher (`43%`) | **`0.126 ms` p95 (~7,918 Hz)** |
+| **#1 Single-Model Grand Champion** | `models/checkpoints/best_distilled_vh.pt` (1.59 MB soft-KL distilled from `Ensemble_VH` on 123k 2P/4P/8P/shift states) | **`99.3%` avg B5-HARD cbt** (`100%` dense `108–0`, `100%` latency, `100%` noisy); **`31.0%` 4P Finals WR (#1)**; **`30.0–32.5%` 8P WR (`5.7%` stuck #1)**; **`98%`** vs Random, **`96%`** vs `Expert+ARv2`, **`92%`** vs `DAggerR2`, **`95%`** vs `FFA_v2` & **`91.7%`** vs `8P_raw` (900s) | **`0.126 ms` p95 (~7,918 Hz)** |
+| **1v1 Duel Specialist** | `models/checkpoints/best_duel_polish.pt` (819k-step 1v1 PPO polish on top of `best_distilled_vh.pt`) | **`47.0% [39,55]` rew / `57.0%` cbt** vs `VecPPO_v2_raw` (`288–283` E); **`69.0%`** vs `Distilled_VH` *(tradeoff: forgot 8P FFA → `8.8%` WR)* | `0.13 ms` p95 |
 | **Grand Generalist (3-Model Teacher)** | `Ensemble_VH` (`0.50 VecPPO_v2 + 0.25 FFA_v2 + 0.25 8P_raw`) via [`controllers/ensemble_champion.py`](controllers/ensemble_champion.py) | `97.0% [94,100]` rew / **`99.0%` cbt** vs `Guided+ARv2` (`3.2%` stuck); **`+39.41` rew, `352 E`, `5.0%` stuck** (#1) in 8P showdown; **`41.0% [31,51]`** vs 1v1 Duel King | `0.34 ms` p95 (~2,930 Hz) |
 | **1v1 Duel King** | `models/checkpoints/best_vec_ppo_v2.pt` (2P, 49.9M GPU steps, factored 30-dim + BC warm-start) | **`100%`** vs Random (`249–2` E); **`93.3%`** vs `FFA_v2` & **`85.0%`** vs `8P_raw` (900s endurance); `100%` cbt on `noisy_obs` | `0.174 ms` p95 (~5,914 Hz) |
 | **4P/8P Reliability Co-Champ** | `models/checkpoints/best_ffa_v2.pt` (4P, 29.95M GPU steps) | **`37.0%`** 4P Finals WR; **`37.5%`** 8P Finals WR (`pl=2.00`, `5.1%` stuck) | `0.17 ms` p95 |
@@ -18,9 +19,12 @@
 | **Native 3D Pixel Policy** | `models/checkpoints/kart_pixel_cnn_v2.pt` (3-seed native RGB CNN) | **`macro-F1 = 0.6090 ± 0.0067`**, `acc = 0.6920 ± 0.0235` (seed 43: `0.6184`, `steer=64.6%`) | `< 10 ms` |
 | **Live Zero-Mock LLM Agents** | `Qwen2.5-1.5B/3B/7B-Instruct` (zero-shot vs few-shot) | Few-shot `3B`: `3/4` probe, `75%` WR (`1,859 ms`); `7B` 4-bit: **`4/4` probe, `100%` JSON** (`3,848 ms`) | `1.2–4.1 s` |
 
-Honest negative results recorded under `experiments/`:
+Honest negative / non-promoted results recorded under `experiments/`:
 - `evo_dagger_lidar30_eval.json` — noisy 24-seed ES perturbation (`43.0%` vs `DAggerR2`, rejected).
 - `mpc_plus_ppo_pilot.json` — `MPC4+VecPPO_v2` (`privileged_sim_clone`, constant-opponent cruise assumption) crashed to `5.0%` vs `VecPPO_v2_raw` (rejected).
+- `distilled_gru_eval.json` — `437k` GRU student (`94/97%` vs `Guided+ARv2`) trailed MLP `best_distilled_vh.pt` (`38%` H2H, 4.7× slower on Markovian 30-dim obs).
+- `pixel_bc_v3/pixel_bc_v3_metrics.json` — 9-ch 2-frame motion CNN improved acc `69.2% → 70.6%` (`±0.54%`), retained `v2` on macro-F1 (`0.6090` vs `0.5982`); pseudo-label ceiling reached.
+- `mixed_polish_eval.json` & `super4_vh_eval.json` — improved 1v1 vs `Distilled_VH` (`60.5–62.0%`), but traded away 8P WR & B5-HARD (`99.3% → 95.2–96.3%`); `best_distilled_vh.pt` retained as #1 all-around.
 
 ## Quickstart
 
