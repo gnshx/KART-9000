@@ -1,0 +1,99 @@
+{
+  "elapsed_s": 32.63,
+  "train_metrics_ffa_v1": {
+    "update": 381,
+    "steps": 24969216,
+    "sps": 26442.0,
+    "ent": 1.652,
+    "vs_3x_guided_wr": 0.5938,
+    "vs_3x_guided_place": 1.656,
+    "vs_3x_guided_rew": 12.682,
+    "vs_mixed_wr": 0.7734,
+    "vs_mixed_place": 1.227,
+    "elapsed_s": 944.3
+  },
+  "duels": [
+    {
+      "matchup": "FFA_v1_raw vs VecPPO_v2_raw",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.025,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0625
+      },
+      "combat_wr": {
+        "mean": 0.0187,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05
+      },
+      "elims": "76-253",
+      "stuck_pct": 7.62
+    },
+    {
+      "matchup": "FFA_v1_raw vs Guided+ARv2",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.6875,
+        "ci95_low": 0.575,
+        "ci95_high": 0.7875
+      },
+      "combat_wr": {
+        "mean": 0.7125,
+        "ci95_low": 0.6,
+        "ci95_high": 0.8125
+      },
+      "elims": "87-44",
+      "stuck_pct": 6.36
+    },
+    {
+      "matchup": "FFA_v1_raw vs RandomBot",
+      "games": 80,
+      "reward_wr": {
+        "mean": 0.9625,
+        "ci95_low": 0.925,
+        "ci95_high": 1.0
+      },
+      "combat_wr": {
+        "mean": 0.9812,
+        "ci95_low": 0.9625,
+        "ci95_high": 1.0
+      },
+      "elims": "91-1",
+      "stuck_pct": 16.38
+    }
+  ],
+  "ffa_4p_showdown": {
+    "FFA_v1_raw": {
+      "win_rate": 0.15,
+      "mean_placement": 2.38,
+      "avg_reward": 11.293,
+      "elims": 148,
+      "deaths": 163,
+      "stuck_pct": 9.54
+    },
+    "VecPPO_v2_raw": {
+      "win_rate": 0.64,
+      "mean_placement": 1.53,
+      "avg_reward": 25.928,
+      "elims": 239,
+      "deaths": 115,
+      "stuck_pct": 8.49
+    },
+    "Guided+ARv2": {
+      "win_rate": 0.1,
+      "mean_placement": 3.03,
+      "avg_reward": 1.294,
+      "elims": 82,
+      "deaths": 138,
+      "stuck_pct": 8.24
+    },
+    "Expert+ARv2": {
+      "win_rate": 0.11,
+      "mean_placement": 3.06,
+      "avg_reward": 0.633,
+      "elims": 69,
+      "deaths": 122,
+      "stuck_pct": 8.37
+    }
+  }
+}

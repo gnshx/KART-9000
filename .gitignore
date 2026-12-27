@@ -20,3 +20,5 @@ experiments/kaggle_vec_ppo_50m_v2/**/*.pt
 experiments/kaggle_vec_ppo_50m_v2/*.log
 experiments/kaggle_pixel_bc_v2/**/*.pt
 experiments/kaggle_pixel_bc_v2/*.log
+experiments/kaggle_vec_ppo_ffa_v1/**/*.pt
+experiments/kaggle_vec_ppo_ffa_v1/*.log

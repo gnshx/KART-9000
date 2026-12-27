@@ -135576,5 +135576,236 @@
         ]
       }
     ]
+  },
+  "kaggle_vec_ppo_ffa_v1": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "num_envs": 1024,
+    "num_agents": 4,
+    "total_steps": 24969216,
+    "elapsed_s": 958.98,
+    "avg_sps": 26037.0,
+    "best_weighted_wr": 0.6656,
+    "history": [
+      {
+        "update": 40,
+        "steps": 2621440,
+        "sps": 30351.0,
+        "ent": 1.389,
+        "vs_3x_guided_wr": 0.1875,
+        "vs_3x_guided_place": 2.555,
+        "vs_3x_guided_rew": -2.698,
+        "vs_mixed_wr": 0.3672,
+        "vs_mixed_place": 2.227,
+        "elapsed_s": 86.4
+      },
+      {
+        "update": 80,
+        "steps": 5242880,
+        "sps": 28146.0,
+        "ent": 1.6,
+        "vs_3x_guided_wr": 0.2812,
+        "vs_3x_guided_place": 2.203,
+        "vs_3x_guided_rew": 3.407,
+        "vs_mixed_wr": 0.4219,
+        "vs_mixed_place": 1.938,
+        "elapsed_s": 186.3
+      },
+      {
+        "update": 120,
+        "steps": 7864320,
+        "sps": 27482.0,
+        "ent": 2.207,
+        "vs_3x_guided_wr": 0.3203,
+        "vs_3x_guided_place": 2.023,
+        "vs_3x_guided_rew": 5.007,
+        "vs_mixed_wr": 0.4844,
+        "vs_mixed_place": 1.859,
+        "elapsed_s": 286.2
+      },
+      {
+        "update": 160,
+        "steps": 10485760,
+        "sps": 27183.0,
+        "ent": 1.622,
+        "vs_3x_guided_wr": 0.5,
+        "vs_3x_guided_place": 1.797,
+        "vs_3x_guided_rew": 9.324,
+        "vs_mixed_wr": 0.6953,
+        "vs_mixed_place": 1.422,
+        "elapsed_s": 385.8
+      },
+      {
+        "update": 200,
+        "steps": 13107200,
+        "sps": 26990.0,
+        "ent": 1.395,
+        "vs_3x_guided_wr": 0.4531,
+        "vs_3x_guided_place": 1.836,
+        "vs_3x_guided_rew": 9.337,
+        "vs_mixed_wr": 0.6719,
+        "vs_mixed_place": 1.398,
+        "elapsed_s": 485.6
+      },
+      {
+        "update": 240,
+        "steps": 15728640,
+        "sps": 26864.0,
+        "ent": 1.619,
+        "vs_3x_guided_wr": 0.5625,
+        "vs_3x_guided_place": 1.648,
+        "vs_3x_guided_rew": 11.272,
+        "vs_mixed_wr": 0.7344,
+        "vs_mixed_place": 1.367,
+        "elapsed_s": 585.5
+      },
+      {
+        "update": 280,
+        "steps": 18350080,
+        "sps": 26789.0,
+        "ent": 1.179,
+        "vs_3x_guided_wr": 0.5156,
+        "vs_3x_guided_place": 1.742,
+        "vs_3x_guided_rew": 11.684,
+        "vs_mixed_wr": 0.7266,
+        "vs_mixed_place": 1.328,
+        "elapsed_s": 685.0
+      },
+      {
+        "update": 320,
+        "steps": 20971520,
+        "sps": 26720.0,
+        "ent": 1.644,
+        "vs_3x_guided_wr": 0.5547,
+        "vs_3x_guided_place": 1.695,
+        "vs_3x_guided_rew": 12.938,
+        "vs_mixed_wr": 0.7656,
+        "vs_mixed_place": 1.344,
+        "elapsed_s": 784.9
+      },
+      {
+        "update": 360,
+        "steps": 23592960,
+        "sps": 26655.0,
+        "ent": 0.821,
+        "vs_3x_guided_wr": 0.5547,
+        "vs_3x_guided_place": 1.656,
+        "vs_3x_guided_rew": 11.172,
+        "vs_mixed_wr": 0.6953,
+        "vs_mixed_place": 1.438,
+        "elapsed_s": 885.1
+      },
+      {
+        "update": 381,
+        "steps": 24969216,
+        "sps": 26442.0,
+        "ent": 1.652,
+        "vs_3x_guided_wr": 0.5938,
+        "vs_3x_guided_place": 1.656,
+        "vs_3x_guided_rew": 12.682,
+        "vs_mixed_wr": 0.7734,
+        "vs_mixed_place": 1.227,
+        "elapsed_s": 944.3
+      }
+    ]
+  },
+  "ffa_v1_vs_v2_champ": {
+    "elapsed_s": 32.63,
+    "train_metrics_ffa_v1": {
+      "update": 381,
+      "steps": 24969216,
+      "sps": 26442.0,
+      "ent": 1.652,
+      "vs_3x_guided_wr": 0.5938,
+      "vs_3x_guided_place": 1.656,
+      "vs_3x_guided_rew": 12.682,
+      "vs_mixed_wr": 0.7734,
+      "vs_mixed_place": 1.227,
+      "elapsed_s": 944.3
+    },
+    "duels": [
+      {
+        "matchup": "FFA_v1_raw vs VecPPO_v2_raw",
+        "games": 80,
+        "reward_wr": {
+          "mean": 0.025,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0625
+        },
+        "combat_wr": {
+          "mean": 0.0187,
+          "ci95_low": 0.0,
+          "ci95_high": 0.05
+        },
+        "elims": "76-253",
+        "stuck_pct": 7.62
+      },
+      {
+        "matchup": "FFA_v1_raw vs Guided+ARv2",
+        "games": 80,
+        "reward_wr": {
+          "mean": 0.6875,
+          "ci95_low": 0.575,
+          "ci95_high": 0.7875
+        },
+        "combat_wr": {
+          "mean": 0.7125,
+          "ci95_low": 0.6,
+          "ci95_high": 0.8125
+        },
+        "elims": "87-44",
+        "stuck_pct": 6.36
+      },
+      {
+        "matchup": "FFA_v1_raw vs RandomBot",
+        "games": 80,
+        "reward_wr": {
+          "mean": 0.9625,
+          "ci95_low": 0.925,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9812,
+          "ci95_low": 0.9625,
+          "ci95_high": 1.0
+        },
+        "elims": "91-1",
+        "stuck_pct": 16.38
+      }
+    ],
+    "ffa_4p_showdown": {
+      "FFA_v1_raw": {
+        "win_rate": 0.15,
+        "mean_placement": 2.38,
+        "avg_reward": 11.293,
+        "elims": 148,
+        "deaths": 163,
+        "stuck_pct": 9.54
+      },
+      "VecPPO_v2_raw": {
+        "win_rate": 0.64,
+        "mean_placement": 1.53,
+        "avg_reward": 25.928,
+        "elims": 239,
+        "deaths": 115,
+        "stuck_pct": 8.49
+      },
+      "Guided+ARv2": {
+        "win_rate": 0.1,
+        "mean_placement": 3.03,
+        "avg_reward": 1.294,
+        "elims": 82,
+        "deaths": 138,
+        "stuck_pct": 8.24
+      },
+      "Expert+ARv2": {
+        "win_rate": 0.11,
+        "mean_placement": 3.06,
+        "avg_reward": 0.633,
+        "elims": 69,
+        "deaths": 122,
+        "stuck_pct": 8.37
+      }
+    }
   }
 }

@@ -61,6 +61,8 @@ def main() -> None:
         "vec_ppo_v2_8p_and_latency": load_json("experiments/vec_ppo_v2_8p_and_latency.json"),
         "yolo_n_vs_s_unseen40": load_json("experiments/yolo_n_vs_s_unseen40.json"),
         "kaggle_pixel_bc_v2": load_json("experiments/kaggle_pixel_bc_v2/pixel_bc_v2/pixel_bc_v2_metrics.json"),
+        "kaggle_vec_ppo_ffa_v1": load_json("experiments/kaggle_vec_ppo_ffa_v1/vec_ppo_ffa/vec_ppo_ffa_metrics.json"),
+        "ffa_v1_vs_v2_champ": load_json("experiments/ffa_v1_vs_v2_champ_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
