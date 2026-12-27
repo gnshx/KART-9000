@@ -66,6 +66,8 @@ def main() -> None:
         "kaggle_live_qwen_fewshot": load_json("experiments/kaggle_live_qwen_fewshot/live_qwen_agents_eval.json"),
         "kaggle_vec_ppo_ffa_v2": load_json("experiments/kaggle_vec_ppo_ffa_v2/vec_ppo_ffa_v2/vec_ppo_ffa_v2_metrics.json"),
         "grand_champ_ffa_v2_vs_vec_v2": load_json("experiments/grand_champ_ffa_v2_vs_vec_v2.json"),
+        "kaggle_vec_ppo_8p_ffa": load_json("experiments/kaggle_vec_ppo_8p_ffa/vec_ppo_8p_ffa/vec_ppo_8p_ffa_metrics.json"),
+        "three_way_finals": load_json("experiments/three_way_finals_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

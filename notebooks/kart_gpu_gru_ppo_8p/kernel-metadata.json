@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-gru-ppo-8p-gpu",
+  "title": "KART 9000 GRU PPO 8P GPU",
+  "code_file": "train_gru_ppo_8p.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -184,6 +184,74 @@
     </div>
   </div>
 
+  <div class="card section" id="finalsSection" style="display:none">
+    <h2>Three-Way Grand Finals: `best_8p_v2` vs `best_ffa_v2` vs `best_vec_ppo_v2` (Locked Test Seeds)</h2>
+    <table id="finalsDuelTable">
+      <thead>
+        <tr>
+          <th>1v1 Matchup (100 Paired Games)</th>
+          <th class="num">Rew WR [CI95]</th>
+          <th class="num">Combat WR [CI95]</th>
+          <th class="num">Elims</th>
+          <th class="num">Stuck %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h2>4-Player FFA Finals (100 Rotated Games)</h2>
+        <table id="finals4Table">
+          <thead>
+            <tr>
+              <th>Bot</th>
+              <th class="num">WR</th>
+              <th class="num">Place</th>
+              <th class="num">Avg Rew</th>
+              <th class="num">E/D</th>
+              <th class="num">Stuck</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>8-Player FFA Finals (80 Rotated Games)</h2>
+        <table id="finals8Table">
+          <thead>
+            <tr>
+              <th>Bot</th>
+              <th class="num">WR</th>
+              <th class="num">Place</th>
+              <th class="num">Avg Rew</th>
+              <th class="num">E/D</th>
+              <th class="num">Stuck</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section" id="qwenSection" style="display:none">
+    <h2>Live Zero-Mock Qwen LLM Agents (Zero-Shot RTX 3060 vs Few-Shot Kaggle T4)</h2>
+    <table id="qwenTable">
+      <thead>
+        <tr>
+          <th>Run / Model</th>
+          <th>Arch</th>
+          <th class="num">Probe</th>
+          <th class="num">Win Rate</th>
+          <th class="num">Avg Rew</th>
+          <th class="num">E / H</th>
+          <th class="num">Avg ms</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
   <div class="card section" id="daggerSection" style="display:none">
     <h2>DAgger Progression: Unprivileged Factored Neural Policy (`lidar_30`, zero obstacle coords)</h2>
     <table id="daggerTable">
@@ -357,21 +425,32 @@
       const ppo10 = data.rtx3060_ppo_10m;
       const v2 = data.recovery_avoid_v2_eval;
       const gVsR = v2 && v2.matchups ? v2.matchups.find(m => m.matchup.includes('ARv2 vs RandomBot')) : null;
-      const ffa8 = (data.vec_ppo_v2_8p_and_latency && data.vec_ppo_v2_8p_and_latency.ffa_8p) || (data.omega_b5_transfer_and_8p && data.omega_b5_transfer_and_8p.ffa_8p ? data.omega_b5_transfer_and_8p.ffa_8p.results : null);
+      const v2d = (data.vec_ppo_50m_v2_canonical && data.vec_ppo_50m_v2_canonical.duels_b3) || [];
+      const v2r = v2d.find(d => d.matchup === 'VecPPO_v2_raw vs RandomBot') || null;
+      const v2g = v2d.find(d => d.matchup === 'VecPPO_v2_raw vs Guided+ARv2') || null;
+      const v2f = data.vec_ppo_50m_v2_canonical && data.vec_ppo_50m_v2_canonical.ffa_4p_b4 ? data.vec_ppo_50m_v2_canonical.ffa_4p_b4['VecPPO_v2'] : null;
+      const ym = data.kaggle_multimap_yolo_v2 || null;
+      const tw = data.three_way_finals || null;
+      const tw8 = tw && tw.ffa_8p ? tw.ffa_8p['8P_raw'] : null;
+      const twf = tw && tw.ffa_8p ? tw.ffa_8p['FFA_v2_raw'] : null;
+      const twg = tw && tw.duels ? tw.duels.find(d => d.matchup === '8P_raw vs Guided+ARv2') : null;
+      const ffa8 = (tw && tw.ffa_8p) || (data.vec_ppo_v2_8p_and_latency && data.vec_ppo_v2_8p_and_latency.ffa_8p) || (data.omega_b5_transfer_and_8p && data.omega_b5_transfer_and_8p.ffa_8p ? data.omega_b5_transfer_and_8p.ffa_8p.results : null);
       const dg = data.dagger_lidar30;
       const dgR2 = dg && dg.rounds ? dg.rounds[dg.rounds.length - 1] : null;
       const dgRand = dgR2 ? dgR2.duels.find(d => d.opponent === 'RandomBot') : null;
       const v28 = data.vec_ppo_v2_8p_and_latency && data.vec_ppo_v2_8p_and_latency.ffa_8p ? data.vec_ppo_v2_8p_and_latency.ffa_8p['VecPPO_v2_raw'] : null;
       const v2lat = data.vec_ppo_v2_8p_and_latency ? data.vec_ppo_v2_8p_and_latency.latency : null;
+      const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
-        ['VecPPO v2 Champion', v2r ? (v2r.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2r ? `vs Random (${v2r.elims} E) · p95 ${v2lat ? v2lat.p95_ms.toFixed(2) : '?'}ms` : ''],
-        ['v2 vs Guided+ARv2', v2g ? (v2g.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2g ? `Rew ${(v2g.reward_wr.mean*100).toFixed(0)}% · ${v2g.elims} E · ${v2g.stuck_pct}% stuck` : ''],
-        ['v2 8P FFA (80g)', v28 ? (v28.win_rate * 100).toFixed(1) + '%' : '—', 'green', v28 ? `+${v28.avg_reward.toFixed(1)} rew · ${v28.elims_per_slot.toFixed(2)} E/g` : ''],
+        ['1v1 Duel King (v2)', v2r ? (v2r.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', v2r ? `vs Random (${v2r.elims} E) · p95 ${v2lat ? v2lat.p95_ms.toFixed(2) : '?'}ms` : ''],
+        ['8P_raw vs Guided+ARv2', twg ? (twg.reward_wr.mean * 100).toFixed(1) + '%' : (v2g ? (v2g.combat_wr.mean * 100).toFixed(1) + '%' : '—'), 'green', twg ? `Cbt ${(twg.combat_wr.mean*100).toFixed(1)}% · ${twg.elims} E · ${twg.stuck_pct}% stuck` : ''],
+        ['8P Finals: FFA_v2 WR', twf ? (twf.win_rate * 100).toFixed(1) + '%' : '—', 'green', twf ? `pl=${twf.mean_placement.toFixed(2)} · +${twf.avg_reward.toFixed(1)} · ${twf.stuck_pct.toFixed(1)}% stuck` : ''],
+        ['8P Finals: 8P_raw Rew', tw8 ? '+' + tw8.avg_reward.toFixed(2) : '—', 'green', tw8 ? `${(tw8.win_rate*100).toFixed(1)}% WR · pl=${tw8.mean_placement.toFixed(2)} · ${tw8.elims} E` : ''],
         ['v2 4P FFA (100g)', v2f ? (v2f.win_rate * 100).toFixed(1) + '%' : '—', 'green', v2f ? `+${v2f.avg_reward.toFixed(2)} rew · ${v2f.elims} E` : ''],
         ['YOLOv8s Multi-Map', ym ? (ym.final_mAP50 * 100).toFixed(1) + '%' : '—', 'green', ym ? `mAP@50 unseen vids · 27.3ms p95 CPU` : ''],
         ['KART-PIXEL v2 (3s)', data.kaggle_pixel_bc_v2 ? (data.kaggle_pixel_bc_v2.mean_macro_f1_avg * 100).toFixed(1) + '%' : '—', 'accent', data.kaggle_pixel_bc_v2 ? `macro-F1 ±${(data.kaggle_pixel_bc_v2.mean_macro_f1_std * 100).toFixed(1)}% · acc ${(data.kaggle_pixel_bc_v2.mean_acc_avg * 100).toFixed(1)}%` : ''],
+        ['Qwen2.5-7B Probe', qfs ? `${qfs.probe_passed}/${qfs.probe_total}` : '—', 'amber', qfs ? `4-bit few-shot · 100% JSON · 3.8s` : ''],
         ['ARv2 vs RandomBot', gVsR ? (gVsR.combat_score_a.mean * 100).toFixed(1) + '%' : '—', 'green', gVsR ? `Rew ${(gVsR.reward_score_a.mean * 100).toFixed(1)}% · Stuck ${(gVsR.stuck_frac_a * 100).toFixed(1)}%` : ''],
-        ['8P FFA Best WR', ffa8 ? (ffa8['Guided+ARv2'].win_rate * 100).toFixed(1) + '%' : '—', 'green', 'Guided+ARv2 / RecV2 (80 games)'],
         ['10.48M Legacy PPO', ppo10 ? '+' + Math.max(...(ppo10.history || []).map(x => x.ep_reward || 0), 10.26).toFixed(2) : '—', 'amber', 'Native arena (pickup-heavy)'],
       ];
       document.getElementById('kpis').innerHTML = cards.map(([l, v, c, n]) =>
@@ -387,6 +466,37 @@
       }
       if (data.kaggle_gpu_v2 && data.kaggle_gpu_v2.results.length) {
         drawLine('lossChart', [{ label: 'Policy Loss', color: '#58a6ff', pts: data.kaggle_gpu_v2.results.map(x => x.policy_loss) }]);
+      }
+
+      if (tw && tw.duels) {
+        document.getElementById('finalsSection').style.display = 'block';
+        document.querySelector('#finalsDuelTable tbody').innerHTML = tw.duels.map(r =>
+          `<tr><td>${r.matchup}</td><td class="num">${(r.reward_wr.mean * 100).toFixed(1)}% [${(r.reward_wr.ci95_low * 100).toFixed(0)},${(r.reward_wr.ci95_high * 100).toFixed(0)}]</td><td class="num">${(r.combat_wr.mean * 100).toFixed(1)}% [${(r.combat_wr.ci95_low * 100).toFixed(0)},${(r.combat_wr.ci95_high * 100).toFixed(0)}]</td><td class="num">${r.elims}</td><td class="num">${r.stuck_pct.toFixed(1)}%</td></tr>`
+        ).join('');
+        if (tw.ffa_4p) {
+          document.querySelector('#finals4Table tbody').innerHTML = Object.entries(tw.ffa_4p).map(([k, v]) =>
+            `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          ).join('');
+        }
+        if (tw.ffa_8p) {
+          document.querySelector('#finals8Table tbody').innerHTML = Object.entries(tw.ffa_8p).map(([k, v]) =>
+            `<tr><td>${k}</td><td class="num">${(v.win_rate * 100).toFixed(1)}%</td><td class="num">${v.mean_placement.toFixed(2)}</td><td class="num">${v.avg_reward.toFixed(2)}</td><td class="num">${v.elims}/${v.deaths}</td><td class="num">${v.stuck_pct.toFixed(1)}%</td></tr>`
+          ).join('');
+        }
+      }
+
+      const qRows = [];
+      [['Zero-Shot (RTX 3060)', data.live_qwen_agents], ['Few-Shot (Kaggle T4)', data.kaggle_live_qwen_fewshot]].forEach(([tag, src]) => {
+        if (!src || !src.results) return;
+        src.results.forEach(m => {
+          Object.entries(m.architectures || {}).forEach(([arch, a]) => {
+            qRows.push(`<tr><td>${tag} · ${m.model.split('/')[1] || m.model}${m.quant_mode && m.quant_mode.includes('nf4') ? ' (4-bit)' : ''}</td><td>${arch}</td><td class="num">${m.probe_passed}/${m.probe_total}</td><td class="num">${(a.win_rate * 100).toFixed(0)}%</td><td class="num">${a.avg_reward.toFixed(2)}</td><td class="num">${a.elims}/${a.hits}</td><td class="num">${a.avg_latency_ms.toFixed(0)}</td></tr>`);
+          });
+        });
+      });
+      if (qRows.length) {
+        document.getElementById('qwenSection').style.display = 'block';
+        document.querySelector('#qwenTable tbody').innerHTML = qRows.join('');
       }
 
       if (dg && dg.rounds) {

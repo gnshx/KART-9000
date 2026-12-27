@@ -1,0 +1,201 @@
+{
+  "elapsed_s": 90.37,
+  "duels": [
+    {
+      "matchup": "8P_raw vs VecPPO_v2_raw",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.17,
+        "ci95_low": 0.1,
+        "ci95_high": 0.25
+      },
+      "combat_wr": {
+        "mean": 0.135,
+        "ci95_low": 0.07,
+        "ci95_high": 0.21
+      },
+      "elims": "188-300",
+      "stuck_pct": 3.5
+    },
+    {
+      "matchup": "8P_raw vs FFA_v2_raw",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.47,
+        "ci95_low": 0.37,
+        "ci95_high": 0.58
+      },
+      "combat_wr": {
+        "mean": 0.45,
+        "ci95_low": 0.35,
+        "ci95_high": 0.555
+      },
+      "elims": "222-231",
+      "stuck_pct": 3.56
+    },
+    {
+      "matchup": "8P_raw vs Guided+ARv2",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.98,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "combat_wr": {
+        "mean": 0.98,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "elims": "233-33",
+      "stuck_pct": 4.17
+    },
+    {
+      "matchup": "8P_raw vs Expert+ARv2",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.88,
+        "ci95_low": 0.81,
+        "ci95_high": 0.95
+      },
+      "combat_wr": {
+        "mean": 0.91,
+        "ci95_low": 0.855,
+        "ci95_high": 0.96
+      },
+      "elims": "235-42",
+      "stuck_pct": 4.47
+    },
+    {
+      "matchup": "8P_raw vs DAggerR2",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.94,
+        "ci95_low": 0.89,
+        "ci95_high": 0.98
+      },
+      "combat_wr": {
+        "mean": 0.97,
+        "ci95_low": 0.94,
+        "ci95_high": 1.0
+      },
+      "elims": "240-33",
+      "stuck_pct": 5.67
+    },
+    {
+      "matchup": "8P_raw vs RandomBot",
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.96,
+        "ci95_low": 0.92,
+        "ci95_high": 0.99
+      },
+      "combat_wr": {
+        "mean": 0.99,
+        "ci95_low": 0.97,
+        "ci95_high": 1.0
+      },
+      "elims": "207-0",
+      "stuck_pct": 5.08
+    }
+  ],
+  "ffa_4p": {
+    "8P_raw": {
+      "win_rate": 0.3,
+      "mean_placement": 2.11,
+      "avg_reward": 28.338,
+      "elims": 300,
+      "deaths": 226,
+      "stuck_pct": 5.64
+    },
+    "FFA_v2_raw": {
+      "win_rate": 0.37,
+      "mean_placement": 1.93,
+      "avg_reward": 29.721,
+      "elims": 316,
+      "deaths": 253,
+      "stuck_pct": 4.34
+    },
+    "VecPPO_v2_raw": {
+      "win_rate": 0.32,
+      "mean_placement": 2.09,
+      "avg_reward": 29.185,
+      "elims": 301,
+      "deaths": 215,
+      "stuck_pct": 7.16
+    },
+    "Guided+ARv2": {
+      "win_rate": 0.01,
+      "mean_placement": 3.87,
+      "avg_reward": -7.09,
+      "elims": 55,
+      "deaths": 278,
+      "stuck_pct": 5.99
+    }
+  },
+  "ffa_8p": {
+    "8P_raw": {
+      "win_rate": 0.3625,
+      "mean_placement": 1.96,
+      "avg_reward": 42.816,
+      "elims": 310,
+      "deaths": 129,
+      "stuck_pct": 8.68
+    },
+    "FFA_v2_raw": {
+      "win_rate": 0.375,
+      "mean_placement": 2.0,
+      "avg_reward": 38.748,
+      "elims": 286,
+      "deaths": 139,
+      "stuck_pct": 5.09
+    },
+    "VecPPO_v2_raw": {
+      "win_rate": 0.2625,
+      "mean_placement": 2.58,
+      "avg_reward": 31.678,
+      "elims": 237,
+      "deaths": 128,
+      "stuck_pct": 10.01
+    },
+    "DAggerR2": {
+      "win_rate": 0.0,
+      "mean_placement": 5.81,
+      "avg_reward": 0.653,
+      "elims": 57,
+      "deaths": 152,
+      "stuck_pct": 5.42
+    },
+    "Guided+ARv2": {
+      "win_rate": 0.0,
+      "mean_placement": 5.51,
+      "avg_reward": 2.86,
+      "elims": 64,
+      "deaths": 141,
+      "stuck_pct": 3.44
+    },
+    "Expert+ARv2": {
+      "win_rate": 0.0,
+      "mean_placement": 5.28,
+      "avg_reward": 3.638,
+      "elims": 60,
+      "deaths": 124,
+      "stuck_pct": 4.52
+    },
+    "Guided+RecV2": {
+      "win_rate": 0.0,
+      "mean_placement": 5.88,
+      "avg_reward": 1.091,
+      "elims": 55,
+      "deaths": 118,
+      "stuck_pct": 11.2
+    },
+    "RandomBot": {
+      "win_rate": 0.0,
+      "mean_placement": 6.99,
+      "avg_reward": -7.177,
+      "elims": 13,
+      "deaths": 151,
+      "stuck_pct": 28.94
+    }
+  }
+}
