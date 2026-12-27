@@ -1,4 +1,4 @@
-"""Retrain YOLOv8n on the 9,737-frame auto-labeled @smashkart dataset (Kaggle Tesla T4 GPU)."""
+"""Retrain YOLOv8s on the 9,737-frame auto-labeled @smashkart dataset (Kaggle Tesla T4 GPU)."""
 import shutil
 import subprocess
 import sys
@@ -9,36 +9,79 @@ subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "ultralytic
 
 from ultralytics import YOLO
 
-src = Path("/kaggle/input/kart-9000-smashkart-autolabeled")
+input_root = Path("/kaggle/input")
+src = input_root / "kart-9000-smashkart-autolabeled"
+if not src.exists():
+    # Fallback: pick first matching dataset dir under /kaggle/input
+    matches = sorted(input_root.glob("*smashkart*"))
+    src = matches[0] if matches else input_root
+
+print("Top-level input layout:", [str(p) for p in sorted(src.iterdir())][:30])
+
 work = Path("/kaggle/working/multimap")
 raw_frames = work / "raw_frames"
 raw_labels = work / "raw_labels"
 raw_frames.mkdir(parents=True, exist_ok=True)
 raw_labels.mkdir(parents=True, exist_ok=True)
 
-with tarfile.open(src / "frames.tar.gz", "r:gz") as tf:
-    tf.extractall(raw_frames)
-with tarfile.open(src / "labels.tar.gz", "r:gz") as tf:
-    tf.extractall(raw_labels)
+# Support both packed .tar.gz and Kaggle auto-extracted directories
+frames_tar = src / "frames.tar.gz"
+labels_tar = src / "labels.tar.gz"
+if frames_tar.exists():
+    with tarfile.open(frames_tar, "r:gz") as tf:
+        tf.extractall(raw_frames)
+    frames_root = raw_frames
+else:
+    frames_root = src
 
-# Build 90/10 train/val YOLO layout using symlinks (fast, zero extra disk)
+if labels_tar.exists():
+    with tarfile.open(labels_tar, "r:gz") as tf:
+        tf.extractall(raw_labels)
+    labels_root = raw_labels
+else:
+    labels_root = src
+
+# Index all label .txt files by stem for layout-independent matching
+label_index = {}
+for lp in labels_root.rglob("*.txt"):
+    label_index[lp.stem] = lp
+
+print(f"Found {len(label_index)} label files under {labels_root}")
+
 for split in ("train", "val"):
     (work / split / "images").mkdir(parents=True, exist_ok=True)
     (work / split / "labels").mkdir(parents=True, exist_ok=True)
 
-frames = sorted(raw_frames.rglob("*.jpg"))
+frames = sorted(frames_root.rglob("*.jpg"))
+print(f"Found {len(frames)} .jpg frames under {frames_root}")
+
 paired = []
 for fp in frames:
-    lbl = raw_labels / "labels" / f"{fp.parent.name}_{fp.stem}.txt"
-    if lbl.exists() and lbl.stat().st_size > 0:
-        paired.append((fp, lbl))
+    cand_key = f"{fp.parent.name}_{fp.stem}"
+    lbl = label_index.get(cand_key) or label_index.get(fp.stem)
+    if lbl is not None and lbl.stat().st_size > 0:
+        paired.append((fp, lbl, cand_key))
 
-split_idx = int(len(paired) * 0.9)
-for i, (fp, lbl) in enumerate(paired):
-    split = "train" if i < split_idx else "val"
-    name = f"{fp.parent.name}_{fp.stem}"
-    (work / split / "images" / f"{name}.jpg").symlink_to(fp)
-    shutil.copy2(lbl, work / split / "labels" / f"{name}.txt")
+if not paired:
+    print("Sample frame paths:", [str(p) for p in frames[:10]])
+    print("Sample label keys:", list(label_index.keys())[:10])
+    raise RuntimeError("No frame/label pairs matched!")
+
+# Split by video ID prefix to prevent frame leakage across train/val
+def vid_of(key: str) -> str:
+    return key.split("_frame_")[0]
+
+vids = sorted({vid_of(k) for _, _, k in paired})
+val_vids = set(vids[max(1, int(len(vids) * 0.85)) :])
+train_n = val_n = 0
+for fp, lbl, key in paired:
+    split = "val" if vid_of(key) in val_vids else "train"
+    (work / split / "images" / f"{key}.jpg").symlink_to(fp)
+    shutil.copy2(lbl, work / split / "labels" / f"{key}.txt")
+    if split == "train":
+        train_n += 1
+    else:
+        val_n += 1
 
 data_yaml = work / "data.yaml"
 data_yaml.write_text(
@@ -48,16 +91,16 @@ data_yaml.write_text(
     "nc: 2\n"
     "names: ['box', 'karts']\n"
 )
-print(f"Prepared {len(paired)} labeled frames (train={split_idx}, val={len(paired)-split_idx})")
+print(f"Prepared {len(paired)} labeled frames (train={train_n}, val={val_n}, val_videos={len(val_vids)})")
 
-model = YOLO("yolov8n.pt")
+model = YOLO("yolov8s.pt")
 model.train(
     data=str(data_yaml),
-    epochs=20,
+    epochs=25,
     imgsz=640,
     batch=32,
     device=0,
     project="/kaggle/working/yolo_multimap",
-    name="smashkart_9k_yolov8n",
+    name="smashkart_9k_yolov8s",
 )
-print("Multi-map YOLOv8n training complete!")
+print("Multi-map YOLOv8s training complete!")

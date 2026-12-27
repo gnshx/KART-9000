@@ -1,0 +1,22 @@
+{
+  "videos": 39,
+  "labeled_transitions": 8434,
+  "dt_frames": 2,
+  "thresholds": {
+    "fx_dead": 0.322,
+    "div_rev": -1.162,
+    "div_fwd": 0.379,
+    "mag_fwd": 1.573,
+    "flash_thr": 49.91
+  },
+  "signal_quantiles": {
+    "fx_p10_p50_p90": [-1.266, 0.024, 1.338],
+    "mag_p10_p50_p90": [0.689, 1.688, 3.046],
+    "flash_p50_p90_p95": [27.61, 59.7, 69.19]
+  },
+  "steer_hist": {"0": 3058, "1": 2530, "2": 2846},
+  "throttle_hist": {"0": 1012, "1": 1340, "2": 6082},
+  "fire_positives": 1518,
+  "elapsed_s": 311.03,
+  "output": "datasets/human_gameplay/action_labels_shortdt.jsonl"
+}
