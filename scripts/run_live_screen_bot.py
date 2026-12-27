@@ -65,15 +65,33 @@ def main() -> None:
             held.add(k)
 
     model = YOLO(args.weights)
-    print(f"[KART-9000] Live bot started | dry_run={not args.live} | Esc to stop")
+    print(f"[KART-9000] Live bot started | weights={args.weights} | dry_run={not args.live} | Esc to stop")
+    prev_thumb = None
+    still_count = 0
+    recover_left = 0
+    recover_dir = 0
     try:
-        with mss.mss() as sct:
+        sct_cls = getattr(mss, "MSS", mss.mss)
+        with sct_cls() as sct:
             mon = sct.monitors[1]
             for step in range(args.max_steps):
                 if stop_flag["stop"]:
                     break
                 t0 = time.perf_counter()
                 frame = np.array(sct.grab(mon))[:, :, :3]
+                # Lightweight visual stuck detection (pixel-diff on 32x18 luma thumbnail)
+                thumb = frame[:: max(1, frame.shape[0] // 18), :: max(1, frame.shape[1] // 32), :].mean(axis=2)
+                if prev_thumb is not None and thumb.shape == prev_thumb.shape:
+                    if float(np.mean(np.abs(thumb - prev_thumb))) < 1.8:
+                        still_count += 1
+                    else:
+                        still_count = 0
+                prev_thumb = thumb
+                if still_count >= 12 and recover_left == 0:
+                    recover_left = 8
+                    recover_dir = 2 if recover_dir == 0 else 0  # alternate right / left reverse arc
+                    still_count = 0
+
                 res = model.predict(frame, conf=args.conf, device=args.device, verbose=False)[0]
 
                 opponents, pickups = [], []
@@ -95,13 +113,18 @@ def main() -> None:
                         else:
                             pickups.append(item)
 
-                ws = WorldState(timestamp=time.time(), opponents=opponents, pickups=pickups, confidence=1.0)
-                action, conf = decide_action_from_world_state(ws, frame_width=float(frame.shape[1]))
+                if recover_left > 0:
+                    action = (recover_dir * 3 + 0) * 2 + 0  # reverse + alternating turn
+                    recover_left -= 1
+                else:
+                    ws = WorldState(timestamp=time.time(), opponents=opponents, pickups=pickups, confidence=1.0)
+                    action, conf = decide_action_from_world_state(ws, frame_width=float(frame.shape[1]))
                 keys = ACTION_TO_KEYS[action]
                 apply_keys(keys)
                 if step % 15 == 0:
                     ms = (time.perf_counter() - t0) * 1000.0
-                    print(f"step={step:04d} karts={len(opponents)} boxes={len(pickups)} keys={sorted(keys)} {ms:.1f}ms")
+                    tag = " RECOVER" if recover_left > 0 else ""
+                    print(f"step={step:04d} karts={len(opponents)} boxes={len(pickups)} keys={sorted(keys)}{tag} {ms:.1f}ms")
     finally:
         apply_keys(frozenset())
         print("[KART-9000] Stopped cleanly, all keys released.")

@@ -32,3 +32,4 @@ experiments/kaggle_gru_ppo_8p/*.log
 experiments/kaggle_multimap_yolo_v3/**/*.pt
 experiments/kaggle_multimap_yolo_v3/*.log
 experiments/distilled_vh_eval/*.pt
+experiments/distilled_gru_eval/*.pt
