@@ -134483,5 +134483,166 @@
         "combat_retention": 1.017
       }
     ]
+  },
+  "vec_ppo_v2_8p_and_latency": {
+    "checkpoint": "models/checkpoints/best_vec_ppo_v2.pt",
+    "elapsed_s": 58.32,
+    "latency": {
+      "device": "cpu_1thread",
+      "calls": 1000,
+      "p50_ms": 0.1683,
+      "p95_ms": 0.1739,
+      "p99_ms": 0.1768,
+      "max_hz_est": 5913.8
+    },
+    "ffa_8p": {
+      "VecPPO_v2_raw": {
+        "slots": 80,
+        "win_rate": 0.575,
+        "mean_placement": 1.68,
+        "avg_reward": 33.823,
+        "elims": 231,
+        "elims_per_slot": 2.89,
+        "hits": 801,
+        "deaths": 65,
+        "stuck_pct": 8.82
+      },
+      "VecPPO_v2+RecV2": {
+        "slots": 80,
+        "win_rate": 0.1375,
+        "mean_placement": 3.15,
+        "avg_reward": 15.419,
+        "elims": 128,
+        "elims_per_slot": 1.6,
+        "hits": 573,
+        "deaths": 112,
+        "stuck_pct": 6.88
+      },
+      "DAggerR2": {
+        "slots": 80,
+        "win_rate": 0.025,
+        "mean_placement": 4.55,
+        "avg_reward": 5.917,
+        "elims": 65,
+        "elims_per_slot": 0.81,
+        "hits": 293,
+        "deaths": 88,
+        "stuck_pct": 4.58
+      },
+      "Guided+ARv2": {
+        "slots": 80,
+        "win_rate": 0.0875,
+        "mean_placement": 4.61,
+        "avg_reward": 5.427,
+        "elims": 66,
+        "elims_per_slot": 0.82,
+        "hits": 321,
+        "deaths": 80,
+        "stuck_pct": 6.08
+      },
+      "Expert+ARv2": {
+        "slots": 80,
+        "win_rate": 0.0375,
+        "mean_placement": 4.53,
+        "avg_reward": 6.245,
+        "elims": 61,
+        "elims_per_slot": 0.76,
+        "hits": 344,
+        "deaths": 77,
+        "stuck_pct": 4.61
+      },
+      "Guided+RecV2": {
+        "slots": 80,
+        "win_rate": 0.1375,
+        "mean_placement": 4.44,
+        "avg_reward": 8.904,
+        "elims": 79,
+        "elims_per_slot": 0.99,
+        "hits": 342,
+        "deaths": 51,
+        "stuck_pct": 11.35
+      },
+      "RandomBot_avg": {
+        "slots": 160,
+        "win_rate": 0.0,
+        "mean_placement": 6.53,
+        "avg_reward": -4.389,
+        "elims": 23,
+        "elims_per_slot": 0.14,
+        "hits": 154,
+        "deaths": 180,
+        "stuck_pct": 30.86
+      }
+    },
+    "long_horizon_900s": [
+      {
+        "matchup": "VecPPO_v2_raw vs Guided+ARv2 (900s)",
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "241-42"
+      },
+      {
+        "matchup": "VecPPO_v2_raw vs Expert+ARv2 (900s)",
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.8667,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "277-56"
+      },
+      {
+        "matchup": "VecPPO_v2_raw vs DAggerR2 (900s)",
+        "games": 60,
+        "reward_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "245-45"
+      }
+    ]
+  },
+  "yolo_n_vs_s_unseen40": {
+    "frames": 40,
+    "models": {
+      "yolov8n_roboflow": {
+        "weights": "experiments/kaggle_yolo_gpu_v2/yolo_runs/smashkart_yolov8n/weights/best.pt",
+        "detections_total": 54,
+        "karts": 54,
+        "boxes": 0,
+        "mean_conf": 0.8664,
+        "p50_ms_cpu": 12.8,
+        "p95_ms_cpu": 13.2
+      },
+      "yolov8s_9k_multimap": {
+        "weights": "models/vision/smashkart_9k_yolov8s_best.pt",
+        "detections_total": 53,
+        "karts": 49,
+        "boxes": 4,
+        "mean_conf": 0.7406,
+        "p50_ms_cpu": 27.1,
+        "p95_ms_cpu": 27.3
+      }
+    }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "frames": 40,
+  "models": {
+    "yolov8n_roboflow": {
+      "weights": "experiments/kaggle_yolo_gpu_v2/yolo_runs/smashkart_yolov8n/weights/best.pt",
+      "detections_total": 54,
+      "karts": 54,
+      "boxes": 0,
+      "mean_conf": 0.8664,
+      "p50_ms_cpu": 12.8,
+      "p95_ms_cpu": 13.2
+    },
+    "yolov8s_9k_multimap": {
+      "weights": "models/vision/smashkart_9k_yolov8s_best.pt",
+      "detections_total": 53,
+      "karts": 49,
+      "boxes": 4,
+      "mean_conf": 0.7406,
+      "p50_ms_cpu": 27.1,
+      "p95_ms_cpu": 27.3
+    }
+  }
+}

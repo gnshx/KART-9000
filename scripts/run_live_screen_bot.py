@@ -22,7 +22,9 @@ def main() -> None:
     parser.add_argument(
         "--weights",
         type=str,
-        default="experiments/kaggle_yolo_gpu_v2/yolo_runs/smashkart_yolov8n/weights/best.pt",
+        default="models/vision/smashkart_9k_yolov8s_best.pt"
+        if Path("models/vision/smashkart_9k_yolov8s_best.pt").exists()
+        else "experiments/kaggle_yolo_gpu_v2/yolo_runs/smashkart_yolov8n/weights/best.pt",
     )
     parser.add_argument("--conf", type=float, default=0.4)
     parser.add_argument("--live", action="store_true", help="Enable keyboard control (private rooms only)")

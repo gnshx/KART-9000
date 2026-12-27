@@ -650,6 +650,16 @@ SYSTEM_PROMPT = (
     "Arena is 100x100. Weapons fire straight ahead along your heading. "
     "Pickups restore HP (+20) and ammo (+2). Eliminating an opponent gives +10 reward; "
     "hitting gives +1; wall/obstacle collision gives -0.02; dying gives -5. "
+    "Decision rules:\n"
+    "- If ammo == 0 -> COLLECT\n"
+    "- If hp <= 35% -> EVADE or COLLECT\n"
+    "- If ammo >= 1 and opponent dist <= 35 -> ATTACK\n"
+    "- If opponent dist > 35 and ammo >= 1 -> CHASE\n"
+    "Examples:\n"
+    'State: hp=25% ammo=2 opp_dist=30 pk_dist=10 -> {"skill":"EVADE","reason":"low hp"}\n'
+    'State: hp=85% ammo=0 opp_dist=20 pk_dist=12 -> {"skill":"COLLECT","reason":"no ammo"}\n'
+    'State: hp=90% ammo=3 opp_dist=15 pk_dist=45 -> {"skill":"ATTACK","reason":"ammo and close"}\n'
+    'State: hp=95% ammo=3 opp_dist=80 pk_dist=70 -> {"skill":"CHASE","reason":"far target"}\n'
     "Reply with valid JSON only."
 )
 
