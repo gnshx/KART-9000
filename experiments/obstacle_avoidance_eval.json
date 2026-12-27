@@ -1,0 +1,92 @@
+[
+  {
+    "agent": "ExpertBot",
+    "raw": {
+      "agent": "ExpertBot",
+      "steps": 200,
+      "stuck_frames": 79,
+      "collision_frames": 98,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 2
+    },
+    "recovery": {
+      "agent": "ExpertBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 35,
+      "collision_frames": 39,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    },
+    "avoidance_recovery": {
+      "agent": "ExpertBot+Avoidance+Recovery",
+      "steps": 200,
+      "stuck_frames": 25,
+      "collision_frames": 38,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "GuidedTacticBot",
+    "raw": {
+      "agent": "GuidedTacticBot",
+      "steps": 200,
+      "stuck_frames": 135,
+      "collision_frames": 136,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 1
+    },
+    "recovery": {
+      "agent": "GuidedTacticBot+Recovery",
+      "steps": 200,
+      "stuck_frames": 21,
+      "collision_frames": 27,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 1
+    },
+    "avoidance_recovery": {
+      "agent": "GuidedTacticBot+Avoidance+Recovery",
+      "steps": 200,
+      "stuck_frames": 8,
+      "collision_frames": 12,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    }
+  },
+  {
+    "agent": "KartAlphaV3",
+    "raw": {
+      "agent": "KartAlphaV3",
+      "steps": 200,
+      "stuck_frames": 162,
+      "collision_frames": 179,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    },
+    "recovery": {
+      "agent": "KartAlphaV3+Recovery",
+      "steps": 200,
+      "stuck_frames": 36,
+      "collision_frames": 37,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    },
+    "avoidance_recovery": {
+      "agent": "KartAlphaV3+Avoidance+Recovery",
+      "steps": 200,
+      "stuck_frames": 27,
+      "collision_frames": 39,
+      "hits": 0,
+      "elims": 0,
+      "pickups": 0
+    }
+  }
+]

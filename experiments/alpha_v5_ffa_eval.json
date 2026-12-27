@@ -1,0 +1,48 @@
+{
+  "train_episodes": 60,
+  "train_elapsed_s": 2.91,
+  "eval_games": 20,
+  "model": "models/kart_alpha_v5_ffa.npz",
+  "leaderboard": [
+    {
+      "agent": "GuidedTactic+Rec",
+      "wins": 11,
+      "win_rate": 0.55,
+      "avg_reward": 10.346,
+      "elims": 16,
+      "hits": 65,
+      "deaths": 0,
+      "pickups": 74
+    },
+    {
+      "agent": "ExpertBot+Rec",
+      "wins": 5,
+      "win_rate": 0.25,
+      "avg_reward": 1.61,
+      "elims": 5,
+      "hits": 41,
+      "deaths": 5,
+      "pickups": 43
+    },
+    {
+      "agent": "RandomBot",
+      "wins": 4,
+      "win_rate": 0.2,
+      "avg_reward": -2.922,
+      "elims": 0,
+      "hits": 5,
+      "deaths": 11,
+      "pickups": 5
+    },
+    {
+      "agent": "KartAlphaV5+Rec",
+      "wins": 0,
+      "win_rate": 0.0,
+      "avg_reward": -7.792,
+      "elims": 0,
+      "hits": 0,
+      "deaths": 5,
+      "pickups": 4
+    }
+  ]
+}
