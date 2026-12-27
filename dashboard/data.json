@@ -17646,5 +17646,239 @@
       "0": "box",
       "1": "karts"
     }
+  },
+  "obstacle_avoidance": [
+    {
+      "agent": "ExpertBot",
+      "raw": {
+        "agent": "ExpertBot",
+        "steps": 200,
+        "stuck_frames": 79,
+        "collision_frames": 98,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 2
+      },
+      "recovery": {
+        "agent": "ExpertBot+Recovery",
+        "steps": 200,
+        "stuck_frames": 35,
+        "collision_frames": 39,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      },
+      "avoidance_recovery": {
+        "agent": "ExpertBot+Avoidance+Recovery",
+        "steps": 200,
+        "stuck_frames": 25,
+        "collision_frames": 38,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      }
+    },
+    {
+      "agent": "GuidedTacticBot",
+      "raw": {
+        "agent": "GuidedTacticBot",
+        "steps": 200,
+        "stuck_frames": 135,
+        "collision_frames": 136,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 1
+      },
+      "recovery": {
+        "agent": "GuidedTacticBot+Recovery",
+        "steps": 200,
+        "stuck_frames": 21,
+        "collision_frames": 27,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 1
+      },
+      "avoidance_recovery": {
+        "agent": "GuidedTacticBot+Avoidance+Recovery",
+        "steps": 200,
+        "stuck_frames": 8,
+        "collision_frames": 12,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      }
+    },
+    {
+      "agent": "KartAlphaV3",
+      "raw": {
+        "agent": "KartAlphaV3",
+        "steps": 200,
+        "stuck_frames": 162,
+        "collision_frames": 179,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      },
+      "recovery": {
+        "agent": "KartAlphaV3+Recovery",
+        "steps": 200,
+        "stuck_frames": 36,
+        "collision_frames": 37,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      },
+      "avoidance_recovery": {
+        "agent": "KartAlphaV3+Avoidance+Recovery",
+        "steps": 200,
+        "stuck_frames": 27,
+        "collision_frames": 39,
+        "hits": 0,
+        "elims": 0,
+        "pickups": 0
+      }
+    }
+  ],
+  "alpha_v5_ffa": {
+    "train_episodes": 60,
+    "train_elapsed_s": 2.91,
+    "eval_games": 20,
+    "model": "models/kart_alpha_v5_ffa.npz",
+    "leaderboard": [
+      {
+        "agent": "GuidedTactic+Rec",
+        "wins": 11,
+        "win_rate": 0.55,
+        "avg_reward": 10.346,
+        "elims": 16,
+        "hits": 65,
+        "deaths": 0,
+        "pickups": 74
+      },
+      {
+        "agent": "ExpertBot+Rec",
+        "wins": 5,
+        "win_rate": 0.25,
+        "avg_reward": 1.61,
+        "elims": 5,
+        "hits": 41,
+        "deaths": 5,
+        "pickups": 43
+      },
+      {
+        "agent": "RandomBot",
+        "wins": 4,
+        "win_rate": 0.2,
+        "avg_reward": -2.922,
+        "elims": 0,
+        "hits": 5,
+        "deaths": 11,
+        "pickups": 5
+      },
+      {
+        "agent": "KartAlphaV5+Rec",
+        "wins": 0,
+        "win_rate": 0.0,
+        "avg_reward": -7.792,
+        "elims": 0,
+        "hits": 0,
+        "deaths": 5,
+        "pickups": 4
+      }
+    ]
+  },
+  "final_all_bots": {
+    "matches": 56,
+    "elapsed_s": 1.5,
+    "leaderboard": [
+      {
+        "agent": "RandomBot",
+        "elo": 1100.6,
+        "w_d_l": "12-0-2",
+        "win_rate": 0.857,
+        "avg_reward": -0.967,
+        "elims": 0,
+        "hits": 5
+      },
+      {
+        "agent": "GuidedTactic+AR",
+        "elo": 1072.85,
+        "w_d_l": "11-0-3",
+        "win_rate": 0.786,
+        "avg_reward": 3.413,
+        "elims": 7,
+        "hits": 27
+      },
+      {
+        "agent": "Aggressive+AR",
+        "elo": 1013.53,
+        "w_d_l": "8-0-6",
+        "win_rate": 0.571,
+        "avg_reward": -3.883,
+        "elims": 3,
+        "hits": 14
+      },
+      {
+        "agent": "KartAlphaV3+AR",
+        "elo": 1002.02,
+        "w_d_l": "7-0-7",
+        "win_rate": 0.5,
+        "avg_reward": -4.777,
+        "elims": 0,
+        "hits": 3
+      },
+      {
+        "agent": "ExpertBot+AR",
+        "elo": 998.79,
+        "w_d_l": "7-0-7",
+        "win_rate": 0.5,
+        "avg_reward": -5.994,
+        "elims": 2,
+        "hits": 16
+      },
+      {
+        "agent": "KartAlphaFFA+AR",
+        "elo": 947.63,
+        "w_d_l": "4-0-10",
+        "win_rate": 0.286,
+        "avg_reward": -7.449,
+        "elims": 0,
+        "hits": 0
+      },
+      {
+        "agent": "KartAlphaV5+AR",
+        "elo": 942.76,
+        "w_d_l": "4-0-10",
+        "win_rate": 0.286,
+        "avg_reward": -7.027,
+        "elims": 0,
+        "hits": 0
+      },
+      {
+        "agent": "Collector+AR",
+        "elo": 921.82,
+        "w_d_l": "3-0-11",
+        "win_rate": 0.214,
+        "avg_reward": -5.599,
+        "elims": 0,
+        "hits": 0
+      }
+    ]
+  },
+  "rtx3060_autolabel": {
+    "frames": 9737,
+    "total_boxes": 13950,
+    "class_counts": {
+      "0": 4344,
+      "1": 9606
+    },
+    "classes": {
+      "0": "box",
+      "1": "karts"
+    },
+    "elapsed_s": 36.92,
+    "ms_per_frame": 3.79,
+    "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+    "model": "experiments/kaggle_yolo_gpu_v2/yolo_runs/smashkart_yolov8n/weights/best.pt"
   }
 }
