@@ -9,11 +9,11 @@ Updated against verified locked-test measurements on `origin/main` (1,080-game r
 | 1v1 vs frozen `Expert+ARv2` | `>= 95%` | `Distilled_VH`: **`96.0% [92, 99]` rew / `98.5%` cbt** (`277–30` E) | **PASS** |
 | 1v1 vs strongest baseline (`Guided+ARv2`) | `>= 60%` | `8P_raw`: **`98.0% [95, 100]`**; `Distilled_VH`: **`96.5% [92.5, 100]` / `98.5%` cbt** | **PASS** |
 | 8-player FFA | `>= 30%` | `Ensemble_Eq`: **`40.0%`**; `FFA_v2`: **`37.5%`**; `8P_raw`: **`36.2%`**; `Distilled_VH`: **`30.0–32.5%`** | **PASS** |
-| 1v1 vs strongest champion (`VecPPO_v2`) | `>= 60%` | **`Grand_Trinity`**: **`64.0% [54,73]` / `65.5%` cbt** (`320–280` E); **`League_GRU` (`10–0`)**: `56.0% [46,65]` | **PASS** |
+| 1v1 vs strongest champion (`VecPPO_v2`) | `>= 60%` | **`Trinity_GRU` (1-Model)**: **`60.5% [51,69.5]` / `61.5%` cbt**; **`Grand_Trinity`**: **`64.0% [54,73]`**; **`League_GRU` (`10–0`)**: `56.0%` | **PASS** |
+| Unseen-shift & occlusion retention | `>= 85%` | **`Trinity_GRU` (1-Model): `100.0%` cbt @ 50% drop (`129–17` E), `97.0%` B5-HARD, `91.3%` Arena 2.5D**; `Router_R`: `98.3%` @ 50% drop vs `Distilled_VH` `43.3%` | **PASS** |
 | 4-player FFA | `>= 50%` (vs basel.) | vs 3 PPO peers: **`Grand_Trinity` `#1` `34.0%` (`pl=2.21`, `367 E`)**; `Distilled_VH` `31.0–39.0%` (`99%` combined vs `Guided+ARv2`) | **#1** (vs PPO peers) |
 | Time stuck / true pin | `< 2%` | Raw `Distilled_VH`: `3.54%` slow (`2.67%` true pin); **`lidar_gate(0.18, 0.08, 5, 5)`**: **`1.92%` true pin** (`2.81%` slow, `96.0%` WR) | **PASS** (true pin) |
-| Control latency p95 | `<= 50 ms` | Policy: `0.126 ms` (`Distilled_VH`), `0.173 ms` (`Robust_GRU`), `0.515 ms` (`Mix_4Arch`); **Full live stack (`YOLO11s+MOT+Robust_GRU`, 40 real frames, 4-thread CPU): `p50=26.07 ms / p95=27.16 ms`** | **PASS** |
-| Unseen-shift & occlusion retention | `>= 85%` | B5-HARD: `Distilled_VH` **`99.3%`**, `Robust_GRU` **`98.6%`** (`ret=1.00–1.02`); **50% enemy-drop (indep seeds 175000):** `Robust_GRU` **`96.7%`**, `Router_R` **`98.3%`** vs `Distilled_VH` `43.3%` (**+55pp!**) | **PASS** |
+| Control latency p95 | `<= 50 ms` | Policy: `0.126 ms` (`Distilled_VH`), **`0.153 ms` (`Trinity_GRU`)**, `0.515 ms` (`Mix_4Arch`); **Full live stack (`YOLO11s+MOT+GRU`, 40 real frames, 4-thread CPU): `p50=26.07 ms / p95=27.16 ms`** | **PASS** |
 | Real human private-room vs heuristic | measurable gain | Recorder ready; live self-fire bug fixed + `TemporalMOTTracker` wired; awaiting human recordings | **BLOCKED (User)** |
 
 ## 2. 1,080-Game Locked-Test Round-Robin Elo Championship

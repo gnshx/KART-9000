@@ -603,9 +603,11 @@
       const rge = data.robust_gru_eval || null;
       const rgc = data.robust_gru_confirm || null;
       const gtr = data.grand_trinity_eval || null;
+      const tgr = data.trinity_gru_eval || null;
       const lge = data.league_gru_4p_eval || null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
+        ['Trinity_GRU (1-Model #1)', tgr ? (tgr.duels_b3.VecPPO_v2.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', tgr ? `5-0 1v1 · 100% @ 50% drop · 4P pl=${tgr.ffa_4p.Trinity_GRU.mean_placement} · ${tgr.latency.p95_ms.toFixed(3)}ms` : ''],
         ['Grand_Trinity vs Vec_v2', gtr ? (gtr.duels['Trinity vs VecPPO_v2'].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', gtr ? `77.5% vs Dist_VH · 4P #1 ${(gtr.ffa_4p.Trinity.win_rate*100).toFixed(0)}% · 8P ${(gtr.ffa_8p.Trinity.win_rate*100).toFixed(0)}%` : ''],
         ['League_GRU (10-0 1v1)', lge ? (lge.duels_b3[0].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', lge ? `vs VecPPO_v2 · 69% vs Dist_VH · ${lge.latency.p95_ms.toFixed(3)}ms` : ''],
         ['Distilled_VH (1-Model)', disG ? (disG.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dis ? `99.3% avg B5 cbt · p95 ${dis.latency.p95_ms.toFixed(3)}ms` : ''],
@@ -680,7 +682,8 @@
             const s = rgc.indep_seed_dropout_stress;
             const fmt = (dp, nm) => `${nm} ${(s[dp][nm].combat_wr.mean*100).toFixed(1)}% (${s[dp][nm].elims} E)`;
             const gtrTxt = gtr ? `<br/><strong>Grand_Trinity (0.40 League_GRU + 0.35 Distilled_VH + 0.25 Robust_GRU):</strong> vs VecPPO_v2 <strong>${(gtr.duels['Trinity vs VecPPO_v2'].reward_wr.mean*100).toFixed(1)}%</strong> · vs Distilled_VH <strong>${(gtr.duels['Trinity vs Distilled_VH'].reward_wr.mean*100).toFixed(1)}%</strong> · 4P FFA <strong>#${1} ${(gtr.ffa_4p.Trinity.win_rate*100).toFixed(1)}%</strong> (pl=${gtr.ffa_4p.Trinity.mean_placement}) · 8P <strong>${(gtr.ffa_8p.Trinity.win_rate*100).toFixed(1)}%</strong> (pl=${gtr.ffa_8p.Trinity.mean_placement}) · 50% drop <strong>${(gtr.duels['Trinity vs Guided+ARv2 (drop50)'].combat_wr.mean*100).toFixed(1)}%</strong>` : '';
-            document.getElementById('robustStressBox').innerHTML = `<div class="kpi-note"><strong>Independent-Seed Dropout Stress (seeds 175000, 60g):</strong> 25% drop → ${fmt('drop_25','Distilled_VH')} vs <strong>${fmt('drop_25','Robust_GRU')}</strong> vs <strong>${fmt('drop_25','Router_R')}</strong> &nbsp;|&nbsp; 50% drop → ${fmt('drop_50','Distilled_VH')} vs <strong>${fmt('drop_50','Robust_GRU')}</strong> vs <strong>${fmt('drop_50','Router_R')}</strong>${gtrTxt}</div>`;
+            const tgrTxt = tgr ? `<br/><strong>best_trinity_gru.pt (1-Model, 1.68 MB, ${tgr.latency.p95_ms.toFixed(3)}ms p95):</strong> vs VecPPO_v2 <strong>${(tgr.duels_b3.VecPPO_v2.reward_wr.mean*100).toFixed(1)}%</strong> · vs Dist_VH <strong>${(tgr.duels_b3.Distilled_VH.reward_wr.mean*100).toFixed(1)}%</strong> · vs League_GRU <strong>${(tgr.duels_b3.League_GRU.reward_wr.mean*100).toFixed(1)}%</strong> · vs Robust_GRU <strong>${(tgr.duels_b3.Robust_GRU.reward_wr.mean*100).toFixed(1)}%</strong> · 4P <strong>${(tgr.ffa_4p.Trinity_GRU.win_rate*100).toFixed(1)}% (pl=${tgr.ffa_4p.Trinity_GRU.mean_placement} #1, +${tgr.ffa_4p.Trinity_GRU.avg_reward.toFixed(1)} #1)</strong> · 8P <strong>${(tgr.ffa_8p.Trinity_GRU.win_rate*100).toFixed(1)}%</strong> · 50% drop <strong>${(tgr.dropout_stress.drop_50.combat_wr.mean*100).toFixed(1)}% cbt</strong>` : '';
+            document.getElementById('robustStressBox').innerHTML = `<div class="kpi-note"><strong>Independent-Seed Dropout Stress (seeds 175000, 60g):</strong> 25% drop → ${fmt('drop_25','Distilled_VH')} vs <strong>${fmt('drop_25','Robust_GRU')}</strong> vs <strong>${fmt('drop_25','Router_R')}</strong> &nbsp;|&nbsp; 50% drop → ${fmt('drop_50','Distilled_VH')} vs <strong>${fmt('drop_50','Robust_GRU')}</strong> vs <strong>${fmt('drop_50','Router_R')}</strong>${gtrTxt}${tgrTxt}</div>`;
           }
         }
       }

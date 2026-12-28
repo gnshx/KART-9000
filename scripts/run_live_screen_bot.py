@@ -41,7 +41,13 @@ def main() -> None:
         default="robust_gru" if Path("models/checkpoints/best_robust_gru.pt").exists() else "heuristic",
         help="Action policy behind YOLO11s + TemporalMOTTracker",
     )
-    parser.add_argument("--policy-ckpt", type=str, default="models/checkpoints/best_robust_gru.pt")
+    parser.add_argument(
+        "--policy-ckpt",
+        type=str,
+        default="models/checkpoints/best_trinity_gru.pt"
+        if Path("models/checkpoints/best_trinity_gru.pt").exists()
+        else "models/checkpoints/best_robust_gru.pt",
+    )
     parser.add_argument("--freespace", action="store_true", help="Estimate forward 8-ray wall clearance from frame pixels")
     parser.add_argument("--live", action="store_true", help="Enable keyboard control (private rooms only)")
     parser.add_argument("--device", type=str, default="0")
