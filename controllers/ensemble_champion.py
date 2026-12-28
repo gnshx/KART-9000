@@ -259,11 +259,16 @@ class OcclusionAwareRouterPolicy:
 
 
 def build_apex_safe_router(fire_thresh: float = 0.45, device: str = "cpu") -> OcclusionAwareRouterPolicy:
-    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens4`/`Ens3` clean + warm `Trinity_GRU` occluded)."""
+    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens4`/`Ens3` clean + warm `OMEGA_v2_GRU`/`Trinity_GRU` occluded)."""
     preset = "mappo_ens4" if Path("models/checkpoints/best_m17_mappo_8p.pt").exists() else "mappo_ens3"
+    fb = (
+        "models/checkpoints/best_omega_v2_mappo_gru.pt"
+        if Path("models/checkpoints/best_omega_v2_mappo_gru.pt").exists()
+        else "models/checkpoints/best_trinity_gru.pt"
+    )
     return OcclusionAwareRouterPolicy(
         primary_preset=preset,
-        fallback_ckpt="models/checkpoints/best_trinity_gru.pt",
+        fallback_ckpt=fb,
         fire_thresh=fire_thresh,
         device=device,
     )

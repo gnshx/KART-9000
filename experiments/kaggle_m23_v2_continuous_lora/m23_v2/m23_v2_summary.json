@@ -1,0 +1,703 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "specialists": [
+    "MAPPO_S202",
+    "TRINITY_GRU",
+    "LEAGUE_GRU",
+    "VEC_PPO_V2"
+  ],
+  "train_payoff_8x4": {
+    "duel_clean": {
+      "MAPPO_S202": 0.861,
+      "TRINITY_GRU": 0.19,
+      "LEAGUE_GRU": 1.383,
+      "VEC_PPO_V2": 0.861
+    },
+    "duel_noisy": {
+      "MAPPO_S202": -0.631,
+      "TRINITY_GRU": 0.772,
+      "LEAGUE_GRU": 1.062,
+      "VEC_PPO_V2": -0.285
+    },
+    "duel_drop50": {
+      "MAPPO_S202": -1.028,
+      "TRINITY_GRU": 0.857,
+      "LEAGUE_GRU": 1.037,
+      "VEC_PPO_V2": -0.118
+    },
+    "duel_slippery": {
+      "MAPPO_S202": -0.533,
+      "TRINITY_GRU": 0.172,
+      "LEAGUE_GRU": 0.439,
+      "VEC_PPO_V2": -0.589
+    },
+    "ffa4_clean": {
+      "MAPPO_S202": -0.787,
+      "TRINITY_GRU": -0.982,
+      "LEAGUE_GRU": -0.964,
+      "VEC_PPO_V2": -1.068
+    },
+    "ffa4_noisy": {
+      "MAPPO_S202": -1.435,
+      "TRINITY_GRU": -1.417,
+      "LEAGUE_GRU": -1.228,
+      "VEC_PPO_V2": -1.966
+    },
+    "crowd8_clean": {
+      "MAPPO_S202": -0.904,
+      "TRINITY_GRU": -1.271,
+      "LEAGUE_GRU": -1.488,
+      "VEC_PPO_V2": -1.17
+    },
+    "crowd8_hard": {
+      "MAPPO_S202": -2.068,
+      "TRINITY_GRU": -1.593,
+      "LEAGUE_GRU": -1.831,
+      "VEC_PPO_V2": -2.177
+    }
+  },
+  "train_oracle": {
+    "duel_clean": "LEAGUE_GRU",
+    "duel_noisy": "LEAGUE_GRU",
+    "duel_drop50": "LEAGUE_GRU",
+    "duel_slippery": "LEAGUE_GRU",
+    "ffa4_clean": "MAPPO_S202",
+    "ffa4_noisy": "LEAGUE_GRU",
+    "crowd8_clean": "MAPPO_S202",
+    "crowd8_hard": "TRINITY_GRU"
+  },
+  "test_payoff_16x4": {
+    "u01_d_drop12": {
+      "MAPPO_S202": 0.423,
+      "TRINITY_GRU": 0.879,
+      "LEAGUE_GRU": 0.818,
+      "VEC_PPO_V2": -0.775
+    },
+    "u02_d_drop22": {
+      "MAPPO_S202": -0.886,
+      "TRINITY_GRU": 0.689,
+      "LEAGUE_GRU": 0.113,
+      "VEC_PPO_V2": -0.028
+    },
+    "u03_d_drop38": {
+      "MAPPO_S202": -1.011,
+      "TRINITY_GRU": 0.657,
+      "LEAGUE_GRU": 0.555,
+      "VEC_PPO_V2": -0.835
+    },
+    "u04_d_drop58": {
+      "MAPPO_S202": -1.492,
+      "TRINITY_GRU": -0.156,
+      "LEAGUE_GRU": 0.537,
+      "VEC_PPO_V2": -1.209
+    },
+    "u05_d_slip_obs9": {
+      "MAPPO_S202": 0.032,
+      "TRINITY_GRU": 0.276,
+      "LEAGUE_GRU": 0.821,
+      "VEC_PPO_V2": 0.362
+    },
+    "u06_d_slip_obs15": {
+      "MAPPO_S202": 0.414,
+      "TRINITY_GRU": 0.327,
+      "LEAGUE_GRU": 0.887,
+      "VEC_PPO_V2": -0.709
+    },
+    "u07_t3_clean": {
+      "MAPPO_S202": -0.624,
+      "TRINITY_GRU": -1.026,
+      "LEAGUE_GRU": -0.594,
+      "VEC_PPO_V2": -0.593
+    },
+    "u08_t3_drop42": {
+      "MAPPO_S202": -1.586,
+      "TRINITY_GRU": -0.449,
+      "LEAGUE_GRU": -0.527,
+      "VEC_PPO_V2": -1.712
+    },
+    "u09_f4_drop18": {
+      "MAPPO_S202": -1.468,
+      "TRINITY_GRU": -0.291,
+      "LEAGUE_GRU": -0.782,
+      "VEC_PPO_V2": -1.225
+    },
+    "u10_f4_drop52": {
+      "MAPPO_S202": -1.977,
+      "TRINITY_GRU": -0.541,
+      "LEAGUE_GRU": -0.759,
+      "VEC_PPO_V2": -2.078
+    },
+    "u11_f5_clean": {
+      "MAPPO_S202": -1.402,
+      "TRINITY_GRU": -0.532,
+      "LEAGUE_GRU": -0.614,
+      "VEC_PPO_V2": -1.057
+    },
+    "u12_f5_drop36": {
+      "MAPPO_S202": -1.93,
+      "TRINITY_GRU": -0.968,
+      "LEAGUE_GRU": -1.446,
+      "VEC_PPO_V2": -1.846
+    },
+    "u13_f6_clean": {
+      "MAPPO_S202": -1.562,
+      "TRINITY_GRU": -0.815,
+      "LEAGUE_GRU": -1.599,
+      "VEC_PPO_V2": -0.908
+    },
+    "u14_f6_drop48": {
+      "MAPPO_S202": -2.039,
+      "TRINITY_GRU": -1.236,
+      "LEAGUE_GRU": -1.681,
+      "VEC_PPO_V2": -2.108
+    },
+    "u15_c7_drop25": {
+      "MAPPO_S202": -2.107,
+      "TRINITY_GRU": -1.062,
+      "LEAGUE_GRU": -1.662,
+      "VEC_PPO_V2": -1.952
+    },
+    "u16_c8_drop15_o14": {
+      "MAPPO_S202": -1.594,
+      "TRINITY_GRU": -1.144,
+      "LEAGUE_GRU": -1.225,
+      "VEC_PPO_V2": -1.253
+    }
+  },
+  "test_oracle": {
+    "u01_d_drop12": "TRINITY_GRU",
+    "u02_d_drop22": "TRINITY_GRU",
+    "u03_d_drop38": "TRINITY_GRU",
+    "u04_d_drop58": "LEAGUE_GRU",
+    "u05_d_slip_obs9": "LEAGUE_GRU",
+    "u06_d_slip_obs15": "LEAGUE_GRU",
+    "u07_t3_clean": "VEC_PPO_V2",
+    "u08_t3_drop42": "TRINITY_GRU",
+    "u09_f4_drop18": "TRINITY_GRU",
+    "u10_f4_drop52": "TRINITY_GRU",
+    "u11_f5_clean": "TRINITY_GRU",
+    "u12_f5_drop36": "TRINITY_GRU",
+    "u13_f6_clean": "TRINITY_GRU",
+    "u14_f6_drop48": "TRINITY_GRU",
+    "u15_c7_drop25": "TRINITY_GRU",
+    "u16_c8_drop15_o14": "TRINITY_GRU"
+  },
+  "fixed_unseen_avg": {
+    "MAPPO_S202": -1.176,
+    "TRINITY_GRU": -0.337,
+    "LEAGUE_GRU": -0.447,
+    "VEC_PPO_V2": -1.12
+  },
+  "best_fixed": {
+    "name": "TRINITY_GRU",
+    "avg_rew": -0.337
+  },
+  "oracle_unseen_avg": -0.198,
+  "l06_tiny_mlp": {
+    "name": "L06_TinyMLP_4x32",
+    "unseen_oracle_acc": 0.25,
+    "unseen_avg_rew": -0.48,
+    "regret_vs_oracle": 0.282,
+    "delta_vs_best_fixed": -0.143
+  },
+  "pre_sft": {
+    "tag": "pre_sft",
+    "unseen_avg_rew": -1.176,
+    "unseen_oracle_acc": 0.0,
+    "regret_vs_oracle": 0.978,
+    "delta_vs_best_fixed": -0.839,
+    "json_valid": 1.0,
+    "p50_ms": 1939.2,
+    "p95_ms": 2690.8,
+    "by_scenario": {
+      "u01_d_drop12": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": 0.423,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"obstacles\"}"
+      },
+      "u02_d_drop22": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.886,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"vision_drop\"}"
+      },
+      "u03_d_drop38": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.011,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short.\"}"
+      },
+      "u04_d_drop58": {
+        "picked": "MAPPO_S202",
+        "oracle": "LEAGUE_GRU",
+        "rew": -1.492,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short\"}"
+      },
+      "u05_d_slip_obs9": {
+        "picked": "MAPPO_S202",
+        "oracle": "LEAGUE_GRU",
+        "rew": 0.032,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"slippery & obstacles\"}"
+      },
+      "u06_d_slip_obs15": {
+        "picked": "MAPPO_S202",
+        "oracle": "LEAGUE_GRU",
+        "rew": 0.414,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"vision_drop\"}"
+      },
+      "u07_t3_clean": {
+        "picked": "MAPPO_S202",
+        "oracle": "VEC_PPO_V2",
+        "rew": -0.624,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short.\"}"
+      },
+      "u08_t3_drop42": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.586,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short\"}"
+      },
+      "u09_f4_drop18": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.468,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"obstacles\"}"
+      },
+      "u10_f4_drop52": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.977,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"vision_drop\"}"
+      },
+      "u11_f5_clean": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.402,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short.\"}"
+      },
+      "u12_f5_drop36": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.93,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short\"}"
+      },
+      "u13_f6_clean": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.562,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"obstacles\"}"
+      },
+      "u14_f6_drop48": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -2.039,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"vision_drop\"}"
+      },
+      "u15_c7_drop25": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -2.107,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short.\"}"
+      },
+      "u16_c8_drop15_o14": {
+        "picked": "MAPPO_S202",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.594,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"MAPPO_S202\", \"reason\": \"short\"}"
+      }
+    }
+  },
+  "after_sft": {
+    "tag": "after_sft",
+    "unseen_avg_rew": -0.314,
+    "unseen_oracle_acc": 0.5,
+    "regret_vs_oracle": 0.116,
+    "delta_vs_best_fixed": 0.023,
+    "json_valid": 1.0,
+    "p50_ms": 2100.6,
+    "p95_ms": 2201.1,
+    "by_scenario": {
+      "u01_d_drop12": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": 0.818,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+      },
+      "u02_d_drop22": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": 0.113,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+      },
+      "u03_d_drop38": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": 0.555,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+      },
+      "u04_d_drop58": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "LEAGUE_GRU",
+        "rew": 0.537,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_drop58\"}"
+      },
+      "u05_d_slip_obs9": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "LEAGUE_GRU",
+        "rew": 0.821,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+      },
+      "u06_d_slip_obs15": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "LEAGUE_GRU",
+        "rew": 0.887,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+      },
+      "u07_t3_clean": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "VEC_PPO_V2",
+        "rew": -0.594,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_clean\"}"
+      },
+      "u08_t3_drop42": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.527,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_noisy\"}"
+      },
+      "u09_f4_drop18": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.782,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa4_noisy\"}"
+      },
+      "u10_f4_drop52": {
+        "picked": "TRINITY_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.541,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"ffa4_noisy\"}"
+      },
+      "u11_f5_clean": {
+        "picked": "TRINITY_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.532,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd5_hard\"}"
+      },
+      "u12_f5_drop36": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.446,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd5_noisy\"}"
+      },
+      "u13_f6_clean": {
+        "picked": "TRINITY_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -0.815,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+      },
+      "u14_f6_drop48": {
+        "picked": "TRINITY_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.236,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+      },
+      "u15_c7_drop25": {
+        "picked": "TRINITY_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.062,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd7_hard\"}"
+      },
+      "u16_c8_drop15_o14": {
+        "picked": "LEAGUE_GRU",
+        "oracle": "TRINITY_GRU",
+        "rew": -1.225,
+        "json_ok": true,
+        "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd8_hard\"}"
+      }
+    }
+  },
+  "after_grpo_rounds": [
+    {
+      "tag": "after_grpo_r1",
+      "unseen_avg_rew": -0.314,
+      "unseen_oracle_acc": 0.5,
+      "regret_vs_oracle": 0.116,
+      "delta_vs_best_fixed": 0.023,
+      "json_valid": 1.0,
+      "p50_ms": 2084.6,
+      "p95_ms": 2192.5,
+      "by_scenario": {
+        "u01_d_drop12": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.818,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u02_d_drop22": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.113,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u03_d_drop38": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.555,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u04_d_drop58": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.537,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_drop58\"}"
+        },
+        "u05_d_slip_obs9": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.821,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u06_d_slip_obs15": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.887,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u07_t3_clean": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "VEC_PPO_V2",
+          "rew": -0.594,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_clean\"}"
+        },
+        "u08_t3_drop42": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.527,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_noisy\"}"
+        },
+        "u09_f4_drop18": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.782,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa4_noisy\"}"
+        },
+        "u10_f4_drop52": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.541,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"ffa4_noisy\"}"
+        },
+        "u11_f5_clean": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.532,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd5_hard\"}"
+        },
+        "u12_f5_drop36": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.446,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd5_noisy\"}"
+        },
+        "u13_f6_clean": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.815,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+        },
+        "u14_f6_drop48": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.236,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+        },
+        "u15_c7_drop25": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.062,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd7_hard\"}"
+        },
+        "u16_c8_drop15_o14": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.225,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd8_hard\"}"
+        }
+      }
+    },
+    {
+      "tag": "after_grpo_r2",
+      "unseen_avg_rew": -0.314,
+      "unseen_oracle_acc": 0.5,
+      "regret_vs_oracle": 0.116,
+      "delta_vs_best_fixed": 0.023,
+      "json_valid": 1.0,
+      "p50_ms": 2093.3,
+      "p95_ms": 2167.9,
+      "by_scenario": {
+        "u01_d_drop12": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.818,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u02_d_drop22": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.113,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u03_d_drop38": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": 0.555,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u04_d_drop58": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.537,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_drop58\"}"
+        },
+        "u05_d_slip_obs9": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.821,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u06_d_slip_obs15": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "LEAGUE_GRU",
+          "rew": 0.887,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"duel_noisy\"}"
+        },
+        "u07_t3_clean": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "VEC_PPO_V2",
+          "rew": -0.594,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_clean\"}"
+        },
+        "u08_t3_drop42": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.527,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa3_noisy\"}"
+        },
+        "u09_f4_drop18": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.782,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"ffa4_noisy\"}"
+        },
+        "u10_f4_drop52": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.541,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"ffa4_noisy\"}"
+        },
+        "u11_f5_clean": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.532,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd5_hard\"}"
+        },
+        "u12_f5_drop36": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.446,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd5_noisy\"}"
+        },
+        "u13_f6_clean": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -0.815,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+        },
+        "u14_f6_drop48": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.236,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd6_hard\"}"
+        },
+        "u15_c7_drop25": {
+          "picked": "TRINITY_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.062,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"TRINITY_GRU\", \"reason\": \"crowd7_hard\"}"
+        },
+        "u16_c8_drop15_o14": {
+          "picked": "LEAGUE_GRU",
+          "oracle": "TRINITY_GRU",
+          "rew": -1.225,
+          "json_ok": true,
+          "raw": "{\"specialist\": \"LEAGUE_GRU\", \"reason\": \"crowd8_hard\"}"
+        }
+      }
+    }
+  ],
+  "elapsed_s": 1207.3,
+  "gpu_name": "Tesla T4"
+}

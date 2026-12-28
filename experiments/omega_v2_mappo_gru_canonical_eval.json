@@ -1,0 +1,179 @@
+{
+  "elapsed_s": 155.25,
+  "duels": {
+    "OMEGA_v2_GRU vs VecPPO_v2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.68,
+        "ci95_low": 0.59,
+        "ci95_high": 0.77
+      },
+      "combat_wr": {
+        "mean": 0.66,
+        "ci95_low": 0.57,
+        "ci95_high": 0.75
+      },
+      "elims": "311-269",
+      "slow_pct": 6.21
+    },
+    "OMEGA_v2_GRU vs Trinity_GRU": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.595,
+        "ci95_low": 0.52,
+        "ci95_high": 0.67
+      },
+      "combat_wr": {
+        "mean": 0.565,
+        "ci95_low": 0.48,
+        "ci95_high": 0.655
+      },
+      "elims": "295-267",
+      "slow_pct": 5.7
+    },
+    "OMEGA_v2_GRU vs MAPPO_s202": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.46,
+        "ci95_low": 0.36,
+        "ci95_high": 0.56
+      },
+      "combat_wr": {
+        "mean": 0.53,
+        "ci95_low": 0.435,
+        "ci95_high": 0.625
+      },
+      "elims": "286-278",
+      "slow_pct": 5.55
+    },
+    "OMEGA_v2_GRU vs MAPPO_8P": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.52,
+        "ci95_low": 0.42,
+        "ci95_high": 0.61
+      },
+      "combat_wr": {
+        "mean": 0.48,
+        "ci95_low": 0.375,
+        "ci95_high": 0.5751
+      },
+      "elims": "288-276",
+      "slow_pct": 6.2
+    },
+    "OMEGA_v2_GRU vs MAPPO_Ens4": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.48,
+        "ci95_low": 0.38,
+        "ci95_high": 0.58
+      },
+      "combat_wr": {
+        "mean": 0.465,
+        "ci95_low": 0.365,
+        "ci95_high": 0.565
+      },
+      "elims": "286-287",
+      "slow_pct": 4.82
+    },
+    "OMEGA_v2_GRU vs Guided+ARv2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.96,
+        "ci95_low": 0.92,
+        "ci95_high": 0.99
+      },
+      "combat_wr": {
+        "mean": 0.97,
+        "ci95_low": 0.93,
+        "ci95_high": 1.0
+      },
+      "elims": "231-20",
+      "slow_pct": 5.02
+    }
+  },
+  "drop50_vs_guided": {
+    "OMEGA_v2_GRU": {
+      "games": 60,
+      "reward_wr": {
+        "mean": 0.9583,
+        "ci95_low": 0.9083,
+        "ci95_high": 1.0
+      },
+      "combat_wr": {
+        "mean": 0.975,
+        "ci95_low": 0.9333,
+        "ci95_high": 1.0
+      },
+      "elims": "105-15",
+      "slow_pct": 5.39
+    },
+    "Trinity_GRU": {
+      "games": 60,
+      "reward_wr": {
+        "mean": 0.875,
+        "ci95_low": 0.7833,
+        "ci95_high": 0.95
+      },
+      "combat_wr": {
+        "mean": 0.9333,
+        "ci95_low": 0.85,
+        "ci95_high": 1.0
+      },
+      "elims": "120-15",
+      "slow_pct": 6.08
+    }
+  },
+  "ffa_4p_apex": {
+    "OMEGA_v2_GRU": {
+      "win_rate": 0.2,
+      "mean_placement": 2.7,
+      "avg_reward": 27.285,
+      "elims": 354,
+      "deaths": 372,
+      "slow_pct": 7.69
+    },
+    "MAPPO_Ens4": {
+      "win_rate": 0.37,
+      "mean_placement": 2.06,
+      "avg_reward": 36.194,
+      "elims": 411,
+      "deaths": 354,
+      "slow_pct": 5.8
+    },
+    "MAPPO_8P": {
+      "win_rate": 0.32,
+      "mean_placement": 2.38,
+      "avg_reward": 31.058,
+      "elims": 369,
+      "deaths": 362,
+      "slow_pct": 7.26
+    },
+    "Trinity_GRU": {
+      "win_rate": 0.11,
+      "mean_placement": 2.86,
+      "avg_reward": 24.893,
+      "elims": 326,
+      "deaths": 372,
+      "slow_pct": 8.0
+    }
+  },
+  "arena_v25_omega_v2": {
+    "open_ring": {
+      "wr": 0.9,
+      "elims": "86-7"
+    },
+    "corridors": {
+      "wr": 0.9,
+      "elims": "64-11"
+    },
+    "central_pillar": {
+      "wr": 0.95,
+      "elims": "75-12"
+    },
+    "gauntlet": {
+      "wr": 0.875,
+      "elims": "71-6"
+    }
+  }
+}
