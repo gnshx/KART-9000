@@ -1,0 +1,215 @@
+{
+  "model": "Arena25_MAPPO_CTDE(38->512, critic=152->512)",
+  "device": "Tesla T4",
+  "steps": 15990784,
+  "elapsed_s": 2700.3,
+  "pre": {
+    "by_map": {
+      "open_ring": 0.3906,
+      "corridors": 0.3438,
+      "central_pillar": 0.4219,
+      "gauntlet": 0.4844
+    },
+    "avg_2p_maps": 0.4102,
+    "4p_mixed_wr": 0.1094,
+    "score": 0.2748
+  },
+  "best": {
+    "by_map": {
+      "open_ring": 0.9219,
+      "corridors": 0.9375,
+      "central_pillar": 0.875,
+      "gauntlet": 0.7344
+    },
+    "avg_2p_maps": 0.8672,
+    "4p_mixed_wr": 0.4688,
+    "score": 0.6879,
+    "upd": 880,
+    "steps": 14417920,
+    "elapsed_s": 2409.7
+  },
+  "history": [
+    {
+      "by_map": {
+        "open_ring": 0.625,
+        "corridors": 0.5781,
+        "central_pillar": 0.75,
+        "gauntlet": 0.5781
+      },
+      "avg_2p_maps": 0.6328,
+      "4p_mixed_wr": 0.375,
+      "score": 0.5168,
+      "upd": 80,
+      "steps": 1310720,
+      "elapsed_s": 283.3
+    },
+    {
+      "by_map": {
+        "open_ring": 0.6406,
+        "corridors": 0.7969,
+        "central_pillar": 0.75,
+        "gauntlet": 0.75
+      },
+      "avg_2p_maps": 0.7344,
+      "4p_mixed_wr": 0.3281,
+      "score": 0.5516,
+      "upd": 160,
+      "steps": 2621440,
+      "elapsed_s": 502.2
+    },
+    {
+      "by_map": {
+        "open_ring": 0.6562,
+        "corridors": 0.6562,
+        "central_pillar": 0.7969,
+        "gauntlet": 0.6562
+      },
+      "avg_2p_maps": 0.6914,
+      "4p_mixed_wr": 0.4062,
+      "score": 0.5631,
+      "upd": 240,
+      "steps": 3932160,
+      "elapsed_s": 717.2
+    },
+    {
+      "by_map": {
+        "open_ring": 0.6875,
+        "corridors": 0.7656,
+        "central_pillar": 0.8281,
+        "gauntlet": 0.7188
+      },
+      "avg_2p_maps": 0.75,
+      "4p_mixed_wr": 0.4062,
+      "score": 0.5953,
+      "upd": 320,
+      "steps": 5242880,
+      "elapsed_s": 929.2
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7656,
+        "corridors": 0.8281,
+        "central_pillar": 0.875,
+        "gauntlet": 0.7344
+      },
+      "avg_2p_maps": 0.8008,
+      "4p_mixed_wr": 0.4531,
+      "score": 0.6443,
+      "upd": 400,
+      "steps": 6553600,
+      "elapsed_s": 1141.1
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7344,
+        "corridors": 0.7656,
+        "central_pillar": 0.7344,
+        "gauntlet": 0.7969
+      },
+      "avg_2p_maps": 0.7578,
+      "4p_mixed_wr": 0.4531,
+      "score": 0.6207,
+      "upd": 480,
+      "steps": 7864320,
+      "elapsed_s": 1352.6
+    },
+    {
+      "by_map": {
+        "open_ring": 0.75,
+        "corridors": 0.7656,
+        "central_pillar": 0.8281,
+        "gauntlet": 0.8438
+      },
+      "avg_2p_maps": 0.7969,
+      "4p_mixed_wr": 0.3906,
+      "score": 0.6141,
+      "upd": 560,
+      "steps": 9175040,
+      "elapsed_s": 1563.4
+    },
+    {
+      "by_map": {
+        "open_ring": 0.8125,
+        "corridors": 0.7656,
+        "central_pillar": 0.8438,
+        "gauntlet": 0.7188
+      },
+      "avg_2p_maps": 0.7852,
+      "4p_mixed_wr": 0.4375,
+      "score": 0.6287,
+      "upd": 640,
+      "steps": 10485760,
+      "elapsed_s": 1774.4
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7969,
+        "corridors": 0.875,
+        "central_pillar": 0.7656,
+        "gauntlet": 0.7656
+      },
+      "avg_2p_maps": 0.8008,
+      "4p_mixed_wr": 0.3594,
+      "score": 0.6021,
+      "upd": 720,
+      "steps": 11796480,
+      "elapsed_s": 1986.3
+    },
+    {
+      "by_map": {
+        "open_ring": 0.8281,
+        "corridors": 0.8594,
+        "central_pillar": 0.7812,
+        "gauntlet": 0.8125
+      },
+      "avg_2p_maps": 0.8203,
+      "4p_mixed_wr": 0.3906,
+      "score": 0.627,
+      "upd": 800,
+      "steps": 13107200,
+      "elapsed_s": 2198.2
+    },
+    {
+      "by_map": {
+        "open_ring": 0.9219,
+        "corridors": 0.9375,
+        "central_pillar": 0.875,
+        "gauntlet": 0.7344
+      },
+      "avg_2p_maps": 0.8672,
+      "4p_mixed_wr": 0.4688,
+      "score": 0.6879,
+      "upd": 880,
+      "steps": 14417920,
+      "elapsed_s": 2409.7
+    },
+    {
+      "by_map": {
+        "open_ring": 0.8281,
+        "corridors": 0.8438,
+        "central_pillar": 0.7656,
+        "gauntlet": 0.7812
+      },
+      "avg_2p_maps": 0.8047,
+      "4p_mixed_wr": 0.4375,
+      "score": 0.6395,
+      "upd": 960,
+      "steps": 15728640,
+      "elapsed_s": 2624.0
+    },
+    {
+      "by_map": {
+        "open_ring": 0.8438,
+        "corridors": 0.7812,
+        "central_pillar": 0.8438,
+        "gauntlet": 0.7812
+      },
+      "avg_2p_maps": 0.8125,
+      "4p_mixed_wr": 0.5,
+      "score": 0.6719,
+      "upd": 976,
+      "steps": 15990784,
+      "elapsed_s": 2700.3
+    }
+  ]
+}
