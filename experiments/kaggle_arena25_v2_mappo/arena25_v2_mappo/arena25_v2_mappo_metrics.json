@@ -1,0 +1,290 @@
+{
+  "model": "Arena25_MAPPO_CTDE(38->512, critic=152->512)",
+  "device": "Tesla T4",
+  "steps": 31997952,
+  "elapsed_s": 5137.4,
+  "pre": {
+    "by_map": {
+      "open_ring": 0.4531,
+      "corridors": 0.4219,
+      "central_pillar": 0.4375,
+      "gauntlet": 0.3125
+    },
+    "avg_2p_maps": 0.4062,
+    "min_map_wr": 0.3125,
+    "4p_mixed_wr": 0.2031,
+    "score": 0.3117
+  },
+  "best": {
+    "by_map": {
+      "open_ring": 0.8281,
+      "corridors": 0.875,
+      "central_pillar": 0.8438,
+      "gauntlet": 0.8281
+    },
+    "avg_2p_maps": 0.8438,
+    "min_map_wr": 0.8281,
+    "4p_mixed_wr": 0.4062,
+    "score": 0.6867,
+    "upd": 1680,
+    "steps": 27525120,
+    "elapsed_s": 4406.5
+  },
+  "history": [
+    {
+      "by_map": {
+        "open_ring": 0.5312,
+        "corridors": 0.625,
+        "central_pillar": 0.6406,
+        "gauntlet": 0.5938
+      },
+      "avg_2p_maps": 0.5977,
+      "min_map_wr": 0.5312,
+      "4p_mixed_wr": 0.4375,
+      "score": 0.525,
+      "upd": 120,
+      "steps": 1966080,
+      "elapsed_s": 376.5
+    },
+    {
+      "by_map": {
+        "open_ring": 0.5625,
+        "corridors": 0.6719,
+        "central_pillar": 0.7188,
+        "gauntlet": 0.6094
+      },
+      "avg_2p_maps": 0.6406,
+      "min_map_wr": 0.5625,
+      "4p_mixed_wr": 0.3438,
+      "score": 0.5172,
+      "upd": 240,
+      "steps": 3932160,
+      "elapsed_s": 690.6
+    },
+    {
+      "by_map": {
+        "open_ring": 0.5469,
+        "corridors": 0.6875,
+        "central_pillar": 0.7812,
+        "gauntlet": 0.6094
+      },
+      "avg_2p_maps": 0.6562,
+      "min_map_wr": 0.5469,
+      "4p_mixed_wr": 0.3438,
+      "score": 0.5195,
+      "upd": 360,
+      "steps": 5898240,
+      "elapsed_s": 1001.8
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7344,
+        "corridors": 0.7031,
+        "central_pillar": 0.7344,
+        "gauntlet": 0.6875
+      },
+      "avg_2p_maps": 0.7148,
+      "min_map_wr": 0.6875,
+      "4p_mixed_wr": 0.3281,
+      "score": 0.5727,
+      "upd": 480,
+      "steps": 7864320,
+      "elapsed_s": 1312.9
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7969,
+        "corridors": 0.7188,
+        "central_pillar": 0.8594,
+        "gauntlet": 0.7188
+      },
+      "avg_2p_maps": 0.7734,
+      "min_map_wr": 0.7188,
+      "4p_mixed_wr": 0.4219,
+      "score": 0.6367,
+      "upd": 600,
+      "steps": 9830400,
+      "elapsed_s": 1621.1
+    },
+    {
+      "by_map": {
+        "open_ring": 0.75,
+        "corridors": 0.7969,
+        "central_pillar": 0.7969,
+        "gauntlet": 0.7969
+      },
+      "avg_2p_maps": 0.7852,
+      "min_map_wr": 0.75,
+      "4p_mixed_wr": 0.4375,
+      "score": 0.6547,
+      "upd": 720,
+      "steps": 11796480,
+      "elapsed_s": 1932.7
+    },
+    {
+      "by_map": {
+        "open_ring": 0.75,
+        "corridors": 0.7188,
+        "central_pillar": 0.7812,
+        "gauntlet": 0.7812
+      },
+      "avg_2p_maps": 0.7578,
+      "min_map_wr": 0.7188,
+      "4p_mixed_wr": 0.4531,
+      "score": 0.6414,
+      "upd": 840,
+      "steps": 13762560,
+      "elapsed_s": 2244.7
+    },
+    {
+      "by_map": {
+        "open_ring": 0.75,
+        "corridors": 0.8438,
+        "central_pillar": 0.7969,
+        "gauntlet": 0.8125
+      },
+      "avg_2p_maps": 0.8008,
+      "min_map_wr": 0.75,
+      "4p_mixed_wr": 0.4375,
+      "score": 0.6609,
+      "upd": 960,
+      "steps": 15728640,
+      "elapsed_s": 2556.4
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7344,
+        "corridors": 0.9062,
+        "central_pillar": 0.7969,
+        "gauntlet": 0.7344
+      },
+      "avg_2p_maps": 0.793,
+      "min_map_wr": 0.7344,
+      "4p_mixed_wr": 0.4062,
+      "score": 0.643,
+      "upd": 1080,
+      "steps": 17694720,
+      "elapsed_s": 2865.9
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7812,
+        "corridors": 0.875,
+        "central_pillar": 0.8438,
+        "gauntlet": 0.7344
+      },
+      "avg_2p_maps": 0.8086,
+      "min_map_wr": 0.7344,
+      "4p_mixed_wr": 0.4531,
+      "score": 0.6656,
+      "upd": 1200,
+      "steps": 19660800,
+      "elapsed_s": 3172.6
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7188,
+        "corridors": 0.7969,
+        "central_pillar": 0.8438,
+        "gauntlet": 0.7812
+      },
+      "avg_2p_maps": 0.7852,
+      "min_map_wr": 0.7188,
+      "4p_mixed_wr": 0.3594,
+      "score": 0.6195,
+      "upd": 1320,
+      "steps": 21626880,
+      "elapsed_s": 3479.3
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7969,
+        "corridors": 0.7656,
+        "central_pillar": 0.8594,
+        "gauntlet": 0.7969
+      },
+      "avg_2p_maps": 0.8047,
+      "min_map_wr": 0.7656,
+      "4p_mixed_wr": 0.4844,
+      "score": 0.6828,
+      "upd": 1440,
+      "steps": 23592960,
+      "elapsed_s": 3788.3
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7812,
+        "corridors": 0.8438,
+        "central_pillar": 0.7969,
+        "gauntlet": 0.8281
+      },
+      "avg_2p_maps": 0.8125,
+      "min_map_wr": 0.7812,
+      "4p_mixed_wr": 0.3125,
+      "score": 0.6297,
+      "upd": 1560,
+      "steps": 25559040,
+      "elapsed_s": 4098.7
+    },
+    {
+      "by_map": {
+        "open_ring": 0.8281,
+        "corridors": 0.875,
+        "central_pillar": 0.8438,
+        "gauntlet": 0.8281
+      },
+      "avg_2p_maps": 0.8438,
+      "min_map_wr": 0.8281,
+      "4p_mixed_wr": 0.4062,
+      "score": 0.6867,
+      "upd": 1680,
+      "steps": 27525120,
+      "elapsed_s": 4406.5
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7344,
+        "corridors": 0.875,
+        "central_pillar": 0.8125,
+        "gauntlet": 0.7188
+      },
+      "avg_2p_maps": 0.7852,
+      "min_map_wr": 0.7188,
+      "4p_mixed_wr": 0.3594,
+      "score": 0.6195,
+      "upd": 1800,
+      "steps": 29491200,
+      "elapsed_s": 4714.7
+    },
+    {
+      "by_map": {
+        "open_ring": 0.75,
+        "corridors": 0.8594,
+        "central_pillar": 0.8125,
+        "gauntlet": 0.7656
+      },
+      "avg_2p_maps": 0.7969,
+      "min_map_wr": 0.75,
+      "4p_mixed_wr": 0.4531,
+      "score": 0.6648,
+      "upd": 1920,
+      "steps": 31457280,
+      "elapsed_s": 5022.2
+    },
+    {
+      "by_map": {
+        "open_ring": 0.7969,
+        "corridors": 0.7656,
+        "central_pillar": 0.7344,
+        "gauntlet": 0.75
+      },
+      "avg_2p_maps": 0.7617,
+      "min_map_wr": 0.7344,
+      "4p_mixed_wr": 0.5156,
+      "score": 0.6687,
+      "upd": 1953,
+      "steps": 31997952,
+      "elapsed_s": 5137.3
+    }
+  ]
+}
