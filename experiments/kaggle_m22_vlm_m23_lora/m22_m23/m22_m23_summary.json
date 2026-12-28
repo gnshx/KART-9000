@@ -1,0 +1,354 @@
+{
+  "gpu_name": "Tesla T4",
+  "m22_qwen_vl_3b": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "frames": 24,
+    "json_valid_rate": 1.0,
+    "enemy_visible": {
+      "acc": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "tp_fp_fn_tn": [
+        12,
+        12,
+        0,
+        0
+      ]
+    },
+    "pickup_visible": {
+      "acc": 0.75,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_fp_fn_tn": [
+        0,
+        0,
+        6,
+        18
+      ]
+    },
+    "latency_p50_ms": 2999.4,
+    "latency_p95_ms": 3103.3,
+    "elapsed_s": 174.6,
+    "sample_traces": [
+      {
+        "file": "frame_00004.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 9403.4,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "straight",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "```json\n{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"straight\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}\n```"
+      },
+      {
+        "file": "frame_00176.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 3085.0,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "straight",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "```json\n{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"straight\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}\n```"
+      },
+      {
+        "file": "frame_00027.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 2842.3,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}"
+      },
+      {
+        "file": "frame_00109.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 3002.6,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "```json\n{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}\n```"
+      },
+      {
+        "file": "frame_00243.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 2799.3,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}"
+      },
+      {
+        "file": "frame_00047.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 2955.9,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "```json\n{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}\n```"
+      },
+      {
+        "file": "frame_00138.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 2682.3,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}"
+      },
+      {
+        "file": "frame_00184.jpg",
+        "gt_enemy": true,
+        "gt_pickup": false,
+        "ms": 2629.9,
+        "parsed": {
+          "enemy_visible": true,
+          "pickup_visible": false,
+          "action": "left",
+          "fire": false,
+          "reason": "short"
+        },
+        "raw": "{\n  \"enemy_visible\": true,\n  \"pickup_visible\": false,\n  \"action\": \"left\",\n  \"fire\": false,\n  \"reason\": \"short\"\n}"
+      }
+    ]
+  },
+  "m23_qwen_15b_lora_grpo": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "elapsed_s": 284.0,
+    "payoff_matrix_4x4": {
+      "VEC_PPO_V2": {
+        "duel_clean": 0.372,
+        "duel_drop50": -0.323,
+        "crowd_8p": -1.529,
+        "shift_slippery": -0.548
+      },
+      "DISTILLED_VH": {
+        "duel_clean": -0.041,
+        "duel_drop50": -0.772,
+        "crowd_8p": -1.15,
+        "shift_slippery": -0.351
+      },
+      "CHAOS_8P": {
+        "duel_clean": -1.508,
+        "duel_drop50": -1.451,
+        "crowd_8p": -2.175,
+        "shift_slippery": -1.017
+      },
+      "ROBUST_GRU": {
+        "duel_clean": -0.464,
+        "duel_drop50": -0.349,
+        "crowd_8p": -0.609,
+        "shift_slippery": 0.334
+      }
+    },
+    "fixed_avg": {
+      "VEC_PPO_V2": -0.507,
+      "DISTILLED_VH": -0.579,
+      "CHAOS_8P": -1.538,
+      "ROBUST_GRU": -0.272
+    },
+    "oracle_map": {
+      "duel_clean": "VEC_PPO_V2",
+      "duel_drop50": "VEC_PPO_V2",
+      "crowd_8p": "ROBUST_GRU",
+      "shift_slippery": "ROBUST_GRU"
+    },
+    "oracle_avg": -0.057,
+    "pre_sft": {
+      "tag": "pre_sft",
+      "avg_rew": -0.745,
+      "oracle_acc": 0.0,
+      "json_valid": 1.0,
+      "dist": {
+        "DISTILLED_VH": 3,
+        "CHAOS_8P": 1
+      },
+      "by_regime": {
+        "duel_clean": {
+          "picked": "DISTILLED_VH",
+          "oracle": "VEC_PPO_V2",
+          "json_ok": true,
+          "avg_rew": -0.041,
+          "raw": "{\"specialist\": \"DISTILLED_VH\", \"reason\": \"generalist and shift transfer\"}"
+        },
+        "duel_drop50": {
+          "picked": "DISTILLED_VH",
+          "oracle": "VEC_PPO_V2",
+          "json_ok": true,
+          "avg_rew": -0.772,
+          "raw": "{\"specialist\": \"DISTILLED_VH\", \"reason\": \"generalist and shift transfer\"}"
+        },
+        "crowd_8p": {
+          "picked": "DISTILLED_VH",
+          "oracle": "ROBUST_GRU",
+          "json_ok": true,
+          "avg_rew": -1.15,
+          "raw": "{\"specialist\": \"DISTILLED_VH\", \"reason\": \"generalist and shift transfer\"}"
+        },
+        "shift_slippery": {
+          "picked": "CHAOS_8P",
+          "oracle": "ROBUST_GRU",
+          "json_ok": true,
+          "avg_rew": -1.017,
+          "raw": "{\"specialist\": \"CHAOS_8P\", \"reason\": \"slippery\"}"
+        }
+      }
+    },
+    "after_sft": {
+      "tag": "after_sft",
+      "avg_rew": -0.057,
+      "oracle_acc": 1.0,
+      "json_valid": 1.0,
+      "dist": {
+        "VEC_PPO_V2": 2,
+        "ROBUST_GRU": 2
+      },
+      "by_regime": {
+        "duel_clean": {
+          "picked": "VEC_PPO_V2",
+          "oracle": "VEC_PPO_V2",
+          "json_ok": true,
+          "avg_rew": 0.372,
+          "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_clean\"}"
+        },
+        "duel_drop50": {
+          "picked": "VEC_PPO_V2",
+          "oracle": "VEC_PPO_V2",
+          "json_ok": true,
+          "avg_rew": -0.323,
+          "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_drop50\"}"
+        },
+        "crowd_8p": {
+          "picked": "ROBUST_GRU",
+          "oracle": "ROBUST_GRU",
+          "json_ok": true,
+          "avg_rew": -0.609,
+          "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"crowd_8p\"}"
+        },
+        "shift_slippery": {
+          "picked": "ROBUST_GRU",
+          "oracle": "ROBUST_GRU",
+          "json_ok": true,
+          "avg_rew": 0.334,
+          "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"shift_slippery\"}"
+        }
+      }
+    },
+    "after_grpo_rounds": [
+      {
+        "tag": "after_grpo_r1",
+        "avg_rew": -0.057,
+        "oracle_acc": 1.0,
+        "json_valid": 1.0,
+        "dist": {
+          "VEC_PPO_V2": 2,
+          "ROBUST_GRU": 2
+        },
+        "by_regime": {
+          "duel_clean": {
+            "picked": "VEC_PPO_V2",
+            "oracle": "VEC_PPO_V2",
+            "json_ok": true,
+            "avg_rew": 0.372,
+            "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_clean\"}"
+          },
+          "duel_drop50": {
+            "picked": "VEC_PPO_V2",
+            "oracle": "VEC_PPO_V2",
+            "json_ok": true,
+            "avg_rew": -0.323,
+            "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_drop50\"}"
+          },
+          "crowd_8p": {
+            "picked": "ROBUST_GRU",
+            "oracle": "ROBUST_GRU",
+            "json_ok": true,
+            "avg_rew": -0.609,
+            "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"crowd_8p\"}"
+          },
+          "shift_slippery": {
+            "picked": "ROBUST_GRU",
+            "oracle": "ROBUST_GRU",
+            "json_ok": true,
+            "avg_rew": 0.334,
+            "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"shift_slippery\"}"
+          }
+        }
+      },
+      {
+        "tag": "after_grpo_r2",
+        "avg_rew": -0.057,
+        "oracle_acc": 1.0,
+        "json_valid": 1.0,
+        "dist": {
+          "VEC_PPO_V2": 2,
+          "ROBUST_GRU": 2
+        },
+        "by_regime": {
+          "duel_clean": {
+            "picked": "VEC_PPO_V2",
+            "oracle": "VEC_PPO_V2",
+            "json_ok": true,
+            "avg_rew": 0.372,
+            "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_clean\"}"
+          },
+          "duel_drop50": {
+            "picked": "VEC_PPO_V2",
+            "oracle": "VEC_PPO_V2",
+            "json_ok": true,
+            "avg_rew": -0.323,
+            "raw": "{\"specialist\": \"VEC_PPO_V2\", \"reason\": \"duel_drop50\"}"
+          },
+          "crowd_8p": {
+            "picked": "ROBUST_GRU",
+            "oracle": "ROBUST_GRU",
+            "json_ok": true,
+            "avg_rew": -0.609,
+            "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"crowd_8p\"}"
+          },
+          "shift_slippery": {
+            "picked": "ROBUST_GRU",
+            "oracle": "ROBUST_GRU",
+            "json_ok": true,
+            "avg_rew": 0.334,
+            "raw": "{\"specialist\": \"ROBUST_GRU\", \"reason\": \"shift_slippery\"}"
+          }
+        }
+      }
+    ]
+  }
+}

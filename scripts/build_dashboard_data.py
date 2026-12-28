@@ -95,6 +95,9 @@ def main() -> None:
         "robust_gru_eval": load_json("experiments/robust_gru_mix4arch_eval.json"),
         "robust_gru_confirm": load_json("experiments/robust_gru_b5_and_confirm.json"),
         "e2e_screen_stack": load_json("experiments/e2e_screen_stack_bench.json"),
+        "m22_m23_t4": load_json("experiments/kaggle_m22_vlm_m23_lora/m22_m23/m22_m23_summary.json"),
+        "arena_v25_maps": load_json("experiments/arena_v25_unseen_maps.json"),
+        "freespace_bench": load_json("experiments/freespace_real40_bench.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
