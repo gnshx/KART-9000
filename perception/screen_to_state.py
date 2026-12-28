@@ -35,6 +35,7 @@ def mot_state_to_obs_lidar(
     speed_est: float = 0.55,
     default_lidar: float = 0.75,
     enemy_dist_scale: float = 0.60,
+    lidar_override: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Convert a `TemporalMOTTracker.update()` dict into `(obs16, lidar8)` float32 arrays.
 
@@ -83,5 +84,8 @@ def mot_state_to_obs_lidar(
         obs[14] = 1.0
 
     obs[15] = float(np.clip(step_frac, 0.0, 1.0))
-    lidar = np.full(8, float(np.clip(default_lidar, 0.05, 1.0)), dtype=np.float32)
+    if lidar_override is not None and len(lidar_override) == 8:
+        lidar = np.clip(np.asarray(lidar_override, dtype=np.float32), 0.05, 1.0)
+    else:
+        lidar = np.full(8, float(np.clip(default_lidar, 0.05, 1.0)), dtype=np.float32)
     return obs, lidar

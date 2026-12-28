@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from environments.game_adapter.browser_adapter import ACTION_TO_KEYS
+from perception.freespace import estimate_freespace_lidar8
 from perception.screen_to_state import mot_state_to_obs_lidar
 from perception.state_estimation.world_state import WorldState
 from perception.tracking.mot_tracker import TemporalMOTTracker
@@ -41,6 +42,7 @@ def main() -> None:
         help="Action policy behind YOLO11s + TemporalMOTTracker",
     )
     parser.add_argument("--policy-ckpt", type=str, default="models/checkpoints/best_robust_gru.pt")
+    parser.add_argument("--freespace", action="store_true", help="Estimate forward 8-ray wall clearance from frame pixels")
     parser.add_argument("--live", action="store_true", help="Enable keyboard control (private rooms only)")
     parser.add_argument("--device", type=str, default="0")
     parser.add_argument("--max-steps", type=int, default=500)
@@ -148,7 +150,8 @@ def main() -> None:
                     action = (recover_dir * 3 + 0) * 2 + 0  # reverse + alternating turn
                     recover_left -= 1
                 elif gru_policy is not None and torch_mod is not None:
-                    o16, lid8 = mot_state_to_obs_lidar(tws, step_frac=step / max(1, args.max_steps))
+                    lid_ov = estimate_freespace_lidar8(frame) if args.freespace else None
+                    o16, lid8 = mot_state_to_obs_lidar(tws, step_frac=step / max(1, args.max_steps), lidar_override=lid_ov)
                     x_t = torch_mod.from_numpy(featurize_ego(o16, lid8)).unsqueeze(0)
                     action, gru_h = gru_policy.act_greedy(x_t, gru_h)
                 else:
