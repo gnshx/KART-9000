@@ -105,6 +105,8 @@ def main() -> None:
         "m17_mappo_metrics": load_json("experiments/kaggle_m17_mappo_3seed/m17_mappo_3seed/m17_mappo_3seed_metrics.json"),
         "m17_mappo_canonical": load_json("experiments/m17_mappo_3seed_canonical_eval.json"),
         "apex_mix_canonical": load_json("experiments/apex_mix_canonical_eval.json"),
+        "m17_mappo_8p_metrics": load_json("experiments/kaggle_m17_mappo_8p/m17_mappo_8p/m17_mappo_8p_metrics.json"),
+        "m17_mappo_8p_canonical": load_json("experiments/m17_mappo_8p_canonical_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
