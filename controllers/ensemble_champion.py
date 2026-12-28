@@ -91,6 +91,16 @@ class ChampionEnsemblePolicy:
 
 
 MIXED_ARCH_PRESETS: dict[str, tuple[tuple[str, str, float], ...]] = {
+    # #1 ALL-TIME 5-MODEL CTDE ENSEMBLE (`jax_ctde_league_100m_canonical_eval.json`):
+    #   79.0% vs VecPPO_v2 (81% cbt), 65.5% vs OMEGA_v2_GRU, 60.0% vs MAPPO_s202,
+    #   #1 8P FFA Apex WR (21.2%, pl=3.69, +42.31 rew, 391 E)!
+    "mappo_ens5": (
+        ("mlp", "models/checkpoints/best_m17_mappo_s101.pt", 0.15),
+        ("mlp", "models/checkpoints/best_m17_mappo_s202.pt", 0.15),
+        ("mlp", "models/checkpoints/best_m17_mappo_s303.pt", 0.15),
+        ("mlp", "models/checkpoints/best_m17_mappo_8p.pt", 0.15),
+        ("mlp", "models/checkpoints/best_jax_ctde_league_100m.pt", 0.40),
+    ),
     # #1 ALL-TIME CLEAN/MULTI-AGENT 4-MODEL CTDE ENSEMBLE (`m17_mappo_8p_canonical_eval.json`):
     #   80.0% vs VecPPO_v2 (82.0% cbt, 355-269 E, 4.51% slow), 62.0% vs MAPPO_s202,
     #   53.5% vs MAPPO_Ens3, #1 8P placement (3.90) / avg rew (+42.02) / elims (394) / slow (5.0%)!
@@ -259,8 +269,13 @@ class OcclusionAwareRouterPolicy:
 
 
 def build_apex_safe_router(fire_thresh: float = 0.45, device: str = "cpu") -> OcclusionAwareRouterPolicy:
-    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens4`/`Ens3` clean + warm `OMEGA_v2_GRU`/`Trinity_GRU` occluded)."""
-    preset = "mappo_ens4" if Path("models/checkpoints/best_m17_mappo_8p.pt").exists() else "mappo_ens3"
+    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens5`/`Ens4`/`Ens3` clean + warm `OMEGA_v2_GRU`/`Trinity_GRU` occluded)."""
+    if Path("models/checkpoints/best_jax_ctde_league_100m.pt").exists():
+        preset = "mappo_ens5"
+    elif Path("models/checkpoints/best_m17_mappo_8p.pt").exists():
+        preset = "mappo_ens4"
+    else:
+        preset = "mappo_ens3"
     fb = (
         "models/checkpoints/best_omega_v2_mappo_gru.pt"
         if Path("models/checkpoints/best_omega_v2_mappo_gru.pt").exists()

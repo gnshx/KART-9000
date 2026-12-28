@@ -149843,5 +149843,742 @@
       "fires": 9,
       "gru_fallback": "19/40"
     }
+  },
+  "jax_ctde_league_metrics": {
+    "model": "JAX_CTDE_League_100M",
+    "backend": "gpu",
+    "init": "best_m17_mappo_8p.pt",
+    "steps": 99975168,
+    "elapsed_s": 1482.6,
+    "pre": {
+      "4p_wr": 0.4648,
+      "4p_rew": 30.259,
+      "8p_wr": 0.1875,
+      "8p_pl": 3.703,
+      "2p_m202": 0.5781,
+      "2p_vec": 0.7578,
+      "score": 0.4678
+    },
+    "best": {
+      "4p_wr": 0.5625,
+      "4p_rew": 33.96,
+      "8p_wr": 0.2383,
+      "8p_pl": 3.445,
+      "2p_m202": 0.7031,
+      "2p_vec": 0.8086,
+      "score": 0.5535,
+      "upd": 2000,
+      "steps": 65536000,
+      "sps": 66451.0,
+      "elapsed_s": 986.2
+    },
+    "history": [
+      {
+        "4p_wr": 0.4141,
+        "4p_rew": 28.486,
+        "8p_wr": 0.1914,
+        "8p_pl": 3.949,
+        "2p_m202": 0.7148,
+        "2p_vec": 0.8086,
+        "score": 0.4928,
+        "upd": 100,
+        "steps": 3276800,
+        "sps": 30581.0,
+        "elapsed_s": 107.2
+      },
+      {
+        "4p_wr": 0.4062,
+        "4p_rew": 30.556,
+        "8p_wr": 0.1484,
+        "8p_pl": 4.051,
+        "2p_m202": 0.5898,
+        "2p_vec": 0.793,
+        "score": 0.4457,
+        "upd": 200,
+        "steps": 6553600,
+        "sps": 43661.0,
+        "elapsed_s": 150.1
+      },
+      {
+        "4p_wr": 0.4102,
+        "4p_rew": 30.16,
+        "8p_wr": 0.1719,
+        "8p_pl": 3.965,
+        "2p_m202": 0.6797,
+        "2p_vec": 0.7539,
+        "score": 0.4695,
+        "upd": 300,
+        "steps": 9830400,
+        "sps": 50655.0,
+        "elapsed_s": 194.1
+      },
+      {
+        "4p_wr": 0.4531,
+        "4p_rew": 29.916,
+        "8p_wr": 0.1602,
+        "8p_pl": 4.059,
+        "2p_m202": 0.6445,
+        "2p_vec": 0.793,
+        "score": 0.4787,
+        "upd": 400,
+        "steps": 13107200,
+        "sps": 54863.0,
+        "elapsed_s": 238.9
+      },
+      {
+        "4p_wr": 0.4727,
+        "4p_rew": 31.593,
+        "8p_wr": 0.1641,
+        "8p_pl": 4.016,
+        "2p_m202": 0.668,
+        "2p_vec": 0.7969,
+        "score": 0.493,
+        "upd": 500,
+        "steps": 16384000,
+        "sps": 57580.0,
+        "elapsed_s": 284.5
+      },
+      {
+        "4p_wr": 0.4688,
+        "4p_rew": 29.987,
+        "8p_wr": 0.1602,
+        "8p_pl": 3.98,
+        "2p_m202": 0.7031,
+        "2p_vec": 0.7812,
+        "score": 0.4971,
+        "upd": 600,
+        "steps": 19660800,
+        "sps": 59467.0,
+        "elapsed_s": 330.6
+      },
+      {
+        "4p_wr": 0.4453,
+        "4p_rew": 31.335,
+        "8p_wr": 0.1719,
+        "8p_pl": 3.973,
+        "2p_m202": 0.6836,
+        "2p_vec": 0.8164,
+        "score": 0.4922,
+        "upd": 700,
+        "steps": 22937600,
+        "sps": 60828.0,
+        "elapsed_s": 377.1
+      },
+      {
+        "4p_wr": 0.4727,
+        "4p_rew": 32.625,
+        "8p_wr": 0.207,
+        "8p_pl": 3.898,
+        "2p_m202": 0.6914,
+        "2p_vec": 0.8516,
+        "score": 0.5178,
+        "upd": 800,
+        "steps": 26214400,
+        "sps": 61867.0,
+        "elapsed_s": 423.7
+      },
+      {
+        "4p_wr": 0.5156,
+        "4p_rew": 32.757,
+        "8p_wr": 0.2148,
+        "8p_pl": 3.781,
+        "2p_m202": 0.6406,
+        "2p_vec": 0.793,
+        "score": 0.5133,
+        "upd": 900,
+        "steps": 29491200,
+        "sps": 62703.0,
+        "elapsed_s": 470.3
+      },
+      {
+        "4p_wr": 0.4609,
+        "4p_rew": 31.818,
+        "8p_wr": 0.2266,
+        "8p_pl": 3.719,
+        "2p_m202": 0.6367,
+        "2p_vec": 0.7578,
+        "score": 0.4908,
+        "upd": 1000,
+        "steps": 32768000,
+        "sps": 63350.0,
+        "elapsed_s": 517.3
+      },
+      {
+        "4p_wr": 0.4648,
+        "4p_rew": 31.964,
+        "8p_wr": 0.1875,
+        "8p_pl": 3.824,
+        "2p_m202": 0.6523,
+        "2p_vec": 0.8086,
+        "score": 0.4939,
+        "upd": 1100,
+        "steps": 36044800,
+        "sps": 63910.0,
+        "elapsed_s": 564.0
+      },
+      {
+        "4p_wr": 0.4609,
+        "4p_rew": 31.384,
+        "8p_wr": 0.2227,
+        "8p_pl": 3.891,
+        "2p_m202": 0.5625,
+        "2p_vec": 0.7539,
+        "score": 0.4707,
+        "upd": 1200,
+        "steps": 39321600,
+        "sps": 64357.0,
+        "elapsed_s": 611.0
+      },
+      {
+        "4p_wr": 0.5625,
+        "4p_rew": 33.015,
+        "8p_wr": 0.2227,
+        "8p_pl": 3.738,
+        "2p_m202": 0.6367,
+        "2p_vec": 0.793,
+        "score": 0.5307,
+        "upd": 1300,
+        "steps": 42598400,
+        "sps": 64756.0,
+        "elapsed_s": 657.8
+      },
+      {
+        "4p_wr": 0.5156,
+        "4p_rew": 33.099,
+        "8p_wr": 0.1914,
+        "8p_pl": 3.887,
+        "2p_m202": 0.7031,
+        "2p_vec": 0.8164,
+        "score": 0.5266,
+        "upd": 1400,
+        "steps": 45875200,
+        "sps": 65096.0,
+        "elapsed_s": 704.7
+      },
+      {
+        "4p_wr": 0.5195,
+        "4p_rew": 33.342,
+        "8p_wr": 0.2109,
+        "8p_pl": 3.531,
+        "2p_m202": 0.6719,
+        "2p_vec": 0.7852,
+        "score": 0.5203,
+        "upd": 1500,
+        "steps": 49152000,
+        "sps": 65385.0,
+        "elapsed_s": 751.7
+      },
+      {
+        "4p_wr": 0.5195,
+        "4p_rew": 34.069,
+        "8p_wr": 0.2305,
+        "8p_pl": 3.68,
+        "2p_m202": 0.6797,
+        "2p_vec": 0.8477,
+        "score": 0.5365,
+        "upd": 1600,
+        "steps": 52428800,
+        "sps": 65652.0,
+        "elapsed_s": 798.6
+      },
+      {
+        "4p_wr": 0.5039,
+        "4p_rew": 34.31,
+        "8p_wr": 0.2188,
+        "8p_pl": 3.641,
+        "2p_m202": 0.6211,
+        "2p_vec": 0.8555,
+        "score": 0.5146,
+        "upd": 1700,
+        "steps": 55705600,
+        "sps": 65884.0,
+        "elapsed_s": 845.5
+      },
+      {
+        "4p_wr": 0.457,
+        "4p_rew": 30.886,
+        "8p_wr": 0.2031,
+        "8p_pl": 3.809,
+        "2p_m202": 0.6562,
+        "2p_vec": 0.8242,
+        "score": 0.4984,
+        "upd": 1800,
+        "steps": 58982400,
+        "sps": 66092.0,
+        "elapsed_s": 892.4
+      },
+      {
+        "4p_wr": 0.457,
+        "4p_rew": 31.736,
+        "8p_wr": 0.1758,
+        "8p_pl": 3.703,
+        "2p_m202": 0.6445,
+        "2p_vec": 0.9023,
+        "score": 0.5004,
+        "upd": 1900,
+        "steps": 62259200,
+        "sps": 66282.0,
+        "elapsed_s": 939.3
+      },
+      {
+        "4p_wr": 0.5625,
+        "4p_rew": 33.96,
+        "8p_wr": 0.2383,
+        "8p_pl": 3.445,
+        "2p_m202": 0.7031,
+        "2p_vec": 0.8086,
+        "score": 0.5535,
+        "upd": 2000,
+        "steps": 65536000,
+        "sps": 66451.0,
+        "elapsed_s": 986.2
+      },
+      {
+        "4p_wr": 0.4609,
+        "4p_rew": 31.74,
+        "8p_wr": 0.1875,
+        "8p_pl": 3.723,
+        "2p_m202": 0.6914,
+        "2p_vec": 0.8242,
+        "score": 0.5047,
+        "upd": 2100,
+        "steps": 68812800,
+        "sps": 66610.0,
+        "elapsed_s": 1033.1
+      },
+      {
+        "4p_wr": 0.5039,
+        "4p_rew": 32.535,
+        "8p_wr": 0.2188,
+        "8p_pl": 3.668,
+        "2p_m202": 0.7383,
+        "2p_vec": 0.8477,
+        "score": 0.5428,
+        "upd": 2200,
+        "steps": 72089600,
+        "sps": 66758.0,
+        "elapsed_s": 1079.9
+      },
+      {
+        "4p_wr": 0.5156,
+        "4p_rew": 33.395,
+        "8p_wr": 0.2266,
+        "8p_pl": 3.328,
+        "2p_m202": 0.6602,
+        "2p_vec": 0.7773,
+        "score": 0.5187,
+        "upd": 2300,
+        "steps": 75366400,
+        "sps": 66890.0,
+        "elapsed_s": 1126.7
+      },
+      {
+        "4p_wr": 0.5078,
+        "4p_rew": 32.421,
+        "8p_wr": 0.1602,
+        "8p_pl": 3.922,
+        "2p_m202": 0.6797,
+        "2p_vec": 0.8164,
+        "score": 0.5102,
+        "upd": 2400,
+        "steps": 78643200,
+        "sps": 67015.0,
+        "elapsed_s": 1173.5
+      },
+      {
+        "4p_wr": 0.5273,
+        "4p_rew": 34.219,
+        "8p_wr": 0.2031,
+        "8p_pl": 3.539,
+        "2p_m202": 0.668,
+        "2p_vec": 0.7969,
+        "score": 0.5219,
+        "upd": 2500,
+        "steps": 81920000,
+        "sps": 67120.0,
+        "elapsed_s": 1220.5
+      },
+      {
+        "4p_wr": 0.5234,
+        "4p_rew": 32.475,
+        "8p_wr": 0.1562,
+        "8p_pl": 3.996,
+        "2p_m202": 0.5703,
+        "2p_vec": 0.7578,
+        "score": 0.4785,
+        "upd": 2600,
+        "steps": 85196800,
+        "sps": 67228.0,
+        "elapsed_s": 1267.3
+      },
+      {
+        "4p_wr": 0.4922,
+        "4p_rew": 33.199,
+        "8p_wr": 0.1875,
+        "8p_pl": 3.809,
+        "2p_m202": 0.6602,
+        "2p_vec": 0.8398,
+        "score": 0.5102,
+        "upd": 2700,
+        "steps": 88473600,
+        "sps": 67317.0,
+        "elapsed_s": 1314.3
+      },
+      {
+        "4p_wr": 0.4844,
+        "4p_rew": 32.183,
+        "8p_wr": 0.1523,
+        "8p_pl": 3.965,
+        "2p_m202": 0.7148,
+        "2p_vec": 0.8359,
+        "score": 0.5117,
+        "upd": 2800,
+        "steps": 91750400,
+        "sps": 67407.0,
+        "elapsed_s": 1361.1
+      },
+      {
+        "4p_wr": 0.4805,
+        "4p_rew": 32.029,
+        "8p_wr": 0.2656,
+        "8p_pl": 3.348,
+        "2p_m202": 0.6836,
+        "2p_vec": 0.8008,
+        "score": 0.5256,
+        "upd": 2900,
+        "steps": 95027200,
+        "sps": 67485.0,
+        "elapsed_s": 1408.1
+      },
+      {
+        "4p_wr": 0.4961,
+        "4p_rew": 31.831,
+        "8p_wr": 0.2031,
+        "8p_pl": 3.727,
+        "2p_m202": 0.7891,
+        "2p_vec": 0.8516,
+        "score": 0.5494,
+        "upd": 3000,
+        "steps": 98304000,
+        "sps": 67553.0,
+        "elapsed_s": 1455.2
+      },
+      {
+        "4p_wr": 0.4648,
+        "4p_rew": 32.467,
+        "8p_wr": 0.1914,
+        "8p_pl": 3.734,
+        "2p_m202": 0.7383,
+        "2p_vec": 0.8398,
+        "score": 0.5211,
+        "upd": 3051,
+        "steps": 99975168,
+        "sps": 67487.0,
+        "elapsed_s": 1481.4
+      }
+    ]
+  },
+  "jax_ctde_league_canonical": {
+    "elapsed_s": 381.96,
+    "duels": {
+      "JAX_CTDE_100M vs VecPPO_v2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.78,
+          "ci95_low": 0.695,
+          "ci95_high": 0.86
+        },
+        "combat_wr": {
+          "mean": 0.795,
+          "ci95_low": 0.715,
+          "ci95_high": 0.8701
+        },
+        "elims": "350-275",
+        "slow_pct": 3.17
+      },
+      "JAX_CTDE_100M vs MAPPO_s202": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.62,
+          "ci95_low": 0.53,
+          "ci95_high": 0.71
+        },
+        "combat_wr": {
+          "mean": 0.575,
+          "ci95_low": 0.48,
+          "ci95_high": 0.675
+        },
+        "elims": "316-289",
+        "slow_pct": 4.03
+      },
+      "JAX_CTDE_100M vs MAPPO_8P": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.66,
+          "ci95_low": 0.57,
+          "ci95_high": 0.74
+        },
+        "combat_wr": {
+          "mean": 0.64,
+          "ci95_low": 0.55,
+          "ci95_high": 0.725
+        },
+        "elims": "323-287",
+        "slow_pct": 3.77
+      },
+      "JAX_CTDE_100M vs MAPPO_Ens4": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.515,
+          "ci95_low": 0.42,
+          "ci95_high": 0.615
+        },
+        "combat_wr": {
+          "mean": 0.495,
+          "ci95_low": 0.405,
+          "ci95_high": 0.59
+        },
+        "elims": "321-318",
+        "slow_pct": 3.89
+      },
+      "JAX_CTDE_100M vs OMEGA_v2_GRU": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.59,
+          "ci95_low": 0.5,
+          "ci95_high": 0.68
+        },
+        "combat_wr": {
+          "mean": 0.595,
+          "ci95_low": 0.51,
+          "ci95_high": 0.69
+        },
+        "elims": "318-286",
+        "slow_pct": 4.25
+      },
+      "JAX_CTDE_100M vs Guided+ARv2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.985,
+          "ci95_low": 0.96,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.97,
+          "ci95_high": 1.0
+        },
+        "elims": "299-21",
+        "slow_pct": 3.61
+      },
+      "MAPPO_Ens5 vs VecPPO_v2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.79,
+          "ci95_low": 0.71,
+          "ci95_high": 0.87
+        },
+        "combat_wr": {
+          "mean": 0.81,
+          "ci95_low": 0.735,
+          "ci95_high": 0.8801
+        },
+        "elims": "353-268",
+        "slow_pct": 4.79
+      },
+      "MAPPO_Ens5 vs MAPPO_s202": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.6,
+          "ci95_low": 0.5098,
+          "ci95_high": 0.68
+        },
+        "combat_wr": {
+          "mean": 0.6,
+          "ci95_low": 0.52,
+          "ci95_high": 0.68
+        },
+        "elims": "310-282",
+        "slow_pct": 6.04
+      },
+      "MAPPO_Ens5 vs MAPPO_8P": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.54,
+          "ci95_low": 0.44,
+          "ci95_high": 0.63
+        },
+        "combat_wr": {
+          "mean": 0.49,
+          "ci95_low": 0.3949,
+          "ci95_high": 0.58
+        },
+        "elims": "299-282",
+        "slow_pct": 5.82
+      },
+      "MAPPO_Ens5 vs MAPPO_Ens4": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.5,
+          "ci95_low": 0.42,
+          "ci95_high": 0.58
+        },
+        "combat_wr": {
+          "mean": 0.5,
+          "ci95_low": 0.415,
+          "ci95_high": 0.58
+        },
+        "elims": "318-313",
+        "slow_pct": 3.49
+      },
+      "MAPPO_Ens5 vs OMEGA_v2_GRU": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.655,
+          "ci95_low": 0.57,
+          "ci95_high": 0.7351
+        },
+        "combat_wr": {
+          "mean": 0.645,
+          "ci95_low": 0.56,
+          "ci95_high": 0.73
+        },
+        "elims": "305-269",
+        "slow_pct": 4.77
+      },
+      "MAPPO_Ens5 vs Guided+ARv2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.97,
+          "ci95_low": 0.93,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.97,
+          "ci95_high": 1.0
+        },
+        "elims": "290-23",
+        "slow_pct": 4.7
+      }
+    },
+    "ffa_4p_vs_orig3": {
+      "JAX_CTDE_100M": {
+        "win_rate": 0.52,
+        "mean_placement": 1.74,
+        "avg_reward": 41.493,
+        "elims": 425,
+        "deaths": 307,
+        "slow_pct": 4.08
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.18,
+        "mean_placement": 2.57,
+        "avg_reward": 27.359,
+        "elims": 340,
+        "deaths": 368,
+        "slow_pct": 7.5
+      },
+      "FFA_v2": {
+        "win_rate": 0.16,
+        "mean_placement": 2.77,
+        "avg_reward": 24.853,
+        "elims": 317,
+        "deaths": 343,
+        "slow_pct": 5.84
+      },
+      "8P_raw": {
+        "win_rate": 0.14,
+        "mean_placement": 2.92,
+        "avg_reward": 21.542,
+        "elims": 295,
+        "deaths": 359,
+        "slow_pct": 5.8
+      }
+    },
+    "ffa_8p_apex": {
+      "JAX_CTDE_100M": {
+        "win_rate": 0.1625,
+        "mean_placement": 4.12,
+        "avg_reward": 39.041,
+        "elims": 362,
+        "deaths": 343,
+        "slow_pct": 4.92
+      },
+      "MAPPO_Ens5": {
+        "win_rate": 0.2125,
+        "mean_placement": 3.69,
+        "avg_reward": 42.311,
+        "elims": 391,
+        "deaths": 342,
+        "slow_pct": 7.34
+      },
+      "MAPPO_Ens4": {
+        "win_rate": 0.15,
+        "mean_placement": 4.31,
+        "avg_reward": 37.205,
+        "elims": 352,
+        "deaths": 354,
+        "slow_pct": 6.35
+      },
+      "MAPPO_8P": {
+        "win_rate": 0.0875,
+        "mean_placement": 4.65,
+        "avg_reward": 34.555,
+        "elims": 343,
+        "deaths": 354,
+        "slow_pct": 7.96
+      },
+      "MAPPO_s202": {
+        "win_rate": 0.15,
+        "mean_placement": 4.4,
+        "avg_reward": 35.589,
+        "elims": 344,
+        "deaths": 342,
+        "slow_pct": 6.5
+      },
+      "MAPPO_s303": {
+        "win_rate": 0.1125,
+        "mean_placement": 4.35,
+        "avg_reward": 38.285,
+        "elims": 359,
+        "deaths": 339,
+        "slow_pct": 8.78
+      },
+      "OMEGA_v2_GRU": {
+        "win_rate": 0.075,
+        "mean_placement": 4.79,
+        "avg_reward": 34.36,
+        "elims": 340,
+        "deaths": 352,
+        "slow_pct": 5.91
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.05,
+        "mean_placement": 5.69,
+        "avg_reward": 26.461,
+        "elims": 297,
+        "deaths": 362,
+        "slow_pct": 13.19
+      }
+    },
+    "arena_v25_jax_ctde": {
+      "open_ring": {
+        "wr": 0.975,
+        "elims": "100-10"
+      },
+      "corridors": {
+        "wr": 0.975,
+        "elims": "82-6"
+      },
+      "central_pillar": {
+        "wr": 0.975,
+        "elims": "84-9"
+      },
+      "gauntlet": {
+        "wr": 0.975,
+        "elims": "91-3"
+      }
+    }
   }
 }
