@@ -147421,5 +147421,385 @@
         "elims": "68-2"
       }
     }
+  },
+  "apex_mix_canonical": {
+    "elapsed_s": 582.99,
+    "duels": {
+      "Apex_Mix vs VecPPO_v2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.86,
+          "ci95_low": 0.8,
+          "ci95_high": 0.92
+        },
+        "combat_wr": {
+          "mean": 0.845,
+          "ci95_low": 0.78,
+          "ci95_high": 0.905
+        },
+        "elims": "359-257",
+        "slow_pct": 4.18
+      },
+      "Apex_Mix vs MAPPO_Ens3": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.46,
+          "ci95_low": 0.35,
+          "ci95_high": 0.56
+        },
+        "combat_wr": {
+          "mean": 0.48,
+          "ci95_low": 0.385,
+          "ci95_high": 0.57
+        },
+        "elims": "293-300",
+        "slow_pct": 6.56
+      },
+      "Apex_Mix vs Trinity_GRU": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.74,
+          "ci95_low": 0.66,
+          "ci95_high": 0.82
+        },
+        "combat_wr": {
+          "mean": 0.72,
+          "ci95_low": 0.63,
+          "ci95_high": 0.81
+        },
+        "elims": "328-254",
+        "slow_pct": 4.4
+      },
+      "Apex_Mix vs Guided+ARv2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.98,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.985,
+          "ci95_low": 0.96,
+          "ci95_high": 1.0
+        },
+        "elims": "273-20",
+        "slow_pct": 3.6
+      },
+      "Apex_MT vs VecPPO_v2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.78,
+          "ci95_low": 0.7,
+          "ci95_high": 0.86
+        },
+        "combat_wr": {
+          "mean": 0.79,
+          "ci95_low": 0.71,
+          "ci95_high": 0.865
+        },
+        "elims": "352-263",
+        "slow_pct": 3.8
+      },
+      "Apex_MT vs MAPPO_Ens3": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.5,
+          "ci95_low": 0.41,
+          "ci95_high": 0.59
+        },
+        "combat_wr": {
+          "mean": 0.525,
+          "ci95_low": 0.435,
+          "ci95_high": 0.62
+        },
+        "elims": "303-303",
+        "slow_pct": 5.15
+      },
+      "Apex_MT vs Trinity_GRU": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.74,
+          "ci95_low": 0.66,
+          "ci95_high": 0.82
+        },
+        "combat_wr": {
+          "mean": 0.74,
+          "ci95_low": 0.66,
+          "ci95_high": 0.82
+        },
+        "elims": "332-256",
+        "slow_pct": 4.64
+      },
+      "Apex_MT vs Guided+ARv2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.97,
+          "ci95_low": 0.93,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.97,
+          "ci95_high": 1.0
+        },
+        "elims": "274-20",
+        "slow_pct": 3.53
+      },
+      "Apex_SafeRouter vs VecPPO_v2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.815,
+          "ci95_low": 0.725,
+          "ci95_high": 0.895
+        },
+        "combat_wr": {
+          "mean": 0.82,
+          "ci95_low": 0.74,
+          "ci95_high": 0.9
+        },
+        "elims": "354-255",
+        "slow_pct": 4.72
+      },
+      "Apex_SafeRouter vs MAPPO_Ens3": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.5,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5
+        },
+        "combat_wr": {
+          "mean": 0.5,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5
+        },
+        "elims": "291-291",
+        "slow_pct": 5.33
+      },
+      "Apex_SafeRouter vs Trinity_GRU": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.7,
+          "ci95_low": 0.61,
+          "ci95_high": 0.78
+        },
+        "combat_wr": {
+          "mean": 0.695,
+          "ci95_low": 0.605,
+          "ci95_high": 0.78
+        },
+        "elims": "330-267",
+        "slow_pct": 4.49
+      },
+      "Apex_SafeRouter vs Guided+ARv2": {
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.97,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.97,
+          "ci95_high": 1.0
+        },
+        "elims": "277-13",
+        "slow_pct": 3.12
+      }
+    },
+    "drop50_vs_guided": {
+      "MAPPO_Ens3": {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.4333,
+          "ci95_low": 0.3167,
+          "ci95_high": 0.55
+        },
+        "combat_wr": {
+          "mean": 0.3167,
+          "ci95_low": 0.2,
+          "ci95_high": 0.4333
+        },
+        "elims": "11-27",
+        "slow_pct": 7.18
+      },
+      "Trinity_GRU": {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.875,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.9333,
+          "ci95_low": 0.85,
+          "ci95_high": 1.0
+        },
+        "elims": "120-15",
+        "slow_pct": 6.08
+      },
+      "Apex_Mix": {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.6,
+          "ci95_low": 0.4667,
+          "ci95_high": 0.7333
+        },
+        "combat_wr": {
+          "mean": 0.675,
+          "ci95_low": 0.5417,
+          "ci95_high": 0.7919
+        },
+        "elims": "28-24",
+        "slow_pct": 8.21
+      },
+      "Apex_MT": {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.7,
+          "ci95_low": 0.5833,
+          "ci95_high": 0.8167
+        },
+        "combat_wr": {
+          "mean": 0.725,
+          "ci95_low": 0.6,
+          "ci95_high": 0.8417
+        },
+        "elims": "35-12",
+        "slow_pct": 6.18
+      },
+      "Apex_SafeRouter": {
+        "games": 60,
+        "reward_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8333,
+          "ci95_high": 0.9667
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "elims": "121-14",
+        "slow_pct": 5.38
+      }
+    },
+    "ffa_4p_grand": {
+      "Apex_Mix": {
+        "win_rate": 0.21,
+        "mean_placement": 2.53,
+        "avg_reward": 32.665,
+        "elims": 393,
+        "deaths": 397,
+        "slow_pct": 5.44
+      },
+      "Apex_MT": {
+        "win_rate": 0.27,
+        "mean_placement": 2.53,
+        "avg_reward": 31.25,
+        "elims": 388,
+        "deaths": 409,
+        "slow_pct": 5.76
+      },
+      "Apex_SafeRouter": {
+        "win_rate": 0.28,
+        "mean_placement": 2.46,
+        "avg_reward": 34.345,
+        "elims": 403,
+        "deaths": 381,
+        "slow_pct": 4.05
+      },
+      "MAPPO_Ens3": {
+        "win_rate": 0.24,
+        "mean_placement": 2.48,
+        "avg_reward": 33.33,
+        "elims": 392,
+        "deaths": 389,
+        "slow_pct": 4.39
+      }
+    },
+    "ffa_8p_grand": {
+      "Apex_Mix": {
+        "win_rate": 0.175,
+        "mean_placement": 3.99,
+        "avg_reward": 41.606,
+        "elims": 376,
+        "deaths": 329,
+        "slow_pct": 6.37
+      },
+      "Apex_MT": {
+        "win_rate": 0.1,
+        "mean_placement": 4.33,
+        "avg_reward": 36.974,
+        "elims": 354,
+        "deaths": 356,
+        "slow_pct": 5.44
+      },
+      "Apex_SafeRouter": {
+        "win_rate": 0.1625,
+        "mean_placement": 4.58,
+        "avg_reward": 36.719,
+        "elims": 353,
+        "deaths": 359,
+        "slow_pct": 5.77
+      },
+      "MAPPO_Ens3": {
+        "win_rate": 0.2,
+        "mean_placement": 4.06,
+        "avg_reward": 39.68,
+        "elims": 368,
+        "deaths": 349,
+        "slow_pct": 5.4
+      },
+      "MAPPO_s303": {
+        "win_rate": 0.1,
+        "mean_placement": 4.62,
+        "avg_reward": 35.053,
+        "elims": 346,
+        "deaths": 362,
+        "slow_pct": 8.22
+      },
+      "Trinity_GRU": {
+        "win_rate": 0.0875,
+        "mean_placement": 4.56,
+        "avg_reward": 34.319,
+        "elims": 340,
+        "deaths": 354,
+        "slow_pct": 9.32
+      },
+      "League_GRU": {
+        "win_rate": 0.025,
+        "mean_placement": 5.46,
+        "avg_reward": 27.708,
+        "elims": 288,
+        "deaths": 303,
+        "slow_pct": 14.17
+      },
+      "Distilled_VH": {
+        "win_rate": 0.15,
+        "mean_placement": 4.4,
+        "avg_reward": 34.187,
+        "elims": 336,
+        "deaths": 349,
+        "slow_pct": 6.75
+      }
+    },
+    "latency_cpu_1t": {
+      "MAPPO_Ens3": {
+        "p50_ms": 0.337,
+        "p95_ms": 0.343
+      },
+      "Apex_Mix": {
+        "p50_ms": 0.482,
+        "p95_ms": 0.489
+      },
+      "Apex_MT": {
+        "p50_ms": 0.464,
+        "p95_ms": 0.47
+      },
+      "Apex_SafeRouter": {
+        "p50_ms": 0.469,
+        "p95_ms": 0.475
+      }
+    }
   }
 }

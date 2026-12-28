@@ -181,9 +181,15 @@ class MixedArchChampionPolicy:
         return self.act_features(featurize_ego(obs16, compute_lidar_8(env, agent_id)))
 
 
-def should_use_memory_policy(obs16: np.ndarray, enemy_dist_eps: float = 1e-4) -> bool:
-    """Pure-NumPy router gate: return True when enemy detection is missing/occluded."""
-    return float(obs16[11]) <= enemy_dist_eps
+def should_use_memory_policy(
+    obs16: np.ndarray,
+    enemy_dist_eps: float = 1e-4,
+    lidar8: np.ndarray | None = None,
+) -> bool:
+    """Pure-NumPy router gate: return True when enemy detection is missing or lidar is blacked out."""
+    enemy_missing = float(obs16[11]) <= enemy_dist_eps
+    lidar_blackout = lidar8 is not None and float(np.max(lidar8)) <= 1e-6
+    return enemy_missing or lidar_blackout
 
 
 class OcclusionAwareRouterPolicy:
@@ -230,7 +236,7 @@ class OcclusionAwareRouterPolicy:
             t = torch.from_numpy(x30).unsqueeze(0).to(self.device)
             # Always keep fallback GRU hidden state warm on every observation
             self.h = self.fallback.gru(self.fallback.enc(t), self.h)
-            if not should_use_memory_policy(obs16):
+            if not should_use_memory_policy(obs16, lidar8=lidar8):
                 return self.primary.act_features(x30)
             self.fallback_calls += 1
             p = self.fallback.post(self.h)
@@ -241,3 +247,13 @@ class OcclusionAwareRouterPolicy:
 
     def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
         return self.act_obs_lidar(obs16, compute_lidar_8(env, agent_id))
+
+
+def build_apex_safe_router(fire_thresh: float = 0.45, device: str = "cpu") -> OcclusionAwareRouterPolicy:
+    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens3` clean + warm `Trinity_GRU` occluded)."""
+    return OcclusionAwareRouterPolicy(
+        primary_preset="mappo_ens3",
+        fallback_ckpt="models/checkpoints/best_trinity_gru.pt",
+        fire_thresh=fire_thresh,
+        device=device,
+    )

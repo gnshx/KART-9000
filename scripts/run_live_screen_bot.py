@@ -35,10 +35,19 @@ def main() -> None:
         ),
     )
     parser.add_argument("--conf", type=float, default=0.4)
+    has_apex_safe = all(
+        Path(p).exists()
+        for p in (
+            "models/checkpoints/best_m17_mappo_s101.pt",
+            "models/checkpoints/best_m17_mappo_s202.pt",
+            "models/checkpoints/best_m17_mappo_s303.pt",
+            "models/checkpoints/best_trinity_gru.pt",
+        )
+    )
     parser.add_argument(
         "--policy",
-        choices=("robust_gru", "heuristic"),
-        default="robust_gru" if Path("models/checkpoints/best_robust_gru.pt").exists() else "heuristic",
+        choices=("apex_safe", "robust_gru", "heuristic"),
+        default="apex_safe" if has_apex_safe else ("robust_gru" if Path("models/checkpoints/best_robust_gru.pt").exists() else "heuristic"),
         help="Action policy behind YOLO11s + TemporalMOTTracker",
     )
     parser.add_argument(
@@ -88,10 +97,18 @@ def main() -> None:
 
     model = YOLO(args.weights)
     tracker = TemporalMOTTracker()
+    apex_router = None
     gru_policy = None
     gru_h = None
     torch_mod = None
-    if args.policy == "robust_gru" and Path(args.policy_ckpt).exists():
+    if args.policy == "apex_safe" and has_apex_safe:
+        import torch
+        from controllers.ensemble_champion import build_apex_safe_router
+
+        torch_mod = torch
+        torch.set_num_threads(1)
+        apex_router = build_apex_safe_router(device="cpu")
+    elif args.policy in ("apex_safe", "robust_gru") and Path(args.policy_ckpt).exists():
         import torch
         from scripts.eval_gru_ppo_canonical import FactoredGRUActorCritic
 
@@ -102,7 +119,7 @@ def main() -> None:
         gru_policy.load_state_dict(ck["state_dict"])
         gru_policy.eval()
         gru_h = torch.zeros(1, gru_policy.hidden)
-    active_policy = "robust_gru" if gru_policy is not None else "heuristic"
+    active_policy = "apex_safe" if apex_router is not None else ("robust_gru" if gru_policy is not None else "heuristic")
     print(f"[KART-9000] Live bot started | weights={args.weights} | policy={active_policy} | mot_ego=True | dry_run={not args.live} | Esc to stop")
     prev_thumb = None
     still_count = 0
@@ -155,6 +172,10 @@ def main() -> None:
                 if recover_left > 0:
                     action = (recover_dir * 3 + 0) * 2 + 0  # reverse + alternating turn
                     recover_left -= 1
+                elif apex_router is not None:
+                    lid_ov = estimate_freespace_lidar8(frame) if args.freespace else None
+                    o16, lid8 = mot_state_to_obs_lidar(tws, step_frac=step / max(1, args.max_steps), lidar_override=lid_ov)
+                    action = apex_router.act_obs_lidar(o16, lid8)
                 elif gru_policy is not None and torch_mod is not None:
                     lid_ov = estimate_freespace_lidar8(frame) if args.freespace else None
                     o16, lid8 = mot_state_to_obs_lidar(tws, step_frac=step / max(1, args.max_steps), lidar_override=lid_ov)
