@@ -91,7 +91,15 @@ class ChampionEnsemblePolicy:
 
 
 MIXED_ARCH_PRESETS: dict[str, tuple[tuple[str, str, float], ...]] = {
-    # UNDISPUTED ALL-TIME GRAND CHAMPION (`grand_trinity_eval.json`):
+    # #1 ALL-TIME CLEAN/MULTI-AGENT CHAMPION (`m17_mappo_3seed_canonical_eval.json`):
+    #   79.0% vs VecPPO_v2 (350-267 E, 4.9% slow), 67.5% vs Trinity_GRU (4.1% slow),
+    #   #1 4P Apex Clash (38.0%, 421 E, 5.0% slow). s202 alone: 51.0% 4P Finals, 96.9% Arena 2.5D!
+    "mappo_ens3": (
+        ("mlp", "models/checkpoints/best_m17_mappo_s101.pt", 1.0 / 3.0),
+        ("mlp", "models/checkpoints/best_m17_mappo_s202.pt", 1.0 / 3.0),
+        ("mlp", "models/checkpoints/best_m17_mappo_s303.pt", 1.0 / 3.0),
+    ),
+    # UNDISPUTED ALL-TIME HYBRID GRAND CHAMPION (`grand_trinity_eval.json`):
     #   64.0% vs VecPPO_v2, 77.5% vs Distilled_VH, 55.0% cbt vs League_GRU,
     #   #1 4P FFA (34.0%, pl=2.21, 367 E), #2 8P (20.0%, pl=3.52), 91.7% cbt at 50% enemy drop!
     "trinity": (

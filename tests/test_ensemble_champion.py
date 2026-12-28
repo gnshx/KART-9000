@@ -24,7 +24,7 @@ def test_weight_presets_sum_to_one() -> None:
         assert len(w) == 3, name
         assert abs(sum(w) - 1.0) < 1e-9, name
     for name, spec in MIXED_ARCH_PRESETS.items():
-        assert any(k == "gru" for k, _, _ in spec), name
+        assert all(k in ("mlp", "gru") for k, _, _ in spec), name
         assert abs(sum(w for _, _, w in spec) - 1.0) < 1e-9, name
 
 

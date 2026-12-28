@@ -102,6 +102,8 @@ def main() -> None:
         "league_gru_4p_eval": load_json("experiments/league_gru_4p_canonical_eval.json"),
         "grand_trinity_eval": load_json("experiments/grand_trinity_eval.json"),
         "trinity_gru_eval": load_json("experiments/trinity_gru_eval.json"),
+        "m17_mappo_metrics": load_json("experiments/kaggle_m17_mappo_3seed/m17_mappo_3seed/m17_mappo_3seed_metrics.json"),
+        "m17_mappo_canonical": load_json("experiments/m17_mappo_3seed_canonical_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
