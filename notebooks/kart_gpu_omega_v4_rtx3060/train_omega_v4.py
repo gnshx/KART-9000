@@ -775,7 +775,7 @@ def main() -> None:
     A = 4
     T = 8 if smoke else 64
     H = 256
-    total_steps = (B * T * 2) if smoke else 24_000_000
+    total_steps = (B * T * 2) if smoke else 16_000_000
     eval_every = 1 if smoke else 40
     mb_b = 8 if smoke else 128
 
@@ -804,7 +804,7 @@ def main() -> None:
     print(f"  has_mappo_opps={has_mappo} has_jax100={has_jax} has_m8p={has_m8p}")
 
     # Warm-start from best_robust_gru.pt (if best_trinity_gru.pt not in dataset yet)
-    init_name = next((n for n in ("best_omega_v4_mappo_gru.pt", "best_omega_v2_mappo_gru.pt", "best_trinity_gru.pt") if (champ_dir / n).exists()), "best_robust_gru.pt")
+    init_name = next((n for n in ("best_omega_v3_mappo_gru.pt", "best_omega_v2_mappo_gru.pt", "best_trinity_gru.pt", "best_robust_gru.pt") if (champ_dir / n).exists()), "best_robust_gru.pt")
     model = FactoredGRUActorCritic(obs_dim=30, hidden=H).to(device)
     model.load_state_dict(torch.load(champ_dir / init_name, map_location=device, weights_only=False)["state_dict"])
     critic = CentralizedCritic(global_dim=120, hidden=512).to(device)
