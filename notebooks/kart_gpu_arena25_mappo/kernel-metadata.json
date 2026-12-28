@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-arena25-mappo-gpu",
+  "title": "KART 9000 Arena 2.5D MAPPO GPU",
+  "code_file": "train_arena25_mappo.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-champions-v1"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

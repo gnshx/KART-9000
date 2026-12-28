@@ -606,9 +606,18 @@
       const tgr = data.trinity_gru_eval || null;
       const m17 = data.m17_mappo_canonical || null;
       const m17m = data.m17_mappo_metrics || null;
+      const m8p = data.m17_mappo_8p_canonical || null;
+      const ov2 = data.omega_v2_canonical || null;
+      const amx = data.apex_mix_canonical || null;
+      const m23v2 = data.m23_v2_continuous || null;
       const lge = data.league_gru_4p_eval || null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
+        ['Apex_SafeRouter (Live)', amx ? (amx.duels['Apex_SafeRouter vs VecPPO_v2'].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', amx ? `95% @ 50% drop · 4P #1 ${(amx.ffa_4p_grand.Apex_SafeRouter.win_rate*100).toFixed(0)}% · ${amx.latency_cpu_1t.Apex_SafeRouter.p95_ms}ms` : ''],
+        ['OMEGA_v2_GRU (50% Drop)', ov2 ? (ov2.drop50_vs_guided.OMEGA_v2_GRU.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', ov2 ? `95.8% rew · 59.5% vs Trinity · 48% vs Ens4 · 1.68 MB` : ''],
+        ['MAPPO_8P (CTDE 240-dim)', m8p ? (m8p.ffa_8p_apex.MAPPO_8P.win_rate * 100).toFixed(1) + '%' : '—', 'green', m8p ? `#1 8P WR · 59% vs s202 · 47% 4P · 92.5% A2.5D` : ''],
+        ['MAPPO_Ens4 (4-Model)', m8p ? (m8p.duels['MAPPO_Ens4 vs VecPPO_v2'].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', m8p ? `53.5% vs Ens3 · 8P pl=${m8p.ffa_8p_apex.MAPPO_Ens4.mean_placement} (+${m8p.ffa_8p_apex.MAPPO_Ens4.avg_reward.toFixed(1)})` : ''],
+        ['M23 v2 3B LoRA (Unseen)', m23v2 && m23v2.after_sft ? (m23v2.after_sft.unseen_oracle_acc * 100).toFixed(0) + '%' : '—', 'green', m23v2 && m23v2.after_sft ? `2x L06 (${(m23v2.l06_tiny_mlp.unseen_oracle_acc*100).toFixed(0)}%) · regret ${m23v2.after_sft.regret_vs_oracle} · +${m23v2.after_sft.delta_vs_best_fixed}` : ''],
         ['M17 MAPPO s202 (4P FFA)', m17 ? (m17.ffa_4p_vs_orig3.MAPPO_s202.win_rate * 100).toFixed(1) + '%' : '—', 'green', m17 ? `pl=${m17.ffa_4p_vs_orig3.MAPPO_s202.mean_placement} · 96.9% Arena 2.5D · 4.9% slow` : ''],
         ['M17 MAPPO_Ens3 vs Vec', m17 ? (m17.duels['MAPPO_Ens3 vs VecPPO_v2'].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', m17 ? `67.5% vs Trinity_GRU · 4P Apex #1 38% · 4.1% slow` : ''],
         ['Trinity_GRU (1-Model #1)', tgr ? (tgr.duels_b3.VecPPO_v2.reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', tgr ? `5-0 1v1 · 100% @ 50% drop · 4P pl=${tgr.ffa_4p.Trinity_GRU.mean_placement} · ${tgr.latency.p95_ms.toFixed(3)}ms` : ''],
@@ -780,6 +789,10 @@
         if (m22 && m22.m23_qwen_15b_lora_grpo) {
           const m3 = m22.m23_qwen_15b_lora_grpo;
           aRows.push(`<tr><td>M23 T4 LoRA 1.5B Specialist (pre_sft → GRPO)</td><td class="num">${(m3.pre_sft.oracle_acc*100).toFixed(0)}%→${(m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].oracle_acc*100).toFixed(0)}%</td><td class="num">oracle ${m3.oracle_avg.toFixed(3)}</td><td class="num">${m3.pre_sft.avg_rew.toFixed(3)}→${m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].avg_rew.toFixed(3)}</td><td class="num">100%</td><td>${JSON.stringify(m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].dist)} (vs best champ ${m3.fixed_avg.ROBUST_GRU.toFixed(3)})</td></tr>`);
+        }
+        if (m23v2 && m23v2.after_sft) {
+          const last = (m23v2.after_grpo_rounds && m23v2.after_grpo_rounds.length) ? m23v2.after_grpo_rounds[m23v2.after_grpo_rounds.length - 1] : m23v2.after_sft;
+          aRows.push(`<tr><td>M23 v2 Qwen2.5-3B LoRA (16 unseen continuous)</td><td class="num">0%→${(last.unseen_oracle_acc*100).toFixed(0)}%</td><td class="num">L06 ${(m23v2.l06_tiny_mlp.unseen_oracle_acc*100).toFixed(0)}%</td><td class="num">${last.unseen_avg_rew.toFixed(3)} (reg ${last.regret_vs_oracle})</td><td class="num">100%</td><td>+${last.delta_vs_best_fixed} vs ${m23v2.best_fixed.name} · p50 ${last.p50_ms.toFixed(0)}ms</td></tr>`);
         }
         document.getElementById('aglSection').style.display = 'block';
         document.querySelector('#aglTable tbody').innerHTML = aRows.join('');
