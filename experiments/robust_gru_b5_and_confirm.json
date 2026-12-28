@@ -1,0 +1,291 @@
+{
+  "elapsed_s": 145.64,
+  "b5_hard": [
+    {
+      "shift": "nominal",
+      "reward_wr": {
+        "mean": 0.9167,
+        "ci95_low": 0.85,
+        "ci95_high": 0.9833
+      },
+      "combat_wr": {
+        "mean": 0.9833,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "elims": "132-17",
+      "slow_pct": 7.15,
+      "combat_retention": 1.0
+    },
+    {
+      "shift": "dense_obstacles",
+      "reward_wr": {
+        "mean": 0.9333,
+        "ci95_low": 0.8667,
+        "ci95_high": 0.9833
+      },
+      "combat_wr": {
+        "mean": 0.9833,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "elims": "114-4",
+      "slow_pct": 12.93,
+      "combat_retention": 1.0
+    },
+    {
+      "shift": "slippery_fast",
+      "reward_wr": {
+        "mean": 0.9667,
+        "ci95_low": 0.9167,
+        "ci95_high": 1.0
+      },
+      "combat_wr": {
+        "mean": 0.9833,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "elims": "117-7",
+      "slow_pct": 11.99,
+      "combat_retention": 1.0
+    },
+    {
+      "shift": "latency_2step",
+      "reward_wr": {
+        "mean": 0.9333,
+        "ci95_low": 0.8667,
+        "ci95_high": 0.9833
+      },
+      "combat_wr": {
+        "mean": 0.9833,
+        "ci95_low": 0.95,
+        "ci95_high": 1.0
+      },
+      "elims": "117-14",
+      "slow_pct": 7.74,
+      "combat_retention": 1.0
+    },
+    {
+      "shift": "noisy_obs",
+      "reward_wr": {
+        "mean": 0.9333,
+        "ci95_low": 0.8667,
+        "ci95_high": 0.9833
+      },
+      "combat_wr": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "elims": "114-13",
+      "slow_pct": 8.08,
+      "combat_retention": 1.017
+    }
+  ],
+  "indep_seed_dropout_stress": {
+    "drop_0": {
+      "Distilled_VH": {
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "146-15",
+        "slow_pct": 4.3
+      },
+      "Robust_GRU": {
+        "reward_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "152-19",
+        "slow_pct": 6.89
+      },
+      "Mix_DR": {
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "152-17",
+        "slow_pct": 4.95
+      },
+      "Router_R": {
+        "reward_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "151-18",
+        "slow_pct": 5.92,
+        "fallback_rate": 0.0
+      }
+    },
+    "drop_25": {
+      "Distilled_VH": {
+        "reward_wr": {
+          "mean": 0.7167,
+          "ci95_low": 0.6333,
+          "ci95_high": 0.8
+        },
+        "combat_wr": {
+          "mean": 0.7833,
+          "ci95_low": 0.6833,
+          "ci95_high": 0.8833
+        },
+        "elims": "46-18",
+        "slow_pct": 3.73
+      },
+      "Robust_GRU": {
+        "reward_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.8996,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "elims": "133-14",
+        "slow_pct": 5.87
+      },
+      "Mix_DR": {
+        "reward_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "129-21",
+        "slow_pct": 4.24
+      },
+      "Router_R": {
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "148-17",
+        "slow_pct": 3.94,
+        "fallback_rate": 0.248
+      }
+    },
+    "drop_50": {
+      "Distilled_VH": {
+        "reward_wr": {
+          "mean": 0.4667,
+          "ci95_low": 0.35,
+          "ci95_high": 0.5833
+        },
+        "combat_wr": {
+          "mean": 0.4333,
+          "ci95_low": 0.3167,
+          "ci95_high": 0.5667
+        },
+        "elims": "18-37",
+        "slow_pct": 10.75
+      },
+      "Robust_GRU": {
+        "reward_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9667,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "elims": "130-13",
+        "slow_pct": 4.81
+      },
+      "Mix_DR": {
+        "reward_wr": {
+          "mean": 0.8667,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.8667,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "elims": "99-22",
+        "slow_pct": 5.85
+      },
+      "Router_R": {
+        "reward_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "combat_wr": {
+          "mean": 0.9833,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0
+        },
+        "elims": "135-17",
+        "slow_pct": 4.7,
+        "fallback_rate": 0.495
+      }
+    }
+  },
+  "robust_gru_lg_nominal": {
+    "reward_wr": {
+      "mean": 0.9667,
+      "ci95_low": 0.9167,
+      "ci95_high": 1.0
+    },
+    "combat_wr": {
+      "mean": 1.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "elims": "143-21",
+    "slow_pct": 4.7
+  },
+  "mix_dr_vs_vec_ppo_v2": {
+    "reward_wr": {
+      "mean": 0.38,
+      "ci95_low": 0.28,
+      "ci95_high": 0.49
+    },
+    "combat_wr": {
+      "mean": 0.345,
+      "ci95_low": 0.255,
+      "ci95_high": 0.44
+    },
+    "elims": "259-315"
+  }
+}

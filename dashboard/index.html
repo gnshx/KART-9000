@@ -237,6 +237,7 @@
         <tbody></tbody>
       </table>
       <div id="lgBox" style="margin-top:8px"></div>
+      <div id="robustStressBox" style="margin-top:10px"></div>
     </div>
   </div>
 
@@ -599,9 +600,13 @@
       const y3l = data.yolo_v8s_vs_11s_unseen40 || null;
       const gru = data.gru_ppo_8p_canonical || null;
       const gru8 = gru && gru.ffa_8p_b4 ? gru.ffa_8p_b4['GRU_8P_raw'] : null;
+      const rge = data.robust_gru_eval || null;
+      const rgc = data.robust_gru_confirm || null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
         ['Distilled_VH (1-Model)', disG ? (disG.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dis ? `99.3% avg B5 cbt · p95 ${dis.latency.p95_ms.toFixed(3)}ms` : ''],
+        ['Robust_GRU (50% Drop)', rgc && rgc.indep_seed_dropout_stress ? (rgc.indep_seed_dropout_stress.drop_50.Robust_GRU.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', rge ? `vs 43.3% MLP · 98.6% B5 · ${rge.latency.p95_ms.toFixed(3)}ms` : ''],
+        ['Router_R (50% Drop)', rgc && rgc.indep_seed_dropout_stress ? (rgc.indep_seed_dropout_stress.drop_50.Router_R.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', rgc ? `135-17 E · 4.7% slow (+55pp vs MLP)` : ''],
         ['GRU_8P (M05, 8P WR)', gru8 ? (gru8.win_rate * 100).toFixed(1) + '%' : '—', 'green', gru ? `pl=${gru8.mean_placement.toFixed(2)} · ${gru8.stuck_pct.toFixed(1)}% stuck · ${gru.latency.p95_ms.toFixed(3)}ms` : ''],
         ['YOLO11s v3 mAP@50-95', y3 ? (y3.best_mAP50_95 * 100).toFixed(2) + '%' : '—', 'green', y3l ? `mAP@50 ${(y3.best_mAP50 * 100).toFixed(1)}% · p95 ${y3l.yolo11s_9k_v3.p95_ms.toFixed(1)}ms CPU` : ''],
         ['Distilled 4P / 8P WR', dis4 && dis8 ? `${(dis4.win_rate*100).toFixed(0)}% / ${(dis8.win_rate*100).toFixed(0)}%` : '—', 'green', dis8 ? `8P +${dis8.avg_reward.toFixed(1)} · ${dis8.stuck_pct.toFixed(1)}% stuck` : ''],
@@ -664,6 +669,11 @@
           if (lg) {
             const parts = Object.entries(lg).map(([k, v]) => `${k}: WR ${(v.reward_wr*100).toFixed(1)}%, pin ${v.true_pin_pct.toFixed(2)}%`).join(' · ');
             document.getElementById('lgBox').innerHTML = `<div class="kpi-note"><strong>LidarGatedRecovery (Distilled_VH, 100g):</strong> ${parts}</div>`;
+          }
+          if (rgc && rgc.indep_seed_dropout_stress) {
+            const s = rgc.indep_seed_dropout_stress;
+            const fmt = (dp, nm) => `${nm} ${(s[dp][nm].combat_wr.mean*100).toFixed(1)}% (${s[dp][nm].elims} E)`;
+            document.getElementById('robustStressBox').innerHTML = `<div class="kpi-note"><strong>Independent-Seed Dropout Stress (seeds 175000, 60g):</strong> 25% drop → ${fmt('drop_25','Distilled_VH')} vs <strong>${fmt('drop_25','Robust_GRU')}</strong> vs <strong>${fmt('drop_25','Router_R')}</strong> &nbsp;|&nbsp; 50% drop → ${fmt('drop_50','Distilled_VH')} vs <strong>${fmt('drop_50','Robust_GRU')}</strong> vs <strong>${fmt('drop_50','Router_R')}</strong></div>`;
           }
         }
       }

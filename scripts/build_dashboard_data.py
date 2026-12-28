@@ -92,6 +92,8 @@ def main() -> None:
         "gru_ppo_8p_canonical": load_json("experiments/gru_ppo_8p_canonical_eval.json"),
         "gru_mlp_ensemble_and_occlusion": load_json("experiments/gru_mlp_ensemble_and_occlusion.json"),
         "agl_multiobj": load_json("experiments/agl_multiobj_qwen05b_eval.json"),
+        "robust_gru_eval": load_json("experiments/robust_gru_mix4arch_eval.json"),
+        "robust_gru_confirm": load_json("experiments/robust_gru_b5_and_confirm.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)

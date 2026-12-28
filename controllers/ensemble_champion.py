@@ -163,3 +163,65 @@ class MixedArchChampionPolicy:
 
     def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
         return self.act_features(featurize_ego(obs16, compute_lidar_8(env, agent_id)))
+
+
+def should_use_memory_policy(obs16: np.ndarray, enemy_dist_eps: float = 1e-4) -> bool:
+    """Pure-NumPy router gate: return True when enemy detection is missing/occluded."""
+    return float(obs16[11]) <= enemy_dist_eps
+
+
+class OcclusionAwareRouterPolicy:
+    """Learned-specialist dynamic router: sharp Mix_4Arch when visible, warm GRU when occluded.
+
+    In `robust_gru_mix4arch_eval.json` (60 paired games/cell vs Guided+ARv2, seeds 75000):
+      - nominal: 95.0% rew / 95.0% cbt (156-16 E, 4.22% slow)
+      - lidar_blackout_3step: 96.7% rew / 98.3% cbt (ret=1.03)
+      - enemy_dropout_25pct: 95.0% rew / 95.0% cbt (ret=1.00, +11.7pp vs static Mix_4Arch!)
+      - frame_freeze_30pct: 96.7% rew / 96.7% cbt (ret=1.02, 3.43% slow)
+    """
+
+    def __init__(
+        self,
+        primary_preset: str = "mix_4arch",
+        fallback_ckpt: str | Path = "models/checkpoints/best_robust_gru.pt",
+        fire_thresh: float = 0.45,
+        device: str = "cpu",
+    ) -> None:
+        import torch
+        from scripts.eval_gru_ppo_canonical import FactoredGRUActorCritic
+
+        self._torch = torch
+        self.device = device
+        self.fire_thresh = fire_thresh
+        self.primary = MixedArchChampionPolicy(preset=primary_preset, fire_thresh=fire_thresh, device=device)
+        ck = torch.load(Path(fallback_ckpt), map_location=device, weights_only=False)
+        self.fallback = FactoredGRUActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 256))).to(device)
+        self.fallback.load_state_dict(ck["state_dict"])
+        self.fallback.eval()
+        self.reset()
+
+    def reset(self) -> None:
+        self.primary.reset()
+        self.h = self._torch.zeros(1, self.fallback.hidden, device=self.device)
+        self.fallback_calls = 0
+        self.total_calls = 0
+
+    def act_obs_lidar(self, obs16: np.ndarray, lidar8: np.ndarray) -> int:
+        torch = self._torch
+        x30 = featurize_ego(obs16, lidar8)
+        self.total_calls += 1
+        with torch.no_grad():
+            t = torch.from_numpy(x30).unsqueeze(0).to(self.device)
+            # Always keep fallback GRU hidden state warm on every observation
+            self.h = self.fallback.gru(self.fallback.enc(t), self.h)
+            if not should_use_memory_policy(obs16):
+                return self.primary.act_features(x30)
+            self.fallback_calls += 1
+            p = self.fallback.post(self.h)
+            st = int(self.fallback.steer(p).argmax(-1).item())
+            th = int(self.fallback.throttle(p).argmax(-1).item())
+            pf = float(torch.softmax(self.fallback.fire(p), dim=-1)[0, 1].item())
+            return (st * 3 + th) * 2 + (1 if pf >= self.fire_thresh else 0)
+
+    def act_env(self, env, agent_id: int, obs16: np.ndarray) -> int:
+        return self.act_obs_lidar(obs16, compute_lidar_8(env, agent_id))

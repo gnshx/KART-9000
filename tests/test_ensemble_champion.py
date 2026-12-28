@@ -3,7 +3,20 @@ from __future__ import annotations
 
 import numpy as np
 
-from controllers.ensemble_champion import MIXED_ARCH_PRESETS, WEIGHT_PRESETS, blend_action_probs
+from controllers.ensemble_champion import (
+    MIXED_ARCH_PRESETS,
+    WEIGHT_PRESETS,
+    blend_action_probs,
+    should_use_memory_policy,
+)
+
+
+def test_should_use_memory_policy() -> None:
+    o_vis = np.zeros(16, dtype=np.float32)
+    o_vis[11] = 0.35
+    o_drop = np.zeros(16, dtype=np.float32)
+    assert should_use_memory_policy(o_vis) is False
+    assert should_use_memory_policy(o_drop) is True
 
 
 def test_weight_presets_sum_to_one() -> None:

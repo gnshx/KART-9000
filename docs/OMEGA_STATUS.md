@@ -12,7 +12,7 @@ Updated against verified locked-test measurements on `origin/main` (1,080-game r
 | 4-player FFA | `>= 50%` | `Distilled_VH`: **`31.0%`** vs 3 neural PPO champs (`99%` combined vs `Guided+ARv2` `1.0%`) | **GAP** (vs PPO peers) |
 | Time stuck / true pin | `< 2%` | Raw `Distilled_VH`: `3.54%` slow (`2.67%` true pin); **`lidar_gate(0.18, 0.08, 5, 5)`**: **`1.92%` true pin** (`2.81%` slow, `96.0%` WR) | **PASS** (true pin) |
 | Control latency p95 | `<= 50 ms` | Policy: **`0.126 ms`** (`Distilled_VH`), **`0.515 ms`** (`Mix_4Arch`); **`YOLO11s` v3 CPU: `46.6 ms`** | **PASS** |
-| Unseen-shift & occlusion retention | `>= 85%` | B5-HARD: **`99.3%` avg cbt**; **25% enemy-drop occlusion:** `GRU_8P` **`ret=0.99`** (vs `0.82` MLP), `Mix_4Arch` **`93.3%` avg cbt** (`140.5` avg E) | **PASS** |
+| Unseen-shift & occlusion retention | `>= 85%` | B5-HARD: `Distilled_VH` **`99.3%`**, `Robust_GRU` **`98.6%`** (`ret=1.00–1.02`); **50% enemy-drop (indep seeds 175000):** `Robust_GRU` **`96.7%`**, `Router_R` **`98.3%`** vs `Distilled_VH` `43.3%` (**+55pp!**) | **PASS** |
 | Real human private-room vs heuristic | measurable gain | Recorder ready; live self-fire bug fixed + `TemporalMOTTracker` wired; awaiting human recordings | **BLOCKED (User)** |
 
 ## 2. 1,080-Game Locked-Test Round-Robin Elo Championship
