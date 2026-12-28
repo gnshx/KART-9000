@@ -689,7 +689,13 @@
         const wm = data.m06_ddqn_and_world_models && data.m06_ddqn_and_world_models.world_models_v1_v3;
         if (wm && wm.horizons) {
           const rows = Object.entries(wm.horizons).map(([h, v]) => `${h}: V1=${v.v1_persistence_mse.toFixed(5)} · V2_MLP=${v.v2_mlp_mse.toFixed(5)} · V3_GRU=${v.v3_gru_mse.toFixed(5)}`).join(' | ');
-          document.getElementById('wmBox').innerHTML = `<div class="kpi-note"><strong>World Model MSE (60 unseen val eps):</strong> ${rows} &nbsp;·&nbsp; <strong>Non-transitive 3-cycles:</strong> ${(ch.nontransitive_cycles || []).length ? ch.nontransitive_cycles.join(', ') : 'None'}</div>`;
+          const m18 = data.m18_rssm || null;
+          const m18Txt = m18 && m18.horizons ? `<br/><strong>M18 RSSM T4 (197k real-champ steps):</strong> H=5 rssm=${m18.horizons['H=5'].m18_rssm_mse.toFixed(5)} vs mlp=${m18.horizons['H=5'].v2_mlp_mse.toFixed(5)} vs persist=${m18.horizons['H=5'].v1_persist_mse.toFixed(5)} · H=15 rssm=${m18.horizons['H=15'].m18_rssm_mse.toFixed(5)} vs mlp=${m18.horizons['H=15'].v2_mlp_mse.toFixed(5)} · <strong>Imagined MPC vs VecPPO_v2:</strong> ${(m18.mpc_vs_vec_ppo_v2.rssm_mpc_wr*100).toFixed(1)}% vs ${(m18.mpc_vs_vec_ppo_v2.raw_distilled_vh_wr*100).toFixed(1)}% raw.` : '';
+          const a25 = data.arena_v25_maps || null;
+          const a25Txt = a25 ? `<br/><strong>Arena 2.5D Unseen Maps &amp; Multi-Weapons (40g/map vs Guided+ARv2):</strong> ` + Object.entries(a25).map(([b, m]) => `${b} avg ${(Object.values(m).reduce((s,v)=>s+v.wr,0)/4*100).toFixed(1)}%`).join(' · ') : '';
+          const fs = data.freespace_bench || null;
+          const fsTxt = fs ? ` &nbsp;|&nbsp; <strong>Free-Space 8-Ray:</strong> p50 ${fs.p50_ms}ms / p95 ${fs.p95_ms}ms (front ${fs.ray_means['0']})` : '';
+          document.getElementById('wmBox').innerHTML = `<div class="kpi-note"><strong>World Model MSE (60 unseen val eps):</strong> ${rows} &nbsp;·&nbsp; <strong>Non-transitive 3-cycles:</strong> ${(ch.nontransitive_cycles || []).length ? ch.nontransitive_cycles.join(', ') : 'None'}${m18Txt}${a25Txt}${fsTxt}</div>`;
         }
       }
 
@@ -752,6 +758,15 @@
             if (!ev) return;
             aRows.push(`<tr><td>Multi-Obj ${ev.tag}</td><td class="num">${ev.probe}</td><td class="num">${(ev.regime_first_acc*100).toFixed(0)}% reg</td><td class="num">${ev.avg_rl_reward.toFixed(3)}</td><td class="num">${(ev.json_valid_rate*100).toFixed(0)}%</td><td>${JSON.stringify(ev.skill_totals)}</td></tr>`);
           });
+        }
+        const m22 = data.m22_m23_t4 || null;
+        if (m22 && m22.m22_qwen_vl_3b) {
+          const v = m22.m22_qwen_vl_3b;
+          aRows.push(`<tr><td>M22 Qwen2.5-VL-3B (24 real frames, T4)</td><td class="num">—</td><td class="num">E-F1 ${v.enemy_visible.f1.toFixed(2)} / P-F1 ${v.pickup_visible.f1.toFixed(2)}</td><td class="num">—</td><td class="num">${(v.json_valid_rate*100).toFixed(0)}%</td><td>p50 ${v.latency_p50_ms.toFixed(0)}ms (cannot replace YOLO11s)</td></tr>`);
+        }
+        if (m22 && m22.m23_qwen_15b_lora_grpo) {
+          const m3 = m22.m23_qwen_15b_lora_grpo;
+          aRows.push(`<tr><td>M23 T4 LoRA 1.5B Specialist (pre_sft → GRPO)</td><td class="num">${(m3.pre_sft.oracle_acc*100).toFixed(0)}%→${(m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].oracle_acc*100).toFixed(0)}%</td><td class="num">oracle ${m3.oracle_avg.toFixed(3)}</td><td class="num">${m3.pre_sft.avg_rew.toFixed(3)}→${m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].avg_rew.toFixed(3)}</td><td class="num">100%</td><td>${JSON.stringify(m3.after_grpo_rounds[m3.after_grpo_rounds.length-1].dist)} (vs best champ ${m3.fixed_avg.ROBUST_GRU.toFixed(3)})</td></tr>`);
         }
         document.getElementById('aglSection').style.display = 'block';
         document.querySelector('#aglTable tbody').innerHTML = aRows.join('');
