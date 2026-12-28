@@ -27,6 +27,10 @@ import torch.nn.functional as F
 
 
 def ensure_deps() -> None:
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"])
+    except Exception:
+        pass
     pkgs = []
     for mod, pkg in (("peft", "peft"), ("qwen_vl_utils", "qwen-vl-utils")):
         try:
@@ -51,42 +55,70 @@ def find_file(name: str) -> Path:
 
 
 def find_yolo_val_images(max_n: int = 24) -> list[dict]:
-    """Select 24 balanced unseen Smash Karts validation images + real YOLO label ground truth."""
-    ki = Path("/kaggle/input")
+    """Select 24 balanced leak-free held-out Smash Karts validation images + YOLO labels."""
+    import shutil
+    import tarfile
+
+    val_vids = {"hUHd60TPB0o", "p7Z70ToVhpI", "ph1IBKiMBCo", "sa05PbMf3-4", "uelPy6WGMFc", "yii_q0OepQo"}
+    input_root = Path("/kaggle/input")
+    src = input_root / "kart-9000-smashkart-autolabeled"
+    if not src.exists():
+        matches = sorted(input_root.rglob("*smashkart*"))
+        src = matches[0] if matches else input_root
+
+    work = Path("/tmp/m22_val")
+    if work.exists():
+        shutil.rmtree(work)
+    rf, rl = work / "frames", work / "labels"
+    rf.mkdir(parents=True, exist_ok=True)
+    rl.mkdir(parents=True, exist_ok=True)
+
+    ft = src / "frames.tar.gz"
+    lt = src / "labels.tar.gz"
+    if ft.exists():
+        with tarfile.open(ft, "r:gz") as tf:
+            tf.extractall(rf)
+        frames_root = rf
+    else:
+        frames_root = src
+    if lt.exists():
+        with tarfile.open(lt, "r:gz") as tf:
+            tf.extractall(rl)
+        labels_root = rl
+    else:
+        labels_root = src
+
+    label_index = {lp.stem: lp for lp in labels_root.rglob("*.txt")}
     imgs_with_lbl = []
-    if ki.exists():
-        for img_p in sorted(ki.rglob("*.jpg")):
-            if "val" not in str(img_p).lower() and "valid" not in str(img_p).lower():
+    for img_p in sorted(frames_root.rglob("*.jpg")):
+        key = f"{img_p.parent.name}_{img_p.stem}"
+        vid = key.split("_frame_")[0]
+        if vid not in val_vids:
+            continue
+        lbl_p = label_index.get(key) or label_index.get(img_p.stem)
+        if lbl_p is None or lbl_p.stat().st_size == 0:
+            continue
+        txt = lbl_p.read_text().strip()
+        karts = boxes = 0
+        for ln in txt.splitlines():
+            sp = ln.split()
+            if not sp:
                 continue
-            parts = list(img_p.parts)
-            lbl_p = None
-            if "images" in parts:
-                idx = len(parts) - 1 - parts[::-1].index("images")
-                cand = Path(*parts[:idx], "labels", *parts[idx + 1 :]).with_suffix(".txt")
-                if cand.exists():
-                    lbl_p = cand
-            if lbl_p is None:
-                continue
-            txt = lbl_p.read_text().strip()
-            karts = boxes = 0
-            for ln in txt.splitlines():
-                sp = ln.split()
-                if not sp:
-                    continue
-                cls_id = int(float(sp[0]))
-                if cls_id == 1:
-                    karts += 1
-                else:
-                    boxes += 1
-            imgs_with_lbl.append({"path": str(img_p), "karts": karts, "boxes": boxes, "has_enemy": karts >= 2, "has_pickup": boxes >= 1})
-    pos = [x for x in imgs_with_lbl if x["has_enemy"]]
-    neg = [x for x in imgs_with_lbl if not x["has_enemy"]]
+            if int(float(sp[0])) == 1:
+                karts += 1
+            else:
+                boxes += 1
+        imgs_with_lbl.append({"path": str(img_p), "vid": vid, "karts": karts, "boxes": boxes, "has_enemy": karts >= 2, "has_pickup": boxes >= 1})
+
+    # Spread samples across videos for diversity
+    pos = [x for x in imgs_with_lbl if x["has_enemy"]][:: max(1, sum(1 for x in imgs_with_lbl if x["has_enemy"]) // 12)]
+    neg = [x for x in imgs_with_lbl if not x["has_enemy"]][:: max(1, sum(1 for x in imgs_with_lbl if not x["has_enemy"]) // 12)]
     half = max_n // 2
     sel = pos[:half] + neg[:half]
     if len(sel) < max_n:
         used = {x["path"] for x in sel}
         sel += [x for x in imgs_with_lbl if x["path"] not in used][: max_n - len(sel)]
-    print(f"[M22] Found {len(imgs_with_lbl)} val images (pos={len(pos)}, neg={len(neg)}); selected {len(sel)}")
+    print(f"[M22] Found {len(imgs_with_lbl)} held-out val images (6 vids); selected {len(sel)} (pos={sum(x['has_enemy'] for x in sel)}, neg={sum(not x['has_enemy'] for x in sel)})")
     return sel
 
 
@@ -115,7 +147,7 @@ def run_part_a_vlm() -> dict:
     proc = AutoProcessor.from_pretrained(model_id, min_pixels=256 * 28 * 28, max_pixels=480 * 28 * 28)
     vl = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         model_id,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
         device_map="auto",
     )
     vl.eval()
@@ -449,7 +481,7 @@ def run_part_b_lora_grpo() -> dict:
     model_id = "Qwen/Qwen2.5-1.5B-Instruct"
     tok = AutoTokenizer.from_pretrained(model_id)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
-    base = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float16, device_map="auto")
+    base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="auto")
     lora_cfg = LoraConfig(r=16, lora_alpha=32, target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], lora_dropout=0.05, task_type="CAUSAL_LM")
     model = get_peft_model(base, lora_cfg)
     model.print_trainable_parameters()
