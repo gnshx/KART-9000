@@ -1,0 +1,391 @@
+{
+  "version": "omega_v3_mappo_gru_vs_jax100_occlusion",
+  "device": "NVIDIA GeForce RTX 3060",
+  "init": "best_omega_v2_mappo_gru.pt",
+  "has_mappo_opps": true,
+  "total_steps": 11993088,
+  "elapsed_s": 971.6,
+  "pre": {
+    "4p_champs": {
+      "mode": "4P_vs_Vec_FFA_8P",
+      "games": 128,
+      "win_rate": 0.4453,
+      "avg_rew": 29.302,
+      "elims_all": 1130
+    },
+    "2p_vec": {
+      "reward_wr": 0.7891,
+      "avg_rew": 26.86
+    },
+    "2p_guided": {
+      "reward_wr": 0.875,
+      "avg_rew": 17.127
+    },
+    "2p_drop50": {
+      "reward_wr": 0.8672,
+      "avg_rew": 16.478
+    },
+    "score": 0.6191,
+    "2p_m202": {
+      "reward_wr": 0.6641,
+      "avg_rew": 21.166
+    },
+    "2p_jax100": {
+      "reward_wr": 0.5,
+      "avg_rew": 22.823
+    }
+  },
+  "best_score": 0.643,
+  "history": [
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.3281,
+        "avg_rew": 26.96,
+        "elims_all": 1101
+      },
+      "2p_vec": {
+        "reward_wr": 0.6328,
+        "avg_rew": 24.588
+      },
+      "2p_guided": {
+        "reward_wr": 0.8516,
+        "avg_rew": 15.437
+      },
+      "2p_drop50": {
+        "reward_wr": 0.8672,
+        "avg_rew": 13.798
+      },
+      "score": 0.5648,
+      "2p_m202": {
+        "reward_wr": 0.5781,
+        "avg_rew": 23.24
+      },
+      "2p_jax100": {
+        "reward_wr": 0.4844,
+        "avg_rew": 22.241
+      },
+      "upd": 40,
+      "steps": 1310720,
+      "ent": 0.981,
+      "kl": 0.0026,
+      "elapsed_s": 103.7
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.3047,
+        "avg_rew": 25.67,
+        "elims_all": 1097
+      },
+      "2p_vec": {
+        "reward_wr": 0.7578,
+        "avg_rew": 25.934
+      },
+      "2p_guided": {
+        "reward_wr": 0.8359,
+        "avg_rew": 14.045
+      },
+      "2p_drop50": {
+        "reward_wr": 0.8281,
+        "avg_rew": 12.383
+      },
+      "score": 0.5527,
+      "2p_m202": {
+        "reward_wr": 0.6719,
+        "avg_rew": 23.645
+      },
+      "2p_jax100": {
+        "reward_wr": 0.4453,
+        "avg_rew": 21.695
+      },
+      "upd": 80,
+      "steps": 2621440,
+      "ent": 0.999,
+      "kl": 0.0015,
+      "elapsed_s": 206.6
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.3516,
+        "avg_rew": 26.441,
+        "elims_all": 1101
+      },
+      "2p_vec": {
+        "reward_wr": 0.7344,
+        "avg_rew": 25.813
+      },
+      "2p_guided": {
+        "reward_wr": 0.8594,
+        "avg_rew": 15.94
+      },
+      "2p_drop50": {
+        "reward_wr": 0.875,
+        "avg_rew": 14.617
+      },
+      "score": 0.5879,
+      "2p_m202": {
+        "reward_wr": 0.6172,
+        "avg_rew": 23.288
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5156,
+        "avg_rew": 23.207
+      },
+      "upd": 120,
+      "steps": 3932160,
+      "ent": 0.905,
+      "kl": 0.0022,
+      "elapsed_s": 309.7
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.4062,
+        "avg_rew": 26.835,
+        "elims_all": 1090
+      },
+      "2p_vec": {
+        "reward_wr": 0.7344,
+        "avg_rew": 26.282
+      },
+      "2p_guided": {
+        "reward_wr": 0.875,
+        "avg_rew": 14.114
+      },
+      "2p_drop50": {
+        "reward_wr": 0.9219,
+        "avg_rew": 12.998
+      },
+      "score": 0.6351,
+      "2p_m202": {
+        "reward_wr": 0.6328,
+        "avg_rew": 22.976
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5859,
+        "avg_rew": 24.576
+      },
+      "upd": 160,
+      "steps": 5242880,
+      "ent": 0.847,
+      "kl": 0.0015,
+      "elapsed_s": 412.7
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.4375,
+        "avg_rew": 29.062,
+        "elims_all": 1107
+      },
+      "2p_vec": {
+        "reward_wr": 0.75,
+        "avg_rew": 27.856
+      },
+      "2p_guided": {
+        "reward_wr": 0.9219,
+        "avg_rew": 16.944
+      },
+      "2p_drop50": {
+        "reward_wr": 0.9141,
+        "avg_rew": 15.516
+      },
+      "score": 0.643,
+      "2p_m202": {
+        "reward_wr": 0.7188,
+        "avg_rew": 24.322
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5156,
+        "avg_rew": 24.459
+      },
+      "upd": 200,
+      "steps": 6553600,
+      "ent": 0.804,
+      "kl": 0.0032,
+      "elapsed_s": 515.7
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.3438,
+        "avg_rew": 27.852,
+        "elims_all": 1109
+      },
+      "2p_vec": {
+        "reward_wr": 0.6719,
+        "avg_rew": 23.492
+      },
+      "2p_guided": {
+        "reward_wr": 0.9219,
+        "avg_rew": 19.153
+      },
+      "2p_drop50": {
+        "reward_wr": 0.875,
+        "avg_rew": 16.537
+      },
+      "score": 0.5742,
+      "2p_m202": {
+        "reward_wr": 0.6172,
+        "avg_rew": 22.451
+      },
+      "2p_jax100": {
+        "reward_wr": 0.4453,
+        "avg_rew": 22.474
+      },
+      "upd": 240,
+      "steps": 7864320,
+      "ent": 0.664,
+      "kl": 0.0023,
+      "elapsed_s": 618.8
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.375,
+        "avg_rew": 27.133,
+        "elims_all": 1080
+      },
+      "2p_vec": {
+        "reward_wr": 0.7969,
+        "avg_rew": 26.438
+      },
+      "2p_guided": {
+        "reward_wr": 0.9531,
+        "avg_rew": 16.808
+      },
+      "2p_drop50": {
+        "reward_wr": 0.9062,
+        "avg_rew": 15.605
+      },
+      "score": 0.6086,
+      "2p_m202": {
+        "reward_wr": 0.6953,
+        "avg_rew": 24.604
+      },
+      "2p_jax100": {
+        "reward_wr": 0.4609,
+        "avg_rew": 22.261
+      },
+      "upd": 280,
+      "steps": 9175040,
+      "ent": 0.822,
+      "kl": 0.0028,
+      "elapsed_s": 721.8
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.3984,
+        "avg_rew": 26.607,
+        "elims_all": 1072
+      },
+      "2p_vec": {
+        "reward_wr": 0.7422,
+        "avg_rew": 25.07
+      },
+      "2p_guided": {
+        "reward_wr": 0.8516,
+        "avg_rew": 16.467
+      },
+      "2p_drop50": {
+        "reward_wr": 0.8594,
+        "avg_rew": 14.879
+      },
+      "score": 0.5981,
+      "2p_m202": {
+        "reward_wr": 0.5781,
+        "avg_rew": 21.227
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5391,
+        "avg_rew": 22.695
+      },
+      "upd": 320,
+      "steps": 10485760,
+      "ent": 0.568,
+      "kl": 0.0022,
+      "elapsed_s": 824.8
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.4297,
+        "avg_rew": 27.253,
+        "elims_all": 1100
+      },
+      "2p_vec": {
+        "reward_wr": 0.6797,
+        "avg_rew": 26.358
+      },
+      "2p_guided": {
+        "reward_wr": 0.8906,
+        "avg_rew": 17.675
+      },
+      "2p_drop50": {
+        "reward_wr": 0.8906,
+        "avg_rew": 16.04
+      },
+      "score": 0.6367,
+      "2p_m202": {
+        "reward_wr": 0.6797,
+        "avg_rew": 23.611
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5547,
+        "avg_rew": 24.977
+      },
+      "upd": 360,
+      "steps": 11796480,
+      "ent": 0.728,
+      "kl": 0.0028,
+      "elapsed_s": 927.7
+    },
+    {
+      "4p_champs": {
+        "mode": "4P_vs_Vec_FFA_8P",
+        "games": 128,
+        "win_rate": 0.375,
+        "avg_rew": 28.462,
+        "elims_all": 1100
+      },
+      "2p_vec": {
+        "reward_wr": 0.6953,
+        "avg_rew": 25.044
+      },
+      "2p_guided": {
+        "reward_wr": 0.9297,
+        "avg_rew": 17.286
+      },
+      "2p_drop50": {
+        "reward_wr": 0.9062,
+        "avg_rew": 17.944
+      },
+      "score": 0.6328,
+      "2p_m202": {
+        "reward_wr": 0.6641,
+        "avg_rew": 23.071
+      },
+      "2p_jax100": {
+        "reward_wr": 0.5859,
+        "avg_rew": 24.471
+      },
+      "upd": 366,
+      "steps": 11993088,
+      "ent": 0.676,
+      "kl": 0.0033,
+      "elapsed_s": 956.2
+    }
+  ]
+}

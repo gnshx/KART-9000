@@ -1,0 +1,113 @@
+{
+  "elapsed_s": 97.08,
+  "duels": {
+    "OMEGA_v3_GRU vs OMEGA_v2_GRU": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.61,
+        "ci95_low": 0.51,
+        "ci95_high": 0.7
+      },
+      "combat_wr": {
+        "mean": 0.615,
+        "ci95_low": 0.525,
+        "ci95_high": 0.705
+      },
+      "elims": "287-239",
+      "slow_pct": 5.47
+    },
+    "OMEGA_v3_GRU vs JAX_CTDE_100M": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.49,
+        "ci95_low": 0.4,
+        "ci95_high": 0.58
+      },
+      "combat_wr": {
+        "mean": 0.525,
+        "ci95_low": 0.435,
+        "ci95_high": 0.62
+      },
+      "elims": "314-304",
+      "slow_pct": 5.77
+    },
+    "OMEGA_v3_GRU vs MAPPO_Ens5": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.58,
+        "ci95_low": 0.48,
+        "ci95_high": 0.68
+      },
+      "combat_wr": {
+        "mean": 0.565,
+        "ci95_low": 0.46,
+        "ci95_high": 0.67
+      },
+      "elims": "321-297",
+      "slow_pct": 5.74
+    },
+    "OMEGA_v3_GRU vs VecPPO_v2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.715,
+        "ci95_low": 0.62,
+        "ci95_high": 0.805
+      },
+      "combat_wr": {
+        "mean": 0.765,
+        "ci95_low": 0.675,
+        "ci95_high": 0.8451
+      },
+      "elims": "326-253",
+      "slow_pct": 7.43
+    },
+    "OMEGA_v3_GRU vs Guided+ARv2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.93,
+        "ci95_low": 0.88,
+        "ci95_high": 0.97
+      },
+      "combat_wr": {
+        "mean": 0.99,
+        "ci95_low": 0.97,
+        "ci95_high": 1.0
+      },
+      "elims": "227-19",
+      "slow_pct": 6.64
+    }
+  },
+  "drop50_vs_guided": {
+    "games": 60,
+    "reward_wr": {
+      "mean": 0.8667,
+      "ci95_low": 0.7833,
+      "ci95_high": 0.9333
+    },
+    "combat_wr": {
+      "mean": 0.9333,
+      "ci95_low": 0.8667,
+      "ci95_high": 0.9833
+    },
+    "elims": "109-21",
+    "slow_pct": 6.28
+  },
+  "arena_v25_omega_v3": {
+    "open_ring": {
+      "wr": 0.925,
+      "elims": "95-11"
+    },
+    "corridors": {
+      "wr": 0.875,
+      "elims": "67-6"
+    },
+    "central_pillar": {
+      "wr": 0.925,
+      "elims": "87-9"
+    },
+    "gauntlet": {
+      "wr": 0.85,
+      "elims": "68-3"
+    }
+  }
+}
