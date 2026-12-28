@@ -1,0 +1,17 @@
+{
+  "id": "nahiwin/kart-9000-m22-vlm-m23-lora-gpu",
+  "title": "KART 9000 M22 VLM M23 LoRA GPU",
+  "code_file": "run_m22_vlm_m23_lora.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "nahiwin/kart-9000-smashkart-autolabeled",
+    "nahiwin/kart-9000-champions-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
