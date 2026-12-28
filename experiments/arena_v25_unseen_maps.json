@@ -1,0 +1,56 @@
+{
+  "Distilled_VH": {
+    "open_ring": {
+      "wr": 0.925,
+      "elims": "100-15"
+    },
+    "corridors": {
+      "wr": 0.975,
+      "elims": "75-9"
+    },
+    "central_pillar": {
+      "wr": 0.975,
+      "elims": "83-10"
+    },
+    "gauntlet": {
+      "wr": 0.95,
+      "elims": "70-5"
+    }
+  },
+  "Robust_GRU": {
+    "open_ring": {
+      "wr": 1.0,
+      "elims": "90-9"
+    },
+    "corridors": {
+      "wr": 0.925,
+      "elims": "71-6"
+    },
+    "central_pillar": {
+      "wr": 0.975,
+      "elims": "89-12"
+    },
+    "gauntlet": {
+      "wr": 0.925,
+      "elims": "75-2"
+    }
+  },
+  "VecPPO_v2": {
+    "open_ring": {
+      "wr": 0.9,
+      "elims": "83-15"
+    },
+    "corridors": {
+      "wr": 0.725,
+      "elims": "36-9"
+    },
+    "central_pillar": {
+      "wr": 1.0,
+      "elims": "76-8"
+    },
+    "gauntlet": {
+      "wr": 0.925,
+      "elims": "67-2"
+    }
+  }
+}
