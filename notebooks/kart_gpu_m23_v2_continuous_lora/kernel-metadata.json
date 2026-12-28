@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-m23-v2-continuous-lora-gpu",
+  "title": "KART 9000 M23 v2 Continuous LoRA GPU",
+  "code_file": "run_m23_v2_continuous_lora.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["nahiwin/kart-9000-champions-v1"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
