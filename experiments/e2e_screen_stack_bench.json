@@ -1,0 +1,109 @@
+{
+  "frames": 40,
+  "real_images": true,
+  "enemy_frames": 21,
+  "ego_frames": 40,
+  "fire_frames": 0,
+  "yolo_p50_ms": 25.65,
+  "yolo_p95_ms": 26.73,
+  "mot_plus_gru_p50_ms": 0.432,
+  "mot_plus_gru_p95_ms": 0.46,
+  "total_p50_ms": 26.07,
+  "total_p95_ms": 27.16,
+  "sanity_actions": {
+    "enemy_left_near": [
+      [
+        "a",
+        "w"
+      ],
+      [
+        "a",
+        "w"
+      ],
+      [
+        "a",
+        "w"
+      ],
+      [
+        "a",
+        "w"
+      ]
+    ],
+    "enemy_center_near": [
+      [
+        "space"
+      ],
+      [
+        "space"
+      ],
+      [
+        "space"
+      ],
+      [
+        "space"
+      ]
+    ],
+    "enemy_center_far": [
+      [
+        "d",
+        "w"
+      ],
+      [
+        "d",
+        "w"
+      ],
+      [
+        "d",
+        "w"
+      ],
+      [
+        "d",
+        "w"
+      ]
+    ],
+    "enemy_right_near": [
+      [
+        "d"
+      ],
+      [
+        "d"
+      ],
+      [
+        "d"
+      ],
+      [
+        "d"
+      ]
+    ],
+    "enemy_right_DROP": [
+      [
+        "d"
+      ],
+      [
+        "d"
+      ],
+      [
+        "d"
+      ],
+      [
+        "d"
+      ]
+    ],
+    "pickup_right": [
+      [
+        "w"
+      ],
+      [
+        "w"
+      ],
+      [
+        "d",
+        "w"
+      ],
+      [
+        "d",
+        "w"
+      ]
+    ]
+  }
+}

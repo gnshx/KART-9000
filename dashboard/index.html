@@ -650,7 +650,9 @@
           ).join('');
         }
         if (y3 && y3l) {
-          document.getElementById('yoloV3Box').innerHTML = `<div class="kpi-note"><strong>YOLO11s v3 (19.15 MB, default):</strong> mAP@50=${(y3.best_mAP50*100).toFixed(2)}%, mAP@50-95=${(y3.best_mAP50_95*100).toFixed(2)}% (+1.00pp vs v8s), R=${(y3.best_recall*100).toFixed(1)}% · Unseen-40 4-thread CPU: <strong>p50 ${y3l.yolo11s_9k_v3.p50_ms}ms / p95 ${y3l.yolo11s_9k_v3.p95_ms}ms</strong> (vs v8s ${y3l.yolov8s_9k_v2.p50_ms}/${y3l.yolov8s_9k_v2.p95_ms}ms).</div>`;
+          const e2e = data.e2e_screen_stack || null;
+          const e2eTxt = e2e ? ` · <strong>Full Live Stack (YOLO11s+MOT+Robust_GRU):</strong> p50 ${e2e.total_p50_ms}ms / p95 ${e2e.total_p95_ms}ms (~${(1000/e2e.total_p50_ms).toFixed(0)} FPS, ego ${e2e.ego_frames}/${e2e.frames}).` : '';
+          document.getElementById('yoloV3Box').innerHTML = `<div class="kpi-note"><strong>YOLO11s v3 (19.15 MB, default):</strong> mAP@50=${(y3.best_mAP50*100).toFixed(2)}%, mAP@50-95=${(y3.best_mAP50_95*100).toFixed(2)}% (+1.00pp vs v8s), R=${(y3.best_recall*100).toFixed(1)}% · Unseen-40 4-thread CPU: <strong>p50 ${y3l.yolo11s_9k_v3.p50_ms}ms / p95 ${y3l.yolo11s_9k_v3.p95_ms}ms</strong> (vs v8s ${y3l.yolov8s_9k_v2.p50_ms}/${y3l.yolov8s_9k_v2.p95_ms}ms)${e2eTxt}</div>`;
         }
         const gmx = data.gru_mlp_ensemble_and_occlusion || null;
         if (gmx && gmx.ffa_8p_cross_arch) {

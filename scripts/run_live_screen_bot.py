@@ -13,9 +13,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from environments.game_adapter.browser_adapter import ACTION_TO_KEYS
+from perception.screen_to_state import mot_state_to_obs_lidar
 from perception.state_estimation.world_state import WorldState
 from perception.tracking.mot_tracker import TemporalMOTTracker
 from scripts.run_screen_agent import decide_action_from_world_state
+from scripts.train_bc_lidar_factored import featurize_ego
 
 
 def main() -> None:
@@ -32,6 +34,13 @@ def main() -> None:
         ),
     )
     parser.add_argument("--conf", type=float, default=0.4)
+    parser.add_argument(
+        "--policy",
+        choices=("robust_gru", "heuristic"),
+        default="robust_gru" if Path("models/checkpoints/best_robust_gru.pt").exists() else "heuristic",
+        help="Action policy behind YOLO11s + TemporalMOTTracker",
+    )
+    parser.add_argument("--policy-ckpt", type=str, default="models/checkpoints/best_robust_gru.pt")
     parser.add_argument("--live", action="store_true", help="Enable keyboard control (private rooms only)")
     parser.add_argument("--device", type=str, default="0")
     parser.add_argument("--max-steps", type=int, default=500)
@@ -71,7 +80,22 @@ def main() -> None:
 
     model = YOLO(args.weights)
     tracker = TemporalMOTTracker()
-    print(f"[KART-9000] Live bot started | weights={args.weights} | mot_ego=True | dry_run={not args.live} | Esc to stop")
+    gru_policy = None
+    gru_h = None
+    torch_mod = None
+    if args.policy == "robust_gru" and Path(args.policy_ckpt).exists():
+        import torch
+        from scripts.eval_gru_ppo_canonical import FactoredGRUActorCritic
+
+        torch_mod = torch
+        torch.set_num_threads(1)
+        ck = torch.load(Path(args.policy_ckpt), map_location="cpu", weights_only=False)
+        gru_policy = FactoredGRUActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 256)))
+        gru_policy.load_state_dict(ck["state_dict"])
+        gru_policy.eval()
+        gru_h = torch.zeros(1, gru_policy.hidden)
+    active_policy = "robust_gru" if gru_policy is not None else "heuristic"
+    print(f"[KART-9000] Live bot started | weights={args.weights} | policy={active_policy} | mot_ego=True | dry_run={not args.live} | Esc to stop")
     prev_thumb = None
     still_count = 0
     recover_left = 0
@@ -123,6 +147,10 @@ def main() -> None:
                 if recover_left > 0:
                     action = (recover_dir * 3 + 0) * 2 + 0  # reverse + alternating turn
                     recover_left -= 1
+                elif gru_policy is not None and torch_mod is not None:
+                    o16, lid8 = mot_state_to_obs_lidar(tws, step_frac=step / max(1, args.max_steps))
+                    x_t = torch_mod.from_numpy(featurize_ego(o16, lid8)).unsqueeze(0)
+                    action, gru_h = gru_policy.act_greedy(x_t, gru_h)
                 else:
                     # MOT already removed ego kart while preserving centered enemies ahead
                     ws = WorldState(timestamp=tws["timestamp"], opponents=opponents, pickups=pickups, confidence=1.0)
