@@ -1,0 +1,99 @@
+{
+  "duels": {
+    "JAX_4P_100M vs Guided+ARv2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.95,
+        "ci95_low": 0.91,
+        "ci95_high": 0.99
+      },
+      "combat_wr": {
+        "mean": 0.99,
+        "ci95_low": 0.97,
+        "ci95_high": 1.0
+      },
+      "elims": "208-25",
+      "slow_pct": 3.92
+    },
+    "JAX_4P_100M vs VecPPO_v2": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.25,
+        "ci95_low": 0.16,
+        "ci95_high": 0.34
+      },
+      "combat_wr": {
+        "mean": 0.225,
+        "ci95_low": 0.15,
+        "ci95_high": 0.31
+      },
+      "elims": "225-321",
+      "slow_pct": 5.24
+    },
+    "JAX_4P_100M vs MAPPO_s202": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.1,
+        "ci95_low": 0.05,
+        "ci95_high": 0.16
+      },
+      "combat_wr": {
+        "mean": 0.085,
+        "ci95_low": 0.04,
+        "ci95_high": 0.14
+      },
+      "elims": "193-336",
+      "slow_pct": 4.96
+    },
+    "JAX_4P_100M vs Trinity_GRU": {
+      "games": 100,
+      "reward_wr": {
+        "mean": 0.14,
+        "ci95_low": 0.07,
+        "ci95_high": 0.21
+      },
+      "combat_wr": {
+        "mean": 0.14,
+        "ci95_low": 0.07,
+        "ci95_high": 0.21
+      },
+      "elims": "208-325",
+      "slow_pct": 4.18
+    }
+  },
+  "ffa_4p_vs_orig3": {
+    "JAX_4P_100M": {
+      "win_rate": 0.21,
+      "mean_placement": 2.66,
+      "avg_reward": 25.378,
+      "elims": 316,
+      "deaths": 335,
+      "slow_pct": 4.5
+    },
+    "VecPPO_v2": {
+      "win_rate": 0.41,
+      "mean_placement": 2.09,
+      "avg_reward": 32.114,
+      "elims": 365,
+      "deaths": 310,
+      "slow_pct": 9.05
+    },
+    "FFA_v2": {
+      "win_rate": 0.21,
+      "mean_placement": 2.49,
+      "avg_reward": 26.879,
+      "elims": 328,
+      "deaths": 330,
+      "slow_pct": 5.83
+    },
+    "8P_raw": {
+      "win_rate": 0.17,
+      "mean_placement": 2.76,
+      "avg_reward": 23.11,
+      "elims": 292,
+      "deaths": 326,
+      "slow_pct": 6.68
+    }
+  },
+  "elapsed_s": 74.57
+}
