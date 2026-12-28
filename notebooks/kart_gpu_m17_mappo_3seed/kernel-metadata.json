@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-m17-mappo-3seed-gpu",
+  "title": "KART 9000 M17 MAPPO 3Seed GPU",
+  "code_file": "train_m17_mappo_3seed.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-champions-v1"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -145687,5 +145687,75 @@
       "1": 0.1,
       "2": 0.1
     }
+  },
+  "m18_rssm": {
+    "model": "M18_RSSM(deter=192, stoch=32)",
+    "device": "Tesla T4",
+    "train_steps": 196608,
+    "elapsed_s": 159.3,
+    "train_history": [
+      {
+        "ep": 5,
+        "obs_mse": 0.05516,
+        "rew_mse": 0.76042,
+        "kl": 4.7525
+      },
+      {
+        "ep": 10,
+        "obs_mse": 0.03109,
+        "rew_mse": 0.09707,
+        "kl": 7.7553
+      },
+      {
+        "ep": 15,
+        "obs_mse": 0.0226,
+        "rew_mse": 0.07273,
+        "kl": 7.8607
+      },
+      {
+        "ep": 20,
+        "obs_mse": 0.01761,
+        "rew_mse": 0.05557,
+        "kl": 8.103
+      },
+      {
+        "ep": 25,
+        "obs_mse": 0.01461,
+        "rew_mse": 0.04972,
+        "kl": 8.1951
+      }
+    ],
+    "horizons": {
+      "H=1": {
+        "v1_persist_mse": 0.01126,
+        "v2_mlp_mse": 0.00839,
+        "m18_rssm_mse": 0.02063
+      },
+      "H=3": {
+        "v1_persist_mse": 0.02581,
+        "v2_mlp_mse": 0.01708,
+        "m18_rssm_mse": 0.02876
+      },
+      "H=5": {
+        "v1_persist_mse": 0.04024,
+        "v2_mlp_mse": 0.02467,
+        "m18_rssm_mse": 0.03579
+      },
+      "H=10": {
+        "v1_persist_mse": 0.08002,
+        "v2_mlp_mse": 0.04613,
+        "m18_rssm_mse": 0.05843
+      },
+      "H=15": {
+        "v1_persist_mse": 0.11856,
+        "v2_mlp_mse": 0.06204,
+        "m18_rssm_mse": 0.08035
+      }
+    },
+    "mpc_vs_vec_ppo_v2": {
+      "games": 64,
+      "rssm_mpc_wr": 0.0469,
+      "raw_distilled_vh_wr": 0.4688
+    }
   }
 }
