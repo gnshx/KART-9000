@@ -110,6 +110,7 @@ def main() -> None:
         "omega_v2_metrics": load_json("experiments/kaggle_omega_v2_mappo_gru/omega_v2_mappo_gru/omega_v2_mappo_gru_metrics.json"),
         "omega_v2_canonical": load_json("experiments/omega_v2_mappo_gru_canonical_eval.json"),
         "m23_v2_continuous": load_json("experiments/kaggle_m23_v2_continuous_lora/m23_v2/m23_v2_summary.json"),
+        "apex_saferouter_v2": load_json("experiments/apex_saferouter_v2_eval.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
