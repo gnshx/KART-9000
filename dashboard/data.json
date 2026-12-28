@@ -145757,5 +145757,622 @@
       "rssm_mpc_wr": 0.0469,
       "raw_distilled_vh_wr": 0.4688
     }
+  },
+  "league_gru_4p_eval": {
+    "elapsed_s": 231.27,
+    "latency": {
+      "p50_ms": 0.132,
+      "p95_ms": 0.1377,
+      "max_hz_est": 7525.7
+    },
+    "duels_b3": [
+      {
+        "matchup": "League_GRU vs VecPPO_v2",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.56,
+          "ci95_low": 0.46,
+          "ci95_high": 0.65
+        },
+        "combat_wr": {
+          "mean": 0.56,
+          "ci95_low": 0.47,
+          "ci95_high": 0.65
+        },
+        "elims": "275-253",
+        "slow_pct": 12.42
+      },
+      {
+        "matchup": "League_GRU vs Duel_Polish",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.64,
+          "ci95_low": 0.54,
+          "ci95_high": 0.73
+        },
+        "combat_wr": {
+          "mean": 0.66,
+          "ci95_low": 0.575,
+          "ci95_high": 0.74
+        },
+        "elims": "266-231",
+        "slow_pct": 13.52
+      },
+      {
+        "matchup": "League_GRU vs Distilled_VH",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.69,
+          "ci95_low": 0.6,
+          "ci95_high": 0.77
+        },
+        "combat_wr": {
+          "mean": 0.745,
+          "ci95_low": 0.66,
+          "ci95_high": 0.8201
+        },
+        "elims": "293-211",
+        "slow_pct": 11.2
+      },
+      {
+        "matchup": "League_GRU vs Robust_GRU",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.75,
+          "ci95_low": 0.67,
+          "ci95_high": 0.83
+        },
+        "combat_wr": {
+          "mean": 0.79,
+          "ci95_low": 0.71,
+          "ci95_high": 0.87
+        },
+        "elims": "276-195",
+        "slow_pct": 10.53
+      },
+      {
+        "matchup": "League_GRU vs FFA_v2",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.77,
+          "ci95_low": 0.68,
+          "ci95_high": 0.85
+        },
+        "combat_wr": {
+          "mean": 0.86,
+          "ci95_low": 0.79,
+          "ci95_high": 0.92
+        },
+        "elims": "278-150",
+        "slow_pct": 12.14
+      },
+      {
+        "matchup": "League_GRU vs 8P_raw",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.75,
+          "ci95_low": 0.66,
+          "ci95_high": 0.84
+        },
+        "combat_wr": {
+          "mean": 0.82,
+          "ci95_low": 0.73,
+          "ci95_high": 0.9
+        },
+        "elims": "238-132",
+        "slow_pct": 11.25
+      },
+      {
+        "matchup": "League_GRU vs Guided+ARv2",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.87,
+          "ci95_low": 0.8,
+          "ci95_high": 0.93
+        },
+        "combat_wr": {
+          "mean": 0.92,
+          "ci95_low": 0.86,
+          "ci95_high": 0.97
+        },
+        "elims": "181-35",
+        "slow_pct": 12.06
+      },
+      {
+        "matchup": "League_GRU vs Expert+ARv2",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.87,
+          "ci95_low": 0.8,
+          "ci95_high": 0.93
+        },
+        "combat_wr": {
+          "mean": 0.89,
+          "ci95_low": 0.825,
+          "ci95_high": 0.95
+        },
+        "elims": "218-48",
+        "slow_pct": 9.86
+      },
+      {
+        "matchup": "League_GRU vs DAggerR2",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.86,
+          "ci95_low": 0.79,
+          "ci95_high": 0.92
+        },
+        "combat_wr": {
+          "mean": 0.875,
+          "ci95_low": 0.805,
+          "ci95_high": 0.935
+        },
+        "elims": "181-38",
+        "slow_pct": 11.23
+      },
+      {
+        "matchup": "League_GRU vs RandomBot",
+        "games": 100,
+        "reward_wr": {
+          "mean": 0.93,
+          "ci95_low": 0.87,
+          "ci95_high": 0.98
+        },
+        "combat_wr": {
+          "mean": 0.99,
+          "ci95_low": 0.975,
+          "ci95_high": 1.0
+        },
+        "elims": "179-1",
+        "slow_pct": 14.49
+      }
+    ],
+    "ffa_4p_b4": {
+      "League_GRU": {
+        "win_rate": 0.1,
+        "mean_placement": 2.87,
+        "avg_reward": 23.064,
+        "elims": 282,
+        "deaths": 280,
+        "stuck_pct": 12.64
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.34,
+        "mean_placement": 2.23,
+        "avg_reward": 30.844,
+        "elims": 362,
+        "deaths": 337,
+        "stuck_pct": 7.4
+      },
+      "Distilled_VH": {
+        "win_rate": 0.39,
+        "mean_placement": 2.1,
+        "avg_reward": 32.924,
+        "elims": 373,
+        "deaths": 325,
+        "stuck_pct": 5.55
+      },
+      "FFA_v2": {
+        "win_rate": 0.17,
+        "mean_placement": 2.8,
+        "avg_reward": 21.742,
+        "elims": 306,
+        "deaths": 381,
+        "stuck_pct": 4.84
+      }
+    },
+    "ffa_8p_b4": {
+      "League_GRU": {
+        "win_rate": 0.1125,
+        "mean_placement": 4.74,
+        "avg_reward": 29.98,
+        "elims": 289,
+        "deaths": 281,
+        "stuck_pct": 13.99
+      },
+      "Robust_GRU": {
+        "win_rate": 0.1375,
+        "mean_placement": 4.01,
+        "avg_reward": 35.997,
+        "elims": 343,
+        "deaths": 321,
+        "stuck_pct": 7.4
+      },
+      "Distilled_VH": {
+        "win_rate": 0.15,
+        "mean_placement": 3.79,
+        "avg_reward": 37.79,
+        "elims": 350,
+        "deaths": 326,
+        "stuck_pct": 7.32
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.1625,
+        "mean_placement": 4.45,
+        "avg_reward": 32.18,
+        "elims": 313,
+        "deaths": 320,
+        "stuck_pct": 11.87
+      },
+      "FFA_v2": {
+        "win_rate": 0.075,
+        "mean_placement": 4.54,
+        "avg_reward": 32.863,
+        "elims": 322,
+        "deaths": 321,
+        "stuck_pct": 6.55
+      },
+      "8P_raw": {
+        "win_rate": 0.1375,
+        "mean_placement": 4.94,
+        "avg_reward": 28.908,
+        "elims": 296,
+        "deaths": 335,
+        "stuck_pct": 8.36
+      },
+      "GRU_8P": {
+        "win_rate": 0.1,
+        "mean_placement": 5.03,
+        "avg_reward": 28.963,
+        "elims": 294,
+        "deaths": 316,
+        "stuck_pct": 7.14
+      },
+      "Duel_Polish": {
+        "win_rate": 0.125,
+        "mean_placement": 4.51,
+        "avg_reward": 32.554,
+        "elims": 310,
+        "deaths": 297,
+        "stuck_pct": 14.86
+      }
+    },
+    "b5_hard": [
+      {
+        "shift": "nominal",
+        "reward_wr": {
+          "mean": 0.8167,
+          "ci95_low": 0.7167,
+          "ci95_high": 0.9
+        },
+        "combat_wr": {
+          "mean": 0.925,
+          "ci95_low": 0.8583,
+          "ci95_high": 0.975
+        },
+        "elims": "99-16",
+        "slow_pct": 18.1,
+        "combat_retention": 1.0
+      },
+      {
+        "shift": "dense_obstacles",
+        "reward_wr": {
+          "mean": 0.8667,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.8583,
+          "ci95_low": 0.7667,
+          "ci95_high": 0.9417
+        },
+        "elims": "75-10",
+        "slow_pct": 19.36,
+        "combat_retention": 0.928
+      },
+      {
+        "shift": "slippery_fast",
+        "reward_wr": {
+          "mean": 0.8,
+          "ci95_low": 0.6833,
+          "ci95_high": 0.9
+        },
+        "combat_wr": {
+          "mean": 0.8167,
+          "ci95_low": 0.7083,
+          "ci95_high": 0.9083
+        },
+        "elims": "71-16",
+        "slow_pct": 16.85,
+        "combat_retention": 0.883
+      },
+      {
+        "shift": "latency_2step",
+        "reward_wr": {
+          "mean": 0.8,
+          "ci95_low": 0.6833,
+          "ci95_high": 0.9
+        },
+        "combat_wr": {
+          "mean": 0.8,
+          "ci95_low": 0.6833,
+          "ci95_high": 0.9
+        },
+        "elims": "101-23",
+        "slow_pct": 15.08,
+        "combat_retention": 0.865
+      },
+      {
+        "shift": "noisy_obs",
+        "reward_wr": {
+          "mean": 0.8667,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8333,
+          "ci95_high": 0.9667
+        },
+        "elims": "103-23",
+        "slow_pct": 12.2,
+        "combat_retention": 0.973
+      }
+    ],
+    "dropout_stress": {
+      "drop_0": {
+        "reward_wr": {
+          "mean": 0.9083,
+          "ci95_low": 0.8167,
+          "ci95_high": 0.9833
+        },
+        "combat_wr": {
+          "mean": 0.9167,
+          "ci95_low": 0.8333,
+          "ci95_high": 0.9833
+        },
+        "elims": "112-20",
+        "slow_pct": 13.13
+      },
+      "drop_25": {
+        "reward_wr": {
+          "mean": 0.8667,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.95
+        },
+        "combat_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8167,
+          "ci95_high": 0.9667
+        },
+        "elims": "104-22",
+        "slow_pct": 10.86
+      },
+      "drop_50": {
+        "reward_wr": {
+          "mean": 0.85,
+          "ci95_low": 0.7667,
+          "ci95_high": 0.9333
+        },
+        "combat_wr": {
+          "mean": 0.8833,
+          "ci95_low": 0.8,
+          "ci95_high": 0.95
+        },
+        "elims": "86-23",
+        "slow_pct": 9.33
+      }
+    },
+    "arena_v25_maps": {
+      "open_ring": {
+        "wr": 0.825,
+        "elims": "67-14"
+      },
+      "corridors": {
+        "wr": 0.8,
+        "elims": "51-7"
+      },
+      "central_pillar": {
+        "wr": 0.875,
+        "elims": "73-7"
+      },
+      "gauntlet": {
+        "wr": 0.875,
+        "elims": "64-12"
+      }
+    }
+  },
+  "grand_trinity_eval": {
+    "elapsed_s": 234.36,
+    "duels": {
+      "Trinity vs VecPPO_v2": {
+        "reward_wr": {
+          "mean": 0.64,
+          "ci95_low": 0.54,
+          "ci95_high": 0.73
+        },
+        "combat_wr": {
+          "mean": 0.655,
+          "ci95_low": 0.565,
+          "ci95_high": 0.74
+        },
+        "elims": "320-280",
+        "slow_pct": 6.12
+      },
+      "Trinity_L vs VecPPO_v2": {
+        "reward_wr": {
+          "mean": 0.63,
+          "ci95_low": 0.52,
+          "ci95_high": 0.74
+        },
+        "combat_wr": {
+          "mean": 0.635,
+          "ci95_low": 0.5349,
+          "ci95_high": 0.7351
+        },
+        "elims": "312-279",
+        "slow_pct": 6.58
+      },
+      "Trinity vs Distilled_VH": {
+        "reward_wr": {
+          "mean": 0.775,
+          "ci95_low": 0.695,
+          "ci95_high": 0.85
+        },
+        "combat_wr": {
+          "mean": 0.79,
+          "ci95_low": 0.715,
+          "ci95_high": 0.86
+        },
+        "elims": "335-244",
+        "slow_pct": 5.28
+      },
+      "Trinity vs League_GRU": {
+        "reward_wr": {
+          "mean": 0.48,
+          "ci95_low": 0.38,
+          "ci95_high": 0.58
+        },
+        "combat_wr": {
+          "mean": 0.55,
+          "ci95_low": 0.45,
+          "ci95_high": 0.64
+        },
+        "elims": "254-251",
+        "slow_pct": 6.57
+      },
+      "Trinity vs Guided+ARv2": {
+        "reward_wr": {
+          "mean": 0.93,
+          "ci95_low": 0.88,
+          "ci95_high": 0.97
+        },
+        "combat_wr": {
+          "mean": 0.95,
+          "ci95_low": 0.91,
+          "ci95_high": 0.99
+        },
+        "elims": "234-29",
+        "slow_pct": 5.78
+      },
+      "Trinity vs Guided+ARv2 (drop50)": {
+        "reward_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8167,
+          "ci95_high": 0.9667
+        },
+        "combat_wr": {
+          "mean": 0.9167,
+          "ci95_low": 0.85,
+          "ci95_high": 0.9833
+        },
+        "elims": "97-25",
+        "slow_pct": 7.74
+      },
+      "Trinity_L vs Guided+ARv2 (drop50)": {
+        "reward_wr": {
+          "mean": 0.9,
+          "ci95_low": 0.8167,
+          "ci95_high": 0.9667
+        },
+        "combat_wr": {
+          "mean": 0.9167,
+          "ci95_low": 0.85,
+          "ci95_high": 0.9833
+        },
+        "elims": "97-14",
+        "slow_pct": 8.45
+      }
+    },
+    "ffa_4p": {
+      "Trinity": {
+        "win_rate": 0.34,
+        "mean_placement": 2.21,
+        "avg_reward": 31.216,
+        "elims": 367,
+        "deaths": 337,
+        "slow_pct": 7.52
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.22,
+        "mean_placement": 2.48,
+        "avg_reward": 27.47,
+        "elims": 343,
+        "deaths": 348,
+        "slow_pct": 9.53
+      },
+      "Distilled_VH": {
+        "win_rate": 0.27,
+        "mean_placement": 2.32,
+        "avg_reward": 29.796,
+        "elims": 352,
+        "deaths": 334,
+        "slow_pct": 5.78
+      },
+      "League_GRU": {
+        "win_rate": 0.17,
+        "mean_placement": 2.99,
+        "avg_reward": 20.184,
+        "elims": 264,
+        "deaths": 307,
+        "slow_pct": 12.53
+      }
+    },
+    "ffa_8p": {
+      "Trinity": {
+        "win_rate": 0.2,
+        "mean_placement": 3.52,
+        "avg_reward": 36.713,
+        "elims": 319,
+        "deaths": 254,
+        "slow_pct": 8.44
+      },
+      "Trinity_L": {
+        "win_rate": 0.15,
+        "mean_placement": 3.98,
+        "avg_reward": 34.103,
+        "elims": 313,
+        "deaths": 270,
+        "slow_pct": 11.19
+      },
+      "League_GRU": {
+        "win_rate": 0.075,
+        "mean_placement": 4.9,
+        "avg_reward": 24.917,
+        "elims": 246,
+        "deaths": 243,
+        "slow_pct": 13.65
+      },
+      "Robust_GRU": {
+        "win_rate": 0.225,
+        "mean_placement": 3.74,
+        "avg_reward": 34.627,
+        "elims": 315,
+        "deaths": 272,
+        "slow_pct": 7.78
+      },
+      "Distilled_VH": {
+        "win_rate": 0.175,
+        "mean_placement": 3.49,
+        "avg_reward": 38.915,
+        "elims": 347,
+        "deaths": 291,
+        "slow_pct": 7.97
+      },
+      "VecPPO_v2": {
+        "win_rate": 0.1,
+        "mean_placement": 4.36,
+        "avg_reward": 30.249,
+        "elims": 285,
+        "deaths": 276,
+        "slow_pct": 12.24
+      },
+      "FFA_v2": {
+        "win_rate": 0.075,
+        "mean_placement": 4.12,
+        "avg_reward": 32.895,
+        "elims": 301,
+        "deaths": 266,
+        "slow_pct": 6.63
+      },
+      "Guided+ARv2": {
+        "win_rate": 0.0,
+        "mean_placement": 7.89,
+        "avg_reward": -9.609,
+        "elims": 55,
+        "deaths": 309,
+        "slow_pct": 5.47
+      }
+    }
   }
 }

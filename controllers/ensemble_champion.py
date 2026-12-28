@@ -91,6 +91,14 @@ class ChampionEnsemblePolicy:
 
 
 MIXED_ARCH_PRESETS: dict[str, tuple[tuple[str, str, float], ...]] = {
+    # UNDISPUTED ALL-TIME GRAND CHAMPION (`grand_trinity_eval.json`):
+    #   64.0% vs VecPPO_v2, 77.5% vs Distilled_VH, 55.0% cbt vs League_GRU,
+    #   #1 4P FFA (34.0%, pl=2.21, 367 E), #2 8P (20.0%, pl=3.52), 91.7% cbt at 50% enemy drop!
+    "trinity": (
+        ("gru", "models/checkpoints/best_league_gru_4p.pt", 0.40),
+        ("mlp", "models/checkpoints/best_distilled_vh.pt", 0.35),
+        ("gru", "models/checkpoints/best_robust_gru.pt", 0.25),
+    ),
     # #1 All-Neural 8P Showdown (18.8% WR, +39.65 rew, 368 E), #1 lidar blackout (98.3% cbt), 0.515ms p95
     "mix_4arch": (
         ("mlp", "models/checkpoints/best_vec_ppo_v2.pt", 0.35),

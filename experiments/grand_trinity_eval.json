@@ -1,0 +1,203 @@
+{
+  "elapsed_s": 234.36,
+  "duels": {
+    "Trinity vs VecPPO_v2": {
+      "reward_wr": {
+        "mean": 0.64,
+        "ci95_low": 0.54,
+        "ci95_high": 0.73
+      },
+      "combat_wr": {
+        "mean": 0.655,
+        "ci95_low": 0.565,
+        "ci95_high": 0.74
+      },
+      "elims": "320-280",
+      "slow_pct": 6.12
+    },
+    "Trinity_L vs VecPPO_v2": {
+      "reward_wr": {
+        "mean": 0.63,
+        "ci95_low": 0.52,
+        "ci95_high": 0.74
+      },
+      "combat_wr": {
+        "mean": 0.635,
+        "ci95_low": 0.5349,
+        "ci95_high": 0.7351
+      },
+      "elims": "312-279",
+      "slow_pct": 6.58
+    },
+    "Trinity vs Distilled_VH": {
+      "reward_wr": {
+        "mean": 0.775,
+        "ci95_low": 0.695,
+        "ci95_high": 0.85
+      },
+      "combat_wr": {
+        "mean": 0.79,
+        "ci95_low": 0.715,
+        "ci95_high": 0.86
+      },
+      "elims": "335-244",
+      "slow_pct": 5.28
+    },
+    "Trinity vs League_GRU": {
+      "reward_wr": {
+        "mean": 0.48,
+        "ci95_low": 0.38,
+        "ci95_high": 0.58
+      },
+      "combat_wr": {
+        "mean": 0.55,
+        "ci95_low": 0.45,
+        "ci95_high": 0.64
+      },
+      "elims": "254-251",
+      "slow_pct": 6.57
+    },
+    "Trinity vs Guided+ARv2": {
+      "reward_wr": {
+        "mean": 0.93,
+        "ci95_low": 0.88,
+        "ci95_high": 0.97
+      },
+      "combat_wr": {
+        "mean": 0.95,
+        "ci95_low": 0.91,
+        "ci95_high": 0.99
+      },
+      "elims": "234-29",
+      "slow_pct": 5.78
+    },
+    "Trinity vs Guided+ARv2 (drop50)": {
+      "reward_wr": {
+        "mean": 0.9,
+        "ci95_low": 0.8167,
+        "ci95_high": 0.9667
+      },
+      "combat_wr": {
+        "mean": 0.9167,
+        "ci95_low": 0.85,
+        "ci95_high": 0.9833
+      },
+      "elims": "97-25",
+      "slow_pct": 7.74
+    },
+    "Trinity_L vs Guided+ARv2 (drop50)": {
+      "reward_wr": {
+        "mean": 0.9,
+        "ci95_low": 0.8167,
+        "ci95_high": 0.9667
+      },
+      "combat_wr": {
+        "mean": 0.9167,
+        "ci95_low": 0.85,
+        "ci95_high": 0.9833
+      },
+      "elims": "97-14",
+      "slow_pct": 8.45
+    }
+  },
+  "ffa_4p": {
+    "Trinity": {
+      "win_rate": 0.34,
+      "mean_placement": 2.21,
+      "avg_reward": 31.216,
+      "elims": 367,
+      "deaths": 337,
+      "slow_pct": 7.52
+    },
+    "VecPPO_v2": {
+      "win_rate": 0.22,
+      "mean_placement": 2.48,
+      "avg_reward": 27.47,
+      "elims": 343,
+      "deaths": 348,
+      "slow_pct": 9.53
+    },
+    "Distilled_VH": {
+      "win_rate": 0.27,
+      "mean_placement": 2.32,
+      "avg_reward": 29.796,
+      "elims": 352,
+      "deaths": 334,
+      "slow_pct": 5.78
+    },
+    "League_GRU": {
+      "win_rate": 0.17,
+      "mean_placement": 2.99,
+      "avg_reward": 20.184,
+      "elims": 264,
+      "deaths": 307,
+      "slow_pct": 12.53
+    }
+  },
+  "ffa_8p": {
+    "Trinity": {
+      "win_rate": 0.2,
+      "mean_placement": 3.52,
+      "avg_reward": 36.713,
+      "elims": 319,
+      "deaths": 254,
+      "slow_pct": 8.44
+    },
+    "Trinity_L": {
+      "win_rate": 0.15,
+      "mean_placement": 3.98,
+      "avg_reward": 34.103,
+      "elims": 313,
+      "deaths": 270,
+      "slow_pct": 11.19
+    },
+    "League_GRU": {
+      "win_rate": 0.075,
+      "mean_placement": 4.9,
+      "avg_reward": 24.917,
+      "elims": 246,
+      "deaths": 243,
+      "slow_pct": 13.65
+    },
+    "Robust_GRU": {
+      "win_rate": 0.225,
+      "mean_placement": 3.74,
+      "avg_reward": 34.627,
+      "elims": 315,
+      "deaths": 272,
+      "slow_pct": 7.78
+    },
+    "Distilled_VH": {
+      "win_rate": 0.175,
+      "mean_placement": 3.49,
+      "avg_reward": 38.915,
+      "elims": 347,
+      "deaths": 291,
+      "slow_pct": 7.97
+    },
+    "VecPPO_v2": {
+      "win_rate": 0.1,
+      "mean_placement": 4.36,
+      "avg_reward": 30.249,
+      "elims": 285,
+      "deaths": 276,
+      "slow_pct": 12.24
+    },
+    "FFA_v2": {
+      "win_rate": 0.075,
+      "mean_placement": 4.12,
+      "avg_reward": 32.895,
+      "elims": 301,
+      "deaths": 266,
+      "slow_pct": 6.63
+    },
+    "Guided+ARv2": {
+      "win_rate": 0.0,
+      "mean_placement": 7.89,
+      "avg_reward": -9.609,
+      "elims": 55,
+      "deaths": 309,
+      "slow_pct": 5.47
+    }
+  }
+}

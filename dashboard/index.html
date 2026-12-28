@@ -602,8 +602,12 @@
       const gru8 = gru && gru.ffa_8p_b4 ? gru.ffa_8p_b4['GRU_8P_raw'] : null;
       const rge = data.robust_gru_eval || null;
       const rgc = data.robust_gru_confirm || null;
+      const gtr = data.grand_trinity_eval || null;
+      const lge = data.league_gru_4p_eval || null;
       const qfs = data.kaggle_live_qwen_fewshot && data.kaggle_live_qwen_fewshot.results ? data.kaggle_live_qwen_fewshot.results.find(r => r.model.includes('7B')) : null;
       const cards = [
+        ['Grand_Trinity vs Vec_v2', gtr ? (gtr.duels['Trinity vs VecPPO_v2'].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', gtr ? `77.5% vs Dist_VH · 4P #1 ${(gtr.ffa_4p.Trinity.win_rate*100).toFixed(0)}% · 8P ${(gtr.ffa_8p.Trinity.win_rate*100).toFixed(0)}%` : ''],
+        ['League_GRU (10-0 1v1)', lge ? (lge.duels_b3[0].reward_wr.mean * 100).toFixed(1) + '%' : '—', 'green', lge ? `vs VecPPO_v2 · 69% vs Dist_VH · ${lge.latency.p95_ms.toFixed(3)}ms` : ''],
         ['Distilled_VH (1-Model)', disG ? (disG.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', dis ? `99.3% avg B5 cbt · p95 ${dis.latency.p95_ms.toFixed(3)}ms` : ''],
         ['Robust_GRU (50% Drop)', rgc && rgc.indep_seed_dropout_stress ? (rgc.indep_seed_dropout_stress.drop_50.Robust_GRU.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', rge ? `vs 43.3% MLP · 98.6% B5 · ${rge.latency.p95_ms.toFixed(3)}ms` : ''],
         ['Router_R (50% Drop)', rgc && rgc.indep_seed_dropout_stress ? (rgc.indep_seed_dropout_stress.drop_50.Router_R.combat_wr.mean * 100).toFixed(1) + '%' : '—', 'green', rgc ? `135-17 E · 4.7% slow (+55pp vs MLP)` : ''],
@@ -675,7 +679,8 @@
           if (rgc && rgc.indep_seed_dropout_stress) {
             const s = rgc.indep_seed_dropout_stress;
             const fmt = (dp, nm) => `${nm} ${(s[dp][nm].combat_wr.mean*100).toFixed(1)}% (${s[dp][nm].elims} E)`;
-            document.getElementById('robustStressBox').innerHTML = `<div class="kpi-note"><strong>Independent-Seed Dropout Stress (seeds 175000, 60g):</strong> 25% drop → ${fmt('drop_25','Distilled_VH')} vs <strong>${fmt('drop_25','Robust_GRU')}</strong> vs <strong>${fmt('drop_25','Router_R')}</strong> &nbsp;|&nbsp; 50% drop → ${fmt('drop_50','Distilled_VH')} vs <strong>${fmt('drop_50','Robust_GRU')}</strong> vs <strong>${fmt('drop_50','Router_R')}</strong></div>`;
+            const gtrTxt = gtr ? `<br/><strong>Grand_Trinity (0.40 League_GRU + 0.35 Distilled_VH + 0.25 Robust_GRU):</strong> vs VecPPO_v2 <strong>${(gtr.duels['Trinity vs VecPPO_v2'].reward_wr.mean*100).toFixed(1)}%</strong> · vs Distilled_VH <strong>${(gtr.duels['Trinity vs Distilled_VH'].reward_wr.mean*100).toFixed(1)}%</strong> · 4P FFA <strong>#${1} ${(gtr.ffa_4p.Trinity.win_rate*100).toFixed(1)}%</strong> (pl=${gtr.ffa_4p.Trinity.mean_placement}) · 8P <strong>${(gtr.ffa_8p.Trinity.win_rate*100).toFixed(1)}%</strong> (pl=${gtr.ffa_8p.Trinity.mean_placement}) · 50% drop <strong>${(gtr.duels['Trinity vs Guided+ARv2 (drop50)'].combat_wr.mean*100).toFixed(1)}%</strong>` : '';
+            document.getElementById('robustStressBox').innerHTML = `<div class="kpi-note"><strong>Independent-Seed Dropout Stress (seeds 175000, 60g):</strong> 25% drop → ${fmt('drop_25','Distilled_VH')} vs <strong>${fmt('drop_25','Robust_GRU')}</strong> vs <strong>${fmt('drop_25','Router_R')}</strong> &nbsp;|&nbsp; 50% drop → ${fmt('drop_50','Distilled_VH')} vs <strong>${fmt('drop_50','Robust_GRU')}</strong> vs <strong>${fmt('drop_50','Router_R')}</strong>${gtrTxt}</div>`;
           }
         }
       }
