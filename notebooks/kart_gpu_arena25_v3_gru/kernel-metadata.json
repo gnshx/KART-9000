@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-arena25-v3-gru-gpu",
+  "title": "KART 9000 Arena25 v3 GRU GPU",
+  "code_file": "train_arena25_v3_gru.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
