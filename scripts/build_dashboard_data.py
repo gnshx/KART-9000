@@ -113,6 +113,14 @@ def main() -> None:
         "apex_saferouter_v2": load_json("experiments/apex_saferouter_v2_eval.json"),
         "jax_ctde_league_metrics": load_json("experiments/colab_jax_ctde_league/jax_ctde_league_metrics.json"),
         "jax_ctde_league_canonical": load_json("experiments/jax_ctde_league_100m_canonical_eval.json"),
+        "jax_ctde_k2_metrics": load_json("experiments/kaggle_kart-9000-jax-ctde-league-100m-gpu/jax_ctde_league/jax_ctde_league_metrics.json"),
+        "jax_ctde_8p_metrics": load_json("experiments/kaggle_kart-9000-jax-ctde-8p-80m-gpu/jax_ctde_8p_league/jax_ctde_8p_league_metrics.json"),
+        "omega_v3_metrics": load_json("experiments/rtx3060_omega_v3/omega_v3_mappo_gru_metrics.json"),
+        "omega_v3_canonical": load_json("experiments/omega_v3_rtx3060_canonical_eval.json"),
+        "omega_v4_metrics": load_json("experiments/kaggle_omega_v4_mappo_gru/omega_v4_mappo_gru/omega_v4_mappo_gru_metrics.json"),
+        "arena25_v1_metrics": load_json("experiments/kaggle_arena25_mappo/arena25_mappo/arena25_mappo_metrics.json"),
+        "arena25_v2_metrics": load_json("experiments/kaggle_arena25_v2_mappo/arena25_v2_mappo/arena25_v2_mappo_metrics.json"),
+        "arena25_v3_gru_metrics": load_json("experiments/kaggle_arena25_v3_gru/arena25_v3_gru/arena25_v3_gru_metrics.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
