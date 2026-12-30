@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-jax-ctde-8p-120m-gpu",
+  "title": "KART 9000 JAX CTDE 8P 120M GPU",
+  "code_file": "train_jax_ctde_8p_120m.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-champions-v1"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
