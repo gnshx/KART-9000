@@ -1,0 +1,14 @@
+{
+  "id": "nahiwin/kart-9000-omega-8p-gru-ctde-gpu",
+  "title": "KART 9000 OMEGA 8P GRU CTDE GPU",
+  "code_file": "train_omega_8p_gru_ctde.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["nahiwin/kart-9000-champions-v1"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
