@@ -807,7 +807,7 @@ def main() -> None:
     init_name = next((n for n in ("best_omega_v3_mappo_gru.pt", "best_omega_v2_mappo_gru.pt", "best_trinity_gru.pt", "best_robust_gru.pt") if (champ_dir / n).exists()), "best_robust_gru.pt")
     model = FactoredGRUActorCritic(obs_dim=30, hidden=H).to(device)
     model.load_state_dict(torch.load(champ_dir / init_name, map_location=device, weights_only=False)["state_dict"])
-    critic = CentralizedCritic(global_dim=120, hidden=512).to(device)
+    critic = CentralizedCritic(global_dim=240, hidden=512).to(device)
     snap = FactoredGRUActorCritic(obs_dim=30, hidden=H).to(device)
     snap.load_state_dict(model.state_dict())
     snap.eval()
