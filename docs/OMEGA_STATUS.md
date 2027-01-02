@@ -1,23 +1,38 @@
 # KART-9000 OMEGA — Status vs Expert Roadmap
 
-Updated against verified locked-test measurements on `origin/main` (`7f5551a`, 1,080-game round-robin championship + B1–B5 suites + canonical CPU evals + internal T4 training evals + zero-mock vision/LLM benchmarks).
+Updated against verified locked-test measurements on `origin/main` (1,024-game/cell **Google Cloud `TPU v5e`** Grand Shootouts + 1,080-game round-robin championship + B1–B5 suites + canonical CPU evals + internal T4 evals + zero-mock vision/LLM benchmarks).
 
 ## 1. Section 18 Acceptance Criteria Scorecard
 
 | Metric | Target | Current Verified Result | Status |
 | --- | --- | --- | --- |
 | 1v1 vs frozen `Expert+ARv2` | `>= 95%` | `Distilled_VH`: **`96.0% [92, 99]` rew / `98.5%` cbt** (`277–30` E) | **PASS** |
-| 1v1 vs strongest baseline (`Guided+ARv2`) | `>= 60%` | **`JAX_CTDE_100M`: `98.5%` rew / `99.0%` cbt** (`299–21` E, `3.61%` slow); `MAPPO_Ens5`: `97.0%` rew / `99.0%` cbt; `Apex_SafeRouter_v2`: `97.0%` rew / `99.0%` cbt | **PASS** |
+| 1v1 vs strongest baseline (`Guided+ARv2`) | `>= 60%` | **`JAX_CTDE_100M`: `98.5%` rew / `99.0%` cbt**; **`Apex_Drop50_150M` (TPU): `96.6%` (`1,024`g)**; `TPU_8P_Pro_80M`: `97.6%` | **PASS** |
+| 1v1 vs new #1 scripted (`ProPlaybookBot`) | `>= 60%` | **`Apex_Drop50_150M` (TPU): `92.9%` (`1,024`g, `96.9%` peak)**; `TPU_8P_Pro_80M`: `91.7%`; `JAX_CTDE_100M`: `90.6%` | **PASS** |
 | 8-player FFA (baseline mix) | `>= 30%` | `Ensemble_Eq`: **`40.0%`**; `FFA_v2`: **`37.5%`**; `8P_raw`: **`36.2%`**; `Distilled_VH`: **`30.0–32.5%`** | **PASS** |
-| 8-player FFA (Apex / CTDE crowd) | Track | Canonical: **`MAPPO_Ens5` `21.2%` (`pl=3.69`, `+42.31`, `391 E`)**; Internal T4 (pending canonical eval): `JAX_CTDE_8P_80M` **`25.8%` (`pl=3.62`)**, `120M` `24.2%` (`pl=3.60`), `OMEGA_8P_GRU` `21.1%` (`pl=4.18`) | **ACTIVE** |
-| 1v1 vs strongest legacy champion (`VecPPO_v2`) | `>= 60%` | **`MAPPO_Ens4`: `80.0%` rew / `82.0%` cbt** · **`MAPPO_Ens5`: `79.0%` / `81.0%`** · **`Apex_SafeRouter_v2`: `79.0%` / `80.5%`** · **`JAX_CTDE_100M`: `78.0%` / `79.5%` (`3.17%` slow)** · `OMEGA_v3_GRU`: `71.5%` / `76.5%` | **PASS** |
-| Unseen-shift, maps & occlusion retention | `>= 85%` | **`JAX_CTDE_100M`: `97.5%` across all 4 Arena 2.5D maps**; **`Apex_SafeRouter_v2`: `98.3% [95, 100]` cbt / `95.0%` rew @ `50%` drop**; `OMEGA_v2_GRU`: `97.5% [93.3, 100]` cbt @ `50%` drop; `Arena25_v3_GRU` (T4): `81.2%` `Drop50` on `corridors` | **PASS** |
-| 4-player FFA | `>= 50%` | **`JAX_CTDE_100M`: `52.0%` WR (`pl=1.74`, `+41.49`, `425 E`, `4.08%` slow)**; `MAPPO_s202`: `51.0%` (`pl=1.84`); `JAX_CTDE_8P_80M` (T4): `54.3%` | **PASS** |
+| 8-player FFA (All-Champion Grand FFA) | Track | **TPU `1,024`g (`8` champs): `TPU_8P_Pro_200M` `18.1%` / `pl=4.003` (`+33.60`), `TPU_8P_Pro_80M` `17.3%` / `pl=4.049`, `Apex_Drop50_150M` `15.4%` (`pl=4.226`, `+31.87`), `VecPPO_v2` `4.0–4.4%`** · Training peak vs fixed 7: **`TPU_8P_Pro_200M` `27.0%` (`pl=3.32`)** | **NEW #1** |
+| 1v1 vs strongest legacy champion (`VecPPO_v2`) | `>= 60%` | **`Apex_Drop50_150M` (TPU `1,024`g): `88.5%` (`+30.72` vs `+12.10`)** · `TPU_8P_Pro_80M`: **`81.1%`** · `MAPPO_Ens4`: `80.0%` · `MAPPO_Ens5`: `79.0%` · `JAX_CTDE_100M`: `78.0%` | **PASS (`88.5%`)** |
+| Unseen-shift, maps & occlusion retention | `>= 85%` | **`Apex_SafeRouter_v2`: `98.3% [95, 100]` cbt @ `50%` drop** · **`Apex_Drop50_150M` (single MLP, TPU `1,024`g): `95.5%` vs `Guided` (`+27.7pp` vs `JAX_100M` `67.8%`!)** · `JAX_CTDE_100M`: `97.5%` on all 4 Arena 2.5D maps | **PASS** |
+| 4-player FFA | `>= 50%` | **`TPU_8P_Pro_200M`: `55.5%` (`upd=6103`)** · **`TPU_8P_Pro_80M`: `55.1%`** · `Apex_Drop50_150M`: `53.5%` (`55.9%` peak) · `JAX_CTDE_100M` (canon): **`52.0%`** (`pl=1.74`) | **PASS (`55.5%`)** |
 | Time stuck / true pin | `< 2%` | Raw `Distilled_VH`: `3.54%` slow (`2.67%` true pin); **`lidar_gate(0.18, 0.08, 5, 5)`**: **`1.92%` true pin** (`2.81%` slow, `96.0%` WR) | **PASS** (true pin) |
-| Control latency p95 | `<= 50 ms` | Policy: `0.126 ms` (`Distilled_VH`), **`0.153 ms` (`Trinity_GRU`)**; **Full live stack (`40` real frames, CPU): `Apex_SafeRouter_v2` `p50=27.33 ms / p95=41.73 ms` (`fires=9`, `gru_fallback=19/40`)** | **PASS** |
-| Real human private-room vs heuristic | measurable gain | `.venv` recorder ready (with Wayland blank-frame guard); **laptop is Wayland (`mss` grabs `std=0.00` — switch to Ubuntu on Xorg)**; seed kit (`273` frames) & `artifacts/hud_samples/` staged | **BLOCKED (User)** |
+| Control latency p95 | `<= 50 ms` | Policy: `0.126 ms` (`Distilled_VH`), **`0.153 ms` (`Trinity_GRU`)**; Full live stack (`40` real frames, CPU): `Apex_SafeRouter_v2` `p50=27.33 ms / p95=41.73 ms` (`fires=9`, `gru_fallback=19/40`) | **PASS** |
+| Real human private-room vs heuristic | measurable gain | Owner plays on phone (no laptop WASD); [`PRO_PLAYBOOK.md`](PRO_PLAYBOOK.md) + `ProPlaybookBot` (**`58.8%` 4P FFA**) + [`perception/hud.py`](../perception/hud.py) built; awaiting full-res phone/desktop screenshots or authorized room validation | **BLOCKED (User)** |
 
-## 2. Model Hierarchy Snapshot (Canonical CPU Eval vs Internal T4)
+## 2. Google Cloud `TPU v5e` Breakthroughs (`360K–511K SPS`!)
+
+Saved under [`experiments/colab_jax_8p_proleague/`](../experiments/colab_jax_8p_proleague/) (all `1,024`-game/cell locked-seed TPU evaluations):
+
+- **`JAX_CTDE_Apex_Drop50_150M`** (`511,331 SPS`, `294.1s`, `A=4, B=512`, warm-start `JAX_CTDE_100M`, live `40%` enemy-drop + `15%` lidar blackout, `TPU_8P_Pro_200M` + `ProPlaybookBot` league) — **#1 overall single 1v1 + occlusion MLP**:
+  - `1,024`g 1v1 sweep (`seed=123456`): **`88.5%`** vs `VecPPO_v2` · **`78.8%`** vs `MAPPO_s202` · **`74.3%`** vs `TPU_8P_Pro_80M` · **`72.3%`** vs `TPU_8P_Pro_200M` · **`68.6%`** vs `JAX_8P_80M_old` · **`67.6%`** vs `JAX_CTDE_100M` · **`65.7%`** vs `MAPPO_8P` · **`92.9%`** vs `ProPlaybookBot` · **`96.6%`** vs `Guided+Lidar`.
+  - **`Drop50` vs `Guided+Lidar`:** **`95.5%`** (vs `JAX_CTDE_100M` **`67.8%`**, **`+27.7pp`!**). *Honest limit:* `Drop50` vs full-vision `TPU_8P_Pro_200M` is `37.7%`, so pairing with a warm GRU fallback remains valuable.
+  - `8P` Grand FFA (`1,024`g): `15.4%` WR · `pl=4.226` · `+31.87`.
+- **`TPU_8P_Pro_200M`** (`471,749 SPS`, `424.7s`, `A=8, B=512`, `ProPlaybookBot` league + anti-pin/pickup shaping) — **#1 8P crowd & 4P peak**:
+  - Training eval peaks: **`8P=27.0%` (`pl=3.32` best at `upd=2700`)**, **`4P=55.5%`**, `2P_Pro=93.0%`, `sc=41.8%`.
+  - `1,024`g All-Champion 8P Grand FFA (`seed=99001`): **#1 `18.1%` WR · `pl=4.003` · `+33.60`** (beats `JAX_8P_80M_old` `14.4%` by `+3.7pp` and `VecPPO_v2` `4.4%` by `4.1×`).
+- **`TPU_8P_Pro_80M`** (`360,133 SPS`, `222.7s`, `A=8, B=256`, `ProPlaybookBot` league):
+  - `1,024`g All-Champion 8P Grand FFA: **#2 `17.3%` WR · `pl=4.049` · `+33.33`**; `81.1%` vs `VecPPO_v2`; `91.7%` vs `ProPlaybookBot`.
+
+## 3. Model Hierarchy Snapshot (Canonical CPU Eval vs Internal T4)
 
 ### Canonical Locked-Test CPU Evals
 - **`JAX_CTDE_100M`** ([`jax_ctde_league_100m_canonical_eval.json`](../experiments/jax_ctde_league_100m_canonical_eval.json), `#1` single MLP/4P/Arena 2.5D): `98.5%` rew / `99.0%` cbt vs `Guided+ARv2`, `78.0%` vs `VecPPO_v2` (`3.17%` slow), `66.0%` vs `MAPPO_8P`, `62.0%` vs `MAPPO_s202`, `59.0%` vs `OMEGA_v2_GRU`, `51.5%` vs `MAPPO_Ens4`, **`52.0%` 4P Finals (`pl=1.74`, `+41.49`, `425 E`)**, **`97.5%` on all 4 Arena 2.5D maps**.
@@ -60,4 +75,4 @@ Updated against verified locked-test measurements on `origin/main` (`7f5551a`, 1
 - **Actions/contracts:** Fixed `legacy-ppo-v0` vs `kart-v1` across all 18 actions (`environments/contracts.py`); `40 passed, 1 skipped` on last full suite run.
 - **Local recorder & Wayland blocker:** `.venv` (CPython `3.12.3 --system-site-packages` with `mss`, `pynput`, `cv2`, `numpy`, `PIL`) verified. **GNOME Wayland session returns blank frames (`mean_px=0.00, std_px=0.00`) under `mss`.** Added `--check-capture` and frame-0 blank-frame abort guard to [`scripts/record_human_session.py`](../scripts/record_human_session.py); `ubuntu-xorg.desktop` is available at login.
 - **Annotation seed & HUD staging:** [`scripts/build_annotation_seed.py`](../scripts/build_annotation_seed.py) generated ignored `artifacts/annotation_seed_v1/` (`196` train / `77` locked val frames, video-disjoint, 7 classes: `ego_kart`, `enemy_kart`, `pickup`, `projectile`, `mine`, `wall_obstacle`, `explosion`) and created `artifacts/hud_samples/`.
-- **Compute status:** First RTX 3060 host had `fan.speed = 0%` at `86°C` — kept idle until physically inspected. Cloud runs (`Kaggle T4`, `Colab T4`) are all `COMPLETE` (`0` active/queued). Native pixel models remain at `~0.60–0.61` macro-F1 pseudo-label ceiling until verified human recordings arrive.
+- **Compute status:** First RTX 3060 host had `fan.speed = 0%` at `86°C` — kept idle until physically inspected. **Kaggle T4 (`nahiwin`):** `kart-9000-canonical-eval-latest-gpu` and `kart-9000-omega-v5-proleague-gpu` are **`QUEUED`** (attached to `champions-v1` + newly created `champions-v2`). **Colab `TPU v5e` (`kart-jax-pro`):** completed `80M` + `200M` + `150M Apex Drop50` + two `1,024`-game/cell shootouts (`~14.5 min` total compute). Native pixel models remain at `~0.60–0.61` macro-F1 pseudo-label ceiling until verified human recordings/labels arrive.

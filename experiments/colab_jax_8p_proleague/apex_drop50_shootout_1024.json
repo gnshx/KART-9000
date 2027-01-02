@@ -1,0 +1,88 @@
+{
+  "elapsed_s": 52.78,
+  "games_per_cell": 1024,
+  "duels": {
+    "Apex_Drop50_150M vs TPU_8P_Pro_200M": {
+      "rew_wr": 0.7231,
+      "rew_a": 26.95,
+      "rew_b": 18.12
+    },
+    "Apex_Drop50_150M vs TPU_8P_Pro_80M": {
+      "rew_wr": 0.7432,
+      "rew_a": 26.46,
+      "rew_b": 16.55
+    },
+    "Apex_Drop50_150M vs JAX_8P_80M_old": {
+      "rew_wr": 0.686,
+      "rew_a": 25.57,
+      "rew_b": 18.35
+    },
+    "Apex_Drop50_150M vs JAX_CTDE_100M": {
+      "rew_wr": 0.6763,
+      "rew_a": 26.22,
+      "rew_b": 18.96
+    },
+    "Apex_Drop50_150M vs MAPPO_8P": {
+      "rew_wr": 0.6567,
+      "rew_a": 24.87,
+      "rew_b": 18.79
+    },
+    "Apex_Drop50_150M vs MAPPO_s202": {
+      "rew_wr": 0.7876,
+      "rew_a": 27.59,
+      "rew_b": 14.79
+    },
+    "Apex_Drop50_150M vs VecPPO_v2": {
+      "rew_wr": 0.8853,
+      "rew_a": 30.72,
+      "rew_b": 12.1
+    }
+  },
+  "vs_pro": 0.9287,
+  "vs_guided": 0.9658,
+  "drop50_vs_guided": 0.9546,
+  "jax100_drop50_vs_guided": 0.6777,
+  "drop50_vs_tpu200": 0.377,
+  "ffa_8p_1024": {
+    "Apex_Drop50_150M": {
+      "win_rate": 0.1543,
+      "mean_placement": 4.226,
+      "avg_rew": 31.87
+    },
+    "TPU_8P_Pro_200M": {
+      "win_rate": 0.1523,
+      "mean_placement": 4.027,
+      "avg_rew": 33.27
+    },
+    "TPU_8P_Pro_80M": {
+      "win_rate": 0.1455,
+      "mean_placement": 4.065,
+      "avg_rew": 32.86
+    },
+    "JAX_8P_80M_old": {
+      "win_rate": 0.1475,
+      "mean_placement": 4.266,
+      "avg_rew": 31.3
+    },
+    "JAX_CTDE_100M": {
+      "win_rate": 0.1611,
+      "mean_placement": 4.238,
+      "avg_rew": 31.73
+    },
+    "MAPPO_8P": {
+      "win_rate": 0.0947,
+      "mean_placement": 4.626,
+      "avg_rew": 28.65
+    },
+    "MAPPO_s202": {
+      "win_rate": 0.1035,
+      "mean_placement": 4.685,
+      "avg_rew": 28.25
+    },
+    "VecPPO_v2": {
+      "win_rate": 0.04,
+      "mean_placement": 5.849,
+      "avg_rew": 20.78
+    }
+  }
+}
