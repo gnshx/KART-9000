@@ -1,0 +1,17 @@
+{
+  "id": "nahiwin/kart-9000-canonical-eval-latest-gpu",
+  "title": "KART 9000 Canonical Eval Latest GPU",
+  "code_file": "eval_latest_canonical.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "nahiwin/kart-9000-champions-v1",
+    "nahiwin/kart-9000-champions-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

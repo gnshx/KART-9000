@@ -36,6 +36,7 @@ def mot_state_to_obs_lidar(
     default_lidar: float = 0.75,
     enemy_dist_scale: float = 0.60,
     lidar_override: np.ndarray | None = None,
+    hud_state: object | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Convert a `TemporalMOTTracker.update()` dict into `(obs16, lidar8)` float32 arrays.
 
@@ -58,6 +59,18 @@ def mot_state_to_obs_lidar(
     obs[6] = 1.0  # hp prior (healthy until HUD reader wired)
     obs[7] = 0.5  # ammo prior (3/6 shots)
     obs[8] = 1.0  # alive
+    if hud_state is not None:
+        hp_est = getattr(hud_state, "hp_est", None)
+        armed = getattr(hud_state, "armed", None)
+        respawning = getattr(hud_state, "respawning", None)
+        if hp_est is not None:
+            obs[6] = float(np.clip(hp_est, 0.05, 1.0))
+        if armed is True:
+            obs[7] = 0.5
+        elif armed is False:
+            obs[7] = 0.0
+        if respawning is True:
+            obs[8] = 0.0
 
     enemy = _pick_nearest_track(tws.get("enemies") or [])
     if enemy is not None:
