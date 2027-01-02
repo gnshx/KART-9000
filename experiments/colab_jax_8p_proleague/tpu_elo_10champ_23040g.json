@@ -1,0 +1,163 @@
+{
+  "elapsed_s": 17.43,
+  "games_per_pair": 512,
+  "total_duels": 23040,
+  "elo": {
+    "Apex_Drop50_150M": 1542.1,
+    "TPU_8P_Pro_200M": 1495.7,
+    "TPU_8P_Pro_80M": 1506.1,
+    "JAX_8P_80M_old": 1509.0,
+    "JAX_8P_120M_old": 1498.1,
+    "JAX_CTDE_100M": 1512.4,
+    "MAPPO_8P": 1497.4,
+    "MAPPO_s202": 1483.4,
+    "MAPPO_s303": 1505.8,
+    "VecPPO_v2": 1450.0
+  },
+  "avg_wr": {
+    "Apex_Drop50_150M": 0.7237,
+    "TPU_8P_Pro_200M": 0.4766,
+    "TPU_8P_Pro_80M": 0.5315,
+    "JAX_8P_80M_old": 0.5485,
+    "JAX_8P_120M_old": 0.4914,
+    "JAX_CTDE_100M": 0.5655,
+    "MAPPO_8P": 0.4865,
+    "MAPPO_s202": 0.4111,
+    "MAPPO_s303": 0.5308,
+    "VecPPO_v2": 0.2343
+  },
+  "ranking": [
+    "Apex_Drop50_150M",
+    "JAX_CTDE_100M",
+    "JAX_8P_80M_old",
+    "TPU_8P_Pro_80M",
+    "MAPPO_s303",
+    "JAX_8P_120M_old",
+    "MAPPO_8P",
+    "TPU_8P_Pro_200M",
+    "MAPPO_s202",
+    "VecPPO_v2"
+  ],
+  "matrix": {
+    "Apex_Drop50_150M": {
+      "Apex_Drop50_150M": 0.5,
+      "TPU_8P_Pro_200M": 0.709,
+      "TPU_8P_Pro_80M": 0.7148,
+      "JAX_8P_80M_old": 0.6914,
+      "JAX_8P_120M_old": 0.7275,
+      "JAX_CTDE_100M": 0.6709,
+      "MAPPO_8P": 0.6895,
+      "MAPPO_s202": 0.7822,
+      "MAPPO_s303": 0.6338,
+      "VecPPO_v2": 0.8945
+    },
+    "TPU_8P_Pro_200M": {
+      "Apex_Drop50_150M": 0.291,
+      "TPU_8P_Pro_200M": 0.5,
+      "TPU_8P_Pro_80M": 0.4805,
+      "JAX_8P_80M_old": 0.4287,
+      "JAX_8P_120M_old": 0.4375,
+      "JAX_CTDE_100M": 0.4111,
+      "MAPPO_8P": 0.4727,
+      "MAPPO_s202": 0.5947,
+      "MAPPO_s303": 0.457,
+      "VecPPO_v2": 0.7158
+    },
+    "TPU_8P_Pro_80M": {
+      "Apex_Drop50_150M": 0.2852,
+      "TPU_8P_Pro_200M": 0.5195,
+      "TPU_8P_Pro_80M": 0.5,
+      "JAX_8P_80M_old": 0.4922,
+      "JAX_8P_120M_old": 0.5518,
+      "JAX_CTDE_100M": 0.4414,
+      "MAPPO_8P": 0.582,
+      "MAPPO_s202": 0.5938,
+      "MAPPO_s303": 0.5078,
+      "VecPPO_v2": 0.8096
+    },
+    "JAX_8P_80M_old": {
+      "Apex_Drop50_150M": 0.3086,
+      "TPU_8P_Pro_200M": 0.5713,
+      "TPU_8P_Pro_80M": 0.5078,
+      "JAX_8P_80M_old": 0.5,
+      "JAX_8P_120M_old": 0.5615,
+      "JAX_CTDE_100M": 0.4736,
+      "MAPPO_8P": 0.5967,
+      "MAPPO_s202": 0.6436,
+      "MAPPO_s303": 0.5059,
+      "VecPPO_v2": 0.7676
+    },
+    "JAX_8P_120M_old": {
+      "Apex_Drop50_150M": 0.2725,
+      "TPU_8P_Pro_200M": 0.5625,
+      "TPU_8P_Pro_80M": 0.4482,
+      "JAX_8P_80M_old": 0.4385,
+      "JAX_8P_120M_old": 0.5,
+      "JAX_CTDE_100M": 0.4307,
+      "MAPPO_8P": 0.4707,
+      "MAPPO_s202": 0.6143,
+      "MAPPO_s303": 0.4473,
+      "VecPPO_v2": 0.7383
+    },
+    "JAX_CTDE_100M": {
+      "Apex_Drop50_150M": 0.3291,
+      "TPU_8P_Pro_200M": 0.5889,
+      "TPU_8P_Pro_80M": 0.5586,
+      "JAX_8P_80M_old": 0.5264,
+      "JAX_8P_120M_old": 0.5693,
+      "JAX_CTDE_100M": 0.5,
+      "MAPPO_8P": 0.54,
+      "MAPPO_s202": 0.6318,
+      "MAPPO_s303": 0.5293,
+      "VecPPO_v2": 0.8164
+    },
+    "MAPPO_8P": {
+      "Apex_Drop50_150M": 0.3105,
+      "TPU_8P_Pro_200M": 0.5273,
+      "TPU_8P_Pro_80M": 0.418,
+      "JAX_8P_80M_old": 0.4033,
+      "JAX_8P_120M_old": 0.5293,
+      "JAX_CTDE_100M": 0.46,
+      "MAPPO_8P": 0.5,
+      "MAPPO_s202": 0.5742,
+      "MAPPO_s303": 0.4307,
+      "VecPPO_v2": 0.7256
+    },
+    "MAPPO_s202": {
+      "Apex_Drop50_150M": 0.2178,
+      "TPU_8P_Pro_200M": 0.4053,
+      "TPU_8P_Pro_80M": 0.4062,
+      "JAX_8P_80M_old": 0.3564,
+      "JAX_8P_120M_old": 0.3857,
+      "JAX_CTDE_100M": 0.3682,
+      "MAPPO_8P": 0.4258,
+      "MAPPO_s202": 0.5,
+      "MAPPO_s303": 0.4307,
+      "VecPPO_v2": 0.7041
+    },
+    "MAPPO_s303": {
+      "Apex_Drop50_150M": 0.3662,
+      "TPU_8P_Pro_200M": 0.543,
+      "TPU_8P_Pro_80M": 0.4922,
+      "JAX_8P_80M_old": 0.4941,
+      "JAX_8P_120M_old": 0.5527,
+      "JAX_CTDE_100M": 0.4707,
+      "MAPPO_8P": 0.5693,
+      "MAPPO_s202": 0.5693,
+      "MAPPO_s303": 0.5,
+      "VecPPO_v2": 0.7197
+    },
+    "VecPPO_v2": {
+      "Apex_Drop50_150M": 0.1055,
+      "TPU_8P_Pro_200M": 0.2842,
+      "TPU_8P_Pro_80M": 0.1904,
+      "JAX_8P_80M_old": 0.2324,
+      "JAX_8P_120M_old": 0.2617,
+      "JAX_CTDE_100M": 0.1836,
+      "MAPPO_8P": 0.2744,
+      "MAPPO_s202": 0.2959,
+      "MAPPO_s303": 0.2803,
+      "VecPPO_v2": 0.5
+    }
+  }
+}

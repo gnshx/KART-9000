@@ -1,0 +1,83 @@
+{
+  "elapsed_s": 103.19,
+  "duels": {
+    "Apex_Drop50_150M vs OMEGA_v4_GRU": {
+      "games": 256,
+      "reward_wr": 0.5801,
+      "avg_rew_a": 31.536,
+      "avg_rew_b": 27.523,
+      "slow_pct": 4.63
+    },
+    "Apex_Drop50_150M vs OMEGA_v4_GRU (Drop50)": {
+      "games": 256,
+      "reward_wr": 0.3828,
+      "avg_rew_a": 22.436,
+      "avg_rew_b": 30.51,
+      "slow_pct": 3.71
+    },
+    "TPU_Apex_Ens3 vs OMEGA_v4_GRU": {
+      "games": 256,
+      "reward_wr": 0.5938,
+      "avg_rew_a": 32.914,
+      "avg_rew_b": 28.432,
+      "slow_pct": 3.75
+    },
+    "TPU_Apex_Ens3 vs OMEGA_v4_GRU (Drop50)": {
+      "games": 256,
+      "reward_wr": 0.1797,
+      "avg_rew_a": 2.749,
+      "avg_rew_b": 25.618,
+      "slow_pct": 4.76
+    },
+    "TPU_Apex_Ens3 vs Apex_Drop50_150M": {
+      "games": 256,
+      "reward_wr": 0.457,
+      "avg_rew_a": 31.162,
+      "avg_rew_b": 32.655,
+      "slow_pct": 4.2
+    },
+    "TPU_Apex_Ens3 vs VecPPO_v2": {
+      "games": 256,
+      "reward_wr": 0.8867,
+      "avg_rew_a": 43.033,
+      "avg_rew_b": 18.548,
+      "slow_pct": 3.57
+    },
+    "TPU_Apex_Ens3 vs Guided+Lidar (Drop50)": {
+      "games": 256,
+      "reward_wr": 0.7383,
+      "avg_rew_a": 4.894,
+      "avg_rew_b": -8.996,
+      "slow_pct": 4.48
+    },
+    "TPU_8P_Pro_200M vs OMEGA_v4_GRU": {
+      "games": 256,
+      "reward_wr": 0.3848,
+      "avg_rew_a": 25.954,
+      "avg_rew_b": 31.187,
+      "slow_pct": 5.45
+    }
+  },
+  "ffa_4p_ultimate": {
+    "TPU_Apex_Ens3": {
+      "win_rate": 0.3047,
+      "mean_placement": 2.309,
+      "avg_rew": 42.107
+    },
+    "Apex_Drop50_150M": {
+      "win_rate": 0.3164,
+      "mean_placement": 2.297,
+      "avg_rew": 41.132
+    },
+    "TPU_8P_Pro_200M": {
+      "win_rate": 0.2305,
+      "mean_placement": 2.523,
+      "avg_rew": 38.492
+    },
+    "OMEGA_v4_GRU": {
+      "win_rate": 0.1484,
+      "mean_placement": 2.871,
+      "avg_rew": 32.781
+    }
+  }
+}

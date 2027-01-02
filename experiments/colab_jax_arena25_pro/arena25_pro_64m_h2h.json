@@ -1,0 +1,25 @@
+{
+  "elapsed_s": 76.37,
+  "games_per_map": 512,
+  "vs_arena25_v2": {
+    "open_ring": 0.6592,
+    "corridors": 0.665,
+    "central_pillar": 0.665,
+    "gauntlet": 0.6162
+  },
+  "vs_guided": {
+    "open_ring": 0.9141,
+    "corridors": 0.9014,
+    "central_pillar": 0.8916,
+    "gauntlet": 0.8711
+  },
+  "drop50_vs_guided": {
+    "open_ring": 0.792,
+    "corridors": 0.8135,
+    "central_pillar": 0.8379,
+    "gauntlet": 0.7891
+  },
+  "avg_vs_v2": 0.6513,
+  "avg_vs_guided": 0.8945,
+  "avg_drop50_vs_guided": 0.8081
+}

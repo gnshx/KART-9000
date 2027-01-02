@@ -1,0 +1,247 @@
+{
+  "elapsed_s": 307.62,
+  "device": "Tesla T4",
+  "duels": {
+    "OMEGA_v4_GRU vs JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.6035,
+      "avg_rew_a": 34.589,
+      "avg_rew_b": 29.264,
+      "slow_pct": 5.79
+    },
+    "OMEGA_v4_GRU vs OMEGA_v3_GRU": {
+      "games": 256,
+      "reward_wr": 0.5684,
+      "avg_rew_a": 27.41,
+      "avg_rew_b": 24.28,
+      "slow_pct": 8.29
+    },
+    "OMEGA_v4_GRU vs MAPPO_Ens5": {
+      "games": 256,
+      "reward_wr": 0.5312,
+      "avg_rew_a": 31.865,
+      "avg_rew_b": 29.908,
+      "slow_pct": 6.08
+    },
+    "OMEGA_v4_GRU vs VecPPO_v2": {
+      "games": 256,
+      "reward_wr": 0.7969,
+      "avg_rew_a": 37.946,
+      "avg_rew_b": 18.361,
+      "slow_pct": 7.31
+    },
+    "OMEGA_v4_GRU vs ProPlaybookBot": {
+      "games": 256,
+      "reward_wr": 0.9141,
+      "avg_rew_a": 18.605,
+      "avg_rew_b": -8.452,
+      "slow_pct": 10.14
+    },
+    "OMEGA_v4_GRU vs Guided+Lidar": {
+      "games": 256,
+      "reward_wr": 0.9688,
+      "avg_rew_a": 22.324,
+      "avg_rew_b": -15.552,
+      "slow_pct": 9.59
+    },
+    "OMEGA_8P_GRU vs JAX_CTDE_8P_80M": {
+      "games": 256,
+      "reward_wr": 0.4805,
+      "avg_rew_a": 29.441,
+      "avg_rew_b": 29.148,
+      "slow_pct": 8.81
+    },
+    "OMEGA_8P_GRU vs JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.4414,
+      "avg_rew_a": 29.521,
+      "avg_rew_b": 30.94,
+      "slow_pct": 9.58
+    },
+    "OMEGA_8P_GRU vs VecPPO_v2": {
+      "games": 256,
+      "reward_wr": 0.6621,
+      "avg_rew_a": 34.101,
+      "avg_rew_b": 21.554,
+      "slow_pct": 9.09
+    },
+    "JAX_CTDE_8P_80M vs JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.4648,
+      "avg_rew_a": 29.975,
+      "avg_rew_b": 31.112,
+      "slow_pct": 4.96
+    },
+    "JAX_CTDE_8P_80M vs JAX_CTDE_8P_120M": {
+      "games": 256,
+      "reward_wr": 0.5742,
+      "avg_rew_a": 31.124,
+      "avg_rew_b": 26.543,
+      "slow_pct": 3.84
+    },
+    "JAX_CTDE_8P_80M vs MAPPO_Ens5": {
+      "games": 256,
+      "reward_wr": 0.4844,
+      "avg_rew_a": 30.344,
+      "avg_rew_b": 31.479,
+      "slow_pct": 4.28
+    },
+    "JAX_CTDE_8P_120M vs JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.3574,
+      "avg_rew_a": 26.152,
+      "avg_rew_b": 33.299,
+      "slow_pct": 4.19
+    },
+    "JAX_CTDE_8P_120M vs VecPPO_v2": {
+      "games": 256,
+      "reward_wr": 0.7539,
+      "avg_rew_a": 36.05,
+      "avg_rew_b": 22.483,
+      "slow_pct": 3.77
+    },
+    "JAX_CTDE_8P_120M vs ProPlaybookBot": {
+      "games": 256,
+      "reward_wr": 0.918,
+      "avg_rew_a": 28.853,
+      "avg_rew_b": -5.689,
+      "slow_pct": 7.98
+    },
+    "JAX_CTDE_100M_k2 vs JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.5234,
+      "avg_rew_a": 32.151,
+      "avg_rew_b": 32.348,
+      "slow_pct": 5.96
+    },
+    "JAX_CTDE_100M vs ProPlaybookBot": {
+      "games": 256,
+      "reward_wr": 0.9258,
+      "avg_rew_a": 31.22,
+      "avg_rew_b": -6.534,
+      "slow_pct": 6.62
+    },
+    "ProPlaybookBot vs Guided+Lidar": {
+      "games": 256,
+      "reward_wr": 0.5117,
+      "avg_rew_a": -15.689,
+      "avg_rew_b": -16.559,
+      "slow_pct": 62.06
+    }
+  },
+  "drop50_vs_guided": {
+    "OMEGA_v4_GRU": {
+      "games": 256,
+      "reward_wr": 0.9492,
+      "avg_rew_a": 19.579,
+      "avg_rew_b": -13.966,
+      "slow_pct": 9.32
+    },
+    "OMEGA_v3_GRU": {
+      "games": 256,
+      "reward_wr": 0.9375,
+      "avg_rew_a": 22.151,
+      "avg_rew_b": -14.296,
+      "slow_pct": 7.69
+    },
+    "OMEGA_8P_GRU": {
+      "games": 256,
+      "reward_wr": 0.9062,
+      "avg_rew_a": 15.798,
+      "avg_rew_b": -13.096,
+      "slow_pct": 11.07
+    },
+    "JAX_CTDE_100M": {
+      "games": 256,
+      "reward_wr": 0.7773,
+      "avg_rew_a": 2.587,
+      "avg_rew_b": -11.504,
+      "slow_pct": 6.65
+    },
+    "JAX_CTDE_8P_80M": {
+      "games": 256,
+      "reward_wr": 0.7578,
+      "avg_rew_a": 0.808,
+      "avg_rew_b": -11.586,
+      "slow_pct": 7.72
+    },
+    "MAPPO_Ens5": {
+      "games": 256,
+      "reward_wr": 0.7422,
+      "avg_rew_a": 1.534,
+      "avg_rew_b": -10.845,
+      "slow_pct": 6.64
+    },
+    "ProPlaybookBot": {
+      "games": 256,
+      "reward_wr": 0.543,
+      "avg_rew_a": -14.105,
+      "avg_rew_b": -16.226,
+      "slow_pct": 59.41
+    }
+  },
+  "ffa_4p_apex": {
+    "OMEGA_v4_GRU": {
+      "win_rate": 0.1836,
+      "mean_placement": 2.754,
+      "avg_rew": 36.064
+    },
+    "JAX_CTDE_100M": {
+      "win_rate": 0.3242,
+      "mean_placement": 2.312,
+      "avg_rew": 41.581
+    },
+    "JAX_CTDE_8P_80M": {
+      "win_rate": 0.2188,
+      "mean_placement": 2.531,
+      "avg_rew": 37.051
+    },
+    "MAPPO_Ens5": {
+      "win_rate": 0.2734,
+      "mean_placement": 2.402,
+      "avg_rew": 39.4
+    }
+  },
+  "ffa_8p_grand": {
+    "JAX_CTDE_8P_80M": {
+      "win_rate": 0.168,
+      "mean_placement": 3.676,
+      "avg_rew": 45.108
+    },
+    "JAX_CTDE_8P_120M": {
+      "win_rate": 0.1953,
+      "mean_placement": 3.699,
+      "avg_rew": 45.624
+    },
+    "OMEGA_8P_GRU": {
+      "win_rate": 0.082,
+      "mean_placement": 4.664,
+      "avg_rew": 36.802
+    },
+    "OMEGA_v4_GRU": {
+      "win_rate": 0.1094,
+      "mean_placement": 4.562,
+      "avg_rew": 38.325
+    },
+    "MAPPO_Ens5": {
+      "win_rate": 0.1914,
+      "mean_placement": 3.734,
+      "avg_rew": 44.669
+    },
+    "JAX_CTDE_100M": {
+      "win_rate": 0.1914,
+      "mean_placement": 3.762,
+      "avg_rew": 44.849
+    },
+    "VecPPO_v2": {
+      "win_rate": 0.0391,
+      "mean_placement": 5.27,
+      "avg_rew": 31.229
+    },
+    "ProPlaybookBot": {
+      "win_rate": 0.0234,
+      "mean_placement": 6.633,
+      "avg_rew": 15.17
+    }
+  }
+}

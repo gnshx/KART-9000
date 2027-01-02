@@ -298,9 +298,13 @@ def build_apex_safe_router(fire_thresh: float = 0.45, device: str = "cpu") -> Oc
     else:
         preset = "mappo_ens3"
     fb = (
-        "models/checkpoints/best_omega_v2_mappo_gru.pt"
-        if Path("models/checkpoints/best_omega_v2_mappo_gru.pt").exists()
-        else "models/checkpoints/best_trinity_gru.pt"
+        "models/checkpoints/best_omega_v4_mappo_gru.pt"
+        if Path("models/checkpoints/best_omega_v4_mappo_gru.pt").exists()
+        else (
+            "models/checkpoints/best_omega_v2_mappo_gru.pt"
+            if Path("models/checkpoints/best_omega_v2_mappo_gru.pt").exists()
+            else "models/checkpoints/best_trinity_gru.pt"
+        )
     )
     return OcclusionAwareRouterPolicy(
         primary_preset=preset,
