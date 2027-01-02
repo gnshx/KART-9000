@@ -47,6 +47,8 @@ def main() -> None:
     parser.add_argument("--monitor", type=int, default=1)
     parser.add_argument("--max-seconds", type=int, default=600)
     parser.add_argument("--dry-check", action="store_true", help="Verify schema & output layout without capturing screen")
+    parser.add_argument("--check-capture", action="store_true", help="Grab one frame and fail fast if capture is blank (e.g. Wayland)")
+    parser.add_argument("--allow-blank", action="store_true", help="Allow recording even if frame 0 appears solid/blank")
     args = parser.parse_args()
 
     out_dir = args.out_root / args.session_id
@@ -70,6 +72,19 @@ def main() -> None:
     import mss  # type: ignore
     import numpy as np
     from pynput import keyboard  # type: ignore
+
+    if args.check_capture:
+        with mss.mss() as sct:
+            mon = sct.monitors[min(args.monitor, len(sct.monitors) - 1)]
+            raw = np.asarray(sct.grab(mon))[:, :, :3]
+            mean_px, std_px = float(raw.mean()), float(raw.std())
+        print(f"[CAPTURE CHECK] shape={raw.shape} mean_px={mean_px:.2f} std_px={std_px:.2f}")
+        if std_px < 1.0:
+            raise SystemExit(
+                "[ERROR] Captured frame is blank/solid (common on Wayland with mss). "
+                "Log into 'Ubuntu on Xorg' at the login screen and retry."
+            )
+        return
 
     held: Set[str] = set()
     stop_flag = False
@@ -115,6 +130,11 @@ def main() -> None:
                     time.sleep(max(0.0, next_t - now))
                     now = time.monotonic()
                 raw = np.asarray(sct.grab(mon))[:, :, :3]
+                if frame_id == 0 and not args.allow_blank and float(raw.std()) < 1.0:
+                    raise RuntimeError(
+                        "Frame 0 is blank/solid (common on Wayland with mss). "
+                        "Log into 'Ubuntu on Xorg' and retry, or pass --allow-blank to override."
+                    )
                 frame = cv2.resize(raw, (args.width, args.height), interpolation=cv2.INTER_AREA)
                 ctrl = keys_to_control(held)
                 writer.write(frame)
