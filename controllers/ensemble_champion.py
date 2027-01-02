@@ -91,6 +91,14 @@ class ChampionEnsemblePolicy:
 
 
 MIXED_ARCH_PRESETS: dict[str, tuple[tuple[str, str, float], ...]] = {
+    # #1 ALL-TIME TPU v5e FUSION (`apex_drop50_shootout_1024.json` + `tpu_shootout_1024.json`):
+    #   Fuses Apex_Drop50_150M (88.5% vs VecPPO_v2, 67.6% vs JAX_100M, 95.5% Drop50!)
+    #   with TPU_8P_Pro_200M (#1 8P pl=4.003, 55.5% 4P) and JAX_CTDE_100M!
+    "tpu_apex_ens": (
+        ("mlp", "experiments/colab_jax_8p_proleague/best_jax_ctde_apex_drop50_150m.npz", 0.50),
+        ("mlp", "experiments/colab_jax_8p_proleague/best_jax_ctde_8p_proleague_200m.npz", 0.30),
+        ("mlp", "models/checkpoints/best_jax_ctde_league_100m.pt", 0.20),
+    ),
     # #1 ALL-TIME 5-MODEL CTDE ENSEMBLE (`jax_ctde_league_100m_canonical_eval.json`):
     #   79.0% vs VecPPO_v2 (81% cbt), 65.5% vs OMEGA_v2_GRU, 60.0% vs MAPPO_s202,
     #   #1 8P FFA Apex WR (21.2%, pl=3.69, +42.31 rew, 391 E)!
@@ -158,12 +166,19 @@ class MixedArchChampionPolicy:
         self.models: list = []
         self.h: dict[int, object] = {}
         for idx, (kind, ckpt_path, w) in enumerate(spec):
-            ck = torch.load(Path(ckpt_path), map_location=device, weights_only=False)
-            if kind == "gru":
-                m = FactoredGRUActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 256))).to(device)
+            p = Path(ckpt_path)
+            if p.suffix == ".npz":
+                z = np.load(p, allow_pickle=False)
+                sd = {k: torch.from_numpy(z[k]).float() for k in z.files if not k.startswith("__")}
+                m = FactoredActorCritic(obs_dim=30, hidden=512).to(device)
+                m.load_state_dict(sd, strict=True)
             else:
-                m = FactoredActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 512))).to(device)
-            m.load_state_dict(ck["state_dict"])
+                ck = torch.load(p, map_location=device, weights_only=False)
+                if kind == "gru":
+                    m = FactoredGRUActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 256))).to(device)
+                else:
+                    m = FactoredActorCritic(obs_dim=int(ck.get("obs_dim", 30)), hidden=int(ck.get("hidden", 512))).to(device)
+                m.load_state_dict(ck["state_dict"])
             m.eval()
             self.kinds.append(kind)
             self.weights.append(float(w))
@@ -269,8 +284,14 @@ class OcclusionAwareRouterPolicy:
 
 
 def build_apex_safe_router(fire_thresh: float = 0.45, device: str = "cpu") -> OcclusionAwareRouterPolicy:
-    """Return KART-9000's strict Pareto-dominant router (`MAPPO_Ens5`/`Ens4`/`Ens3` clean + warm `OMEGA_v2_GRU`/`Trinity_GRU` occluded)."""
-    if Path("models/checkpoints/best_jax_ctde_league_100m.pt").exists():
+    """Return KART-9000's strict Pareto-dominant router (`tpu_apex_ens`/`MAPPO_Ens5`/`Ens4`/`Ens3` clean + warm GRU occluded)."""
+    if (
+        Path("experiments/colab_jax_8p_proleague/best_jax_ctde_apex_drop50_150m.npz").exists()
+        and Path("experiments/colab_jax_8p_proleague/best_jax_ctde_8p_proleague_200m.npz").exists()
+        and Path("models/checkpoints/best_jax_ctde_league_100m.pt").exists()
+    ):
+        preset = "tpu_apex_ens"
+    elif Path("models/checkpoints/best_jax_ctde_league_100m.pt").exists():
         preset = "mappo_ens5"
     elif Path("models/checkpoints/best_m17_mappo_8p.pt").exists():
         preset = "mappo_ens4"

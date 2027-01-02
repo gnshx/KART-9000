@@ -121,6 +121,11 @@ def main() -> None:
         "arena25_v1_metrics": load_json("experiments/kaggle_arena25_mappo/arena25_mappo/arena25_mappo_metrics.json"),
         "arena25_v2_metrics": load_json("experiments/kaggle_arena25_v2_mappo/arena25_v2_mappo/arena25_v2_mappo_metrics.json"),
         "arena25_v3_gru_metrics": load_json("experiments/kaggle_arena25_v3_gru/arena25_v3_gru/arena25_v3_gru_metrics.json"),
+        "jax_8p_pro_80m": load_json("experiments/colab_jax_8p_proleague/jax_ctde_8p_proleague_metrics.json"),
+        "jax_8p_pro_200m": load_json("experiments/colab_jax_8p_proleague/jax_ctde_8p_proleague_200m_metrics.json"),
+        "jax_apex_drop50_150m": load_json("experiments/colab_jax_8p_proleague/jax_ctde_apex_drop50_150m_metrics.json"),
+        "tpu_shootout_1024": load_json("experiments/colab_jax_8p_proleague/tpu_shootout_1024.json"),
+        "apex_drop50_shootout_1024": load_json("experiments/colab_jax_8p_proleague/apex_drop50_shootout_1024.json"),
     }
     out = ROOT / "dashboard" / "data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
